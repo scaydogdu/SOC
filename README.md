@@ -12,6 +12,8 @@ Set `experiment.meaning_model` to a configured, probed roster model to enable re
 
 `eval.planted.PlantSession` provides opt-in private draft interventions for SOC, RAG triads and single-worker RAG. Supply it as `draft_intervention` to the Python runner API. Its records stay outside episode, run and prompt directories. Exact spans must match an authored natural-error kind in the same chunk. Use `session.score(outputs, scorer)` or `python -m eval.planted` to revert before evaluation; registered intervention runs require private verification and a restored export in the continuity CLI. Raw artifacts remain intact. The Pilot B share and natural-error calibration are still pending. See [M3_STATUS.md](M3_STATUS.md#private-planted-errors-and-reversion--24-november-2026) for configuration, examples and limits.
 
+`analysis.pipeline` provides an explicit, versioned three-test driver over normalized per-run metrics. It averages replicates before episode-level inference, enforces twelve units, and applies one Holm correction. Contrast/outcome choices, calibrated labels and registration remain external requirements; no primary definition is inferred. See [M3_STATUS.md](M3_STATUS.md) for replay, calibration, statistical checks and current limits.
+
 ## Setup and checks
 
 With `uv` available on your PATH, run `uv sync --locked` to install the locked Python 3.12 environment. Run the every-commit suite with:

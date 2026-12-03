@@ -72,7 +72,7 @@ baseline: 34/34 branches (100.0%)
 5. Offline all-seed and affected-use evaluation is delivered below. Independent correctness labels, calibrated rubrics and the blinded model panel remain pending; no automatic semantic judging is claimed.
 6. Offline blinded panel, replay and calibration diagnostics are delivered below. Actual flagship probes, reviewed reference labels and selected coverage policies remain pending.
 7. All registered metrics and hand-counted log fixtures.
-8. Episode-level aggregation, SciPy Wilcoxon, bootstrap, Holm cross-checks, 2,000-study calibration, power and label-swap/unit-count checks. Keep the one-sided non-inferiority interpretation distinct from the label-swap invariance test.
+8. Episode aggregation, paired analysis, package cross-checks, synthetic power checks and an explicit three-test driver are delivered below. Real metric normalization, reference labels, primary contrast selection and the adjusted-power question remain open; no study analysis or freeze is certified.
 
 No full M3 exit criterion is claimed complete by this first component. No live calls were made and the real spend database is unchanged.
 
@@ -726,9 +726,56 @@ All checks passed!
 138 files already formatted
 Success: no issues found in 67 source files
 Contracts: 1 kept, 0 broken.
-467 passed, 3 deselected
+467 passed, 3 deselected in 82.81s (0:01:22)
 paired_analysis: 30/32 branches (93.8%)
 ```
 
 All other floors passed. The full check log records elapsed timing locally; no
 provider call, spend change, main run or calibration-readiness claim was made.
+
+## Small push: explicit three-test analysis driver — 3 December 2026
+
+`analysis.pipeline` consumes normalized, versioned metric rows and an explicit
+AnalysisSpec. It keeps exactly Form, Keep and Align in the planned family, with
+Form's greater-than test shifted by the five-point non-inferiority margin, Keep
+SOC-minus-RAG averaged equally over low/high effort, and Align announced-minus-
+hidden defection. All three must use the same 2–12 episode units and complete
+three-replicate condition cells. Holm is applied once over their three p-values;
+paired intervals resample episode differences only.
+
+Form's cross-examination/open-discussion/pooled choice is required and has no
+default. Canonical condition labels prevent a specification from silently
+reversing Keep/Align or omitting an effort. Each metric must match an explicit
+outcome-definition ID. The driver does not define defection, aggregate judges,
+normalize raw workflow logs, select a primary contrast or certify registration.
+Missing/unknown numeric inputs are refused, not dropped. Supply every run under
+the selected scoring policy. Rows for an unselected Form mode are reported as
+excluded rather than silently discarded.
+
+```sh
+uv run --locked --offline python -m analysis.pipeline NORMALIZED_METRICS.json --spec ANALYSIS_SPEC.json
+```
+
+Rows contain `episode`, canonical `condition`, `replicate` (0/1/2), finite ratio
+`score`, `metric` and `definition_id`. Specs contain a version, explicit Form
+mode, seed, bootstrap count, alpha and the three directed contrasts/definition
+IDs. Output fingerprints the specification and records
+`registration_verified: false`; the future freeze gate remains separate.
+
+Five scenarios cover all three explicit Form choices, effort averaging, aligned
+unit counts, duplicate cells, missing episodes, stale definitions, required
+contrasts and CLI identity. `ruff format` ran; `./scripts/check` exited 0:
+
+```text
+All checks passed!
+140 files already formatted
+Success: no issues found in 67 source files
+Contracts: 1 kept, 0 broken.
+472 passed, 3 deselected in 79.59s (0:01:19)
+paired_analysis: 49/52 branches (94.2%)
+```
+
+All other floors passed. No paid call, outcome amendment, numerical calibration
+policy, main run or complete M3 exit is claimed. Real reference labels, validated
+flagship routes, metric definitions and the pending primary/power decisions are
+still needed before applying this pipeline to study results.
