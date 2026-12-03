@@ -4,6 +4,7 @@ import json
 import sys
 
 groups = {
+    "calibration": ("eval/calibration.py",),
     "judges": ("eval/judges.py", "eval/panel.py"),
     "evaluation": ("eval/scoring.py", "eval/snapshot.py"),
     "planted_errors": ("eval/planted.py",),

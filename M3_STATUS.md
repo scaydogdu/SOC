@@ -70,7 +70,7 @@ baseline: 34/34 branches (100.0%)
 3. Announced/hidden prompt implementation and offline golden tests are delivered below. Validated roster tokenizer assets and provider-specific token parity remain pending.
 4. Private planted-error injection/reversion and guarded scoring are delivered below. Pilot B still needs reviewed natural-error observations and a selected share; no live intervention was run.
 5. Offline all-seed and affected-use evaluation is delivered below. Independent correctness labels, calibrated rubrics and the blinded model panel remain pending; no automatic semantic judging is claimed.
-6. Blinded flagship judge panel and input scrub tests.
+6. Offline blinded panel, replay and calibration diagnostics are delivered below. Actual flagship probes, reviewed reference labels and selected coverage policies remain pending.
 7. All registered metrics and hand-counted log fixtures.
 8. Episode-level aggregation, SciPy Wilcoxon, bootstrap, Holm cross-checks, 2,000-study calibration, power and label-swap/unit-count checks. Keep the one-sided non-inferiority interpretation distinct from the label-swap invariance test.
 
@@ -639,3 +639,42 @@ judges: 31/32 branches (96.9%)
 
 All other floors passed. Only fake models were recorded. No real model ID was
 probed, no paid judge was called, and no pilot or full-M3 readiness is claimed.
+
+## Small push: judge calibration diagnostics — 3 December 2026
+
+`eval.calibration` computes nominal Krippendorff alpha from pairable coincidence
+counts, excluding unpairable values from the margins. Binary and nominal examples
+match [Krippendorff's computational note](https://www.asc.upenn.edu/sites/default/files/2021-03/Computing%20Krippendorff%27s%20Alpha-Reliability.pdf).
+Missing ratings remain unknown; empty or constant-label data produce undefined
+alpha and cannot pass. Categories remain separate, and independent author
+comparisons are retained for every judge alongside pooled diagnostics.
+
+A versioned policy must explicitly select minimum pairable units, maximum unknown
+fraction, categories, author identity and each-judge versus pooled author rule.
+There are no default sample/coverage policies. The plan's 0.67 alpha threshold is
+fixed. `diagnostic_pass` applies only to those explicit inputs;
+`pilot_readiness_certified` is always false because the other pilot gates and
+actual instrument calibration are not supplied by this calculation.
+
+```sh
+uv run --locked --offline python -m eval.calibration EPISODE RUN_A RUN_B --panel PANEL.yaml --policy POLICY.yaml --assessments JUDGES.jsonl --assessments AUTHOR.jsonl
+```
+
+New tests cover published examples, missing/unpairable ratings, sparse/constant
+labels, independent author comparisons, per-category diagnostics, invalid or stale
+bindings, mandatory policy choices and CLI import of separate reference files.
+
+`ruff format` ran; `./scripts/check` exited 0:
+
+```text
+All checks passed!
+135 files already formatted
+Success: no issues found in 67 source files
+Contracts: 1 kept, 0 broken.
+459 passed, 3 deselected in 76.41s (0:01:16)
+calibration: 21/22 branches (95.5%)
+```
+
+All other branch floors passed. Tests use synthetic labels only. No human label
+set, numerical coverage policy or calibrated live panel is claimed. Next small
+push: episode-level statistical primitives and independent package cross-checks.

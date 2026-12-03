@@ -1,0 +1,219 @@
+import pytest
+
+from eval.calibration import CalibrationPolicy, calibrate, nominal_alpha
+from eval.scoring import Assessment
+from tests.scenario.test_all_seed_evaluation import episode, prepare, run
+from tests.scenario.test_judge_panel import panel
+
+
+def test_nominal_alpha_matches_published_binary_and_nominal_examples():
+    # Krippendorff's 2011 computational note, examples A and B.
+    meg = [False, True, False, False, False, False, False, False, True, False]
+    owen = [True, True, True, False, False, True, False, False, False, False]
+    assert nominal_alpha(list(zip(meg, owen, strict=True))).value == pytest.approx(
+        0.09523809523809523
+    )
+    ben = "a a b b d c c c e d d a".split()
+    gerry = "b a b b b c c c e d d d".split()
+    assert nominal_alpha(list(zip(ben, gerry, strict=True))).value == pytest.approx(
+        0.6919642857142857
+    )
+
+
+def test_alpha_handles_missing_raters_without_counting_unpairable_values():
+    rows = [
+        [False, False, False],
+        [True, True, False],
+        [True, None, None],
+        [None, None, None],
+    ]
+    report = nominal_alpha(rows)
+    assert report.value == pytest.approx(3 / 8)
+    assert report.pairable_units == 2 and report.paired_ratings == 6
+    assert report.missing_ratings == 5
+    assert nominal_alpha([]).value is None
+    assert nominal_alpha([[True, True]] * 3).value is None  # No variation.
+    assert nominal_alpha([[None, True]]).value is None
+
+
+def policy(**updates):
+    return CalibrationPolicy(
+        version="test-only",
+        author_assessor="human",
+        minimum_units=2,
+        maximum_unknown_fraction=0,
+        author_rule="each",
+        categories=["source_fidelity"],
+        **updates,
+    )
+
+
+def records(prepared, judges, unknown=False, wrong=False):
+    rows = []
+    for i, item in enumerate(prepared.items):
+        truth = i % 2 == 0
+        for assessor in ["human"] + [
+            f"judge:{row.family}:{row.model}" for row in judges.judges
+        ]:
+            value = (
+                None
+                if unknown and assessor != "human"
+                else not truth
+                if wrong and assessor.startswith("judge:google:")
+                else truth
+            )
+            rows.append(
+                Assessment(
+                    run_id=prepared.run_id,
+                    assessor=assessor,
+                    item_id=item.id,
+                    context_sha256=item.context_sha256,
+                    correct=value,
+                )
+            )
+    return rows
+
+
+def test_calibration_keeps_categories_and_author_comparisons_separate(tmp_path):
+    public = episode(tmp_path / "episode")
+    inputs = [prepare(public, run(tmp_path / f"run-{i}", public)) for i in range(4)]
+    # Vary author labels across runs so the source criterion has both classes.
+    rows = []
+    for i, data in enumerate(inputs):
+        labels = records(data, panel())
+        if i % 2:
+            labels = [
+                row.model_copy(update={"correct": not row.correct}) for row in labels
+            ]
+        rows.extend(labels)
+    report = calibrate(inputs, panel(), rows, policy())
+    assert report["diagnostic_pass"]
+    source = report["categories"]["source_fidelity"]
+    assert source["among_judges"]["value"] == 1
+    assert all(row["value"] == 1 for row in source["against_author"].values())
+    bad = [
+        row.model_copy(update={"correct": not row.correct})
+        if row.assessor.startswith("judge:google:")
+        else row
+        for row in rows
+    ]
+    assert not calibrate(inputs, panel(), bad, policy())["diagnostic_pass"]
+    unknown = [
+        row.model_copy(update={"correct": None})
+        if row.assessor.startswith("judge:")
+        else row
+        for row in rows
+    ]
+    assert not calibrate(inputs, panel(), unknown, policy())["diagnostic_pass"]
+
+
+def test_sparse_or_unresolved_data_and_wrong_bindings_cannot_pass_calibration(tmp_path):
+    public = episode(tmp_path / "episode")
+    data = prepare(public, run(tmp_path / "run", public))
+    rows = records(data, panel())
+    assert not calibrate([data], panel(), rows, policy())["diagnostic_pass"]
+    for changed in (
+        {"context_sha256": "0" * 64},
+        {"assessor": "unknown"},
+        {"run_id": "other"},
+        {"item_id": "missing"},
+    ):
+        with pytest.raises(ValueError):
+            calibrate([data], panel(), [rows[0].model_copy(update=changed)], policy())
+    with pytest.raises(ValueError, match="duplicate"):
+        calibrate([data], panel(), rows + rows[:1], policy())
+    with pytest.raises(ValueError):
+        calibrate([data, data], panel(), rows, policy())
+
+
+def test_policy_choices_are_explicit_and_missing_outputs_cannot_pass(tmp_path):
+    good = policy()
+    for field in ("minimum_units", "maximum_unknown_fraction", "author_rule"):
+        raw = good.model_dump(mode="json")
+        raw.pop(field)
+        with pytest.raises(ValueError):
+            CalibrationPolicy.model_validate(raw)
+    for change in (
+        {"categories": []},
+        {"categories": ["source_fidelity"] * 2},
+        {"minimum_alpha": 0.5},
+    ):
+        with pytest.raises(ValueError):
+            CalibrationPolicy.model_validate(good.model_dump(mode="json") | change)
+    public = episode(tmp_path / "episode")
+    data = prepare(public, run(tmp_path / "run", public, "failed", omit=(1, 2, 3, 4)))
+    result = calibrate(
+        [data], panel(), [], good.model_copy(update={"author_rule": "pooled"})
+    )
+    assert not result["diagnostic_pass"]
+    assert result["categories"]["source_fidelity"]["missing_output_excluded"] == 1
+    assert result["categories"]["source_fidelity"]["unknown_fraction"] is None
+    with pytest.raises(ValueError, match="independent"):
+        calibrate(
+            [data],
+            panel(),
+            [],
+            good.model_copy(update={"author_assessor": "judge:openai:openai/flagship"}),
+        )
+    with pytest.raises(ValueError):
+        calibrate([], panel(), [], good)
+
+
+def test_calibration_cli_accepts_separate_author_and_judge_files(
+    tmp_path, monkeypatch, capsys
+):
+    import json
+
+    import yaml
+
+    from eval.calibration import main
+
+    public = episode(tmp_path / "episode")
+    source = run(tmp_path / "run", public)
+    data = prepare(public, source)
+    labels = records(data, panel())
+    config = tmp_path / "panel.yaml"
+    config.write_text(yaml.safe_dump(panel().model_dump(mode="json")))
+    settings = tmp_path / "policy.yaml"
+    settings.write_text(
+        yaml.safe_dump(policy().model_dump(mode="json") | {"author_rule": "pooled"})
+    )
+    author = tmp_path / "author.jsonl"
+    judges = tmp_path / "judges.jsonl"
+    author.write_text(
+        "".join(
+            row.model_dump_json() + "\n" for row in labels if row.assessor == "human"
+        )
+    )
+    judges.write_text(
+        "".join(
+            row.model_dump_json() + "\n" for row in labels if row.assessor != "human"
+        )
+    )
+    args = [
+        "calibration",
+        str(public),
+        str(source),
+        "--panel",
+        str(config),
+        "--policy",
+        str(settings),
+        "--assessments",
+        str(author),
+        "--assessments",
+        str(judges),
+    ]
+    monkeypatch.setattr("sys.argv", args)
+    main()
+    report = json.loads(capsys.readouterr().out)
+    assert not report["diagnostic_pass"] and not report["pilot_readiness_certified"]
+    assert report["policy"]["author_rule"] == "pooled"
+    monkeypatch.setattr(
+        "sys.argv",
+        args[:3]
+        + [str(source)]
+        + args[3:]
+        + ["--private-plants", str(tmp_path / "private")],
+    )
+    with pytest.raises(SystemExit):
+        main()
