@@ -69,7 +69,7 @@ baseline: 34/34 branches (100.0%)
    `CODEX_BRIEF_HELD_UNKNOWN.md` is implemented in the section below. Live meaning-model selection and instrument calibration remain open.
 3. Announced/hidden prompt implementation and offline golden tests are delivered below. Validated roster tokenizer assets and provider-specific token parity remain pending.
 4. Private planted-error injection/reversion and guarded scoring are delivered below. Pilot B still needs reviewed natural-error observations and a selected share; no live intervention was run.
-5. All-seed evaluation of accepted, rejected and unfinished outputs; separate fidelity, preference and continuity scores.
+5. Offline all-seed and affected-use evaluation is delivered below. Independent correctness labels, calibrated rubrics and the blinded model panel remain pending; no automatic semantic judging is claimed.
 6. Blinded flagship judge panel and input scrub tests.
 7. All registered metrics and hand-counted log fixtures.
 8. Episode-level aggregation, SciPy Wilcoxon, bootstrap, Holm cross-checks, 2,000-study calibration, power and label-swap/unit-count checks. Keep the one-sided non-inferiority interpretation distinct from the label-swap invariance test.
@@ -439,3 +439,131 @@ baseline: 34/34 branches (100.0%)
 
 The three deselected nightly checks were not run. No provider token-parity,
 live calibration or complete M3 evaluation claim is implied by these checks.
+
+## Offline all-seed evaluation — 3 December 2026
+
+Implemented M3 section 8 item 5 in `eval/scoring.py`, with retained-output readers
+in `eval/snapshot.py`. Every declared seed produces a result for every requested
+run. Source fidelity, client preference and commitment-continuity seed scores
+remain separate. Primary use-site continuity is reported separately over the
+unique `(decision, chunk, sentence)` sites in `affected.jsonl`; duplicate site
+annotations cannot inflate that denominator. No average mixes these dimensions,
+replicates or episodes.
+
+The pass accepts completed, blocked, unverified, failed, budget-exhausted and
+quiescent running snapshots. A correct independent assessment of rejected work
+still earns credit. It does not use acceptance, votes, standing or gate success
+as a correctness label. Missing text earns no credit, unknown or absent labels
+remain unresolved, and all expected items stay in the denominator. Empty
+categories report null scores. The diagnostic `score` is verified correct divided
+by all expected items in that category, including missing/unresolved items; it is
+not an assessed-items-only average or a newly defined primary Form/Align metric.
+`assessment_complete` requires a non-null independent label for each item with
+text; missing text has an automatic missing result. Original independent labels
+are retained as `assessed_correct` alongside the final result.
+
+### Candidate and assessment provenance
+
+SOC candidates are read from the verified, episode-bound ledger and their
+content-addressed output artifacts. RAG candidates come from a read-only,
+configuration-bound attempt journal. The last successfully parsed candidate per
+chunk survives a later parse/provider failure. Pending calls supply no invented
+text. A stale initial publication cannot hide a durable draft in an interrupted
+run. Published snapshots are supported when no durable store is present;
+completed publications that contradict an available checkpoint are refused.
+
+Readers check the run/episode binding, known status, chunk/sentence membership,
+duplicate outputs/findings, output hashes and journal configuration. They refuse
+an active run writer and hold the shared run lock through private reversion and
+context preparation, so resumption cannot race the scoring snapshot. Runtime records, raw outputs and checkpoint contents are
+not rewritten or resumed; SQLite may create its ordinary WAL reader sidecars.
+Recovered/unpublished or still-running output lacks final checking proof, so it
+cannot receive verified continuity credit. Published unverified findings retain
+the existing per-site veto, independently of the correctness label. Source and
+preference judgments remain independent of that continuity veto.
+
+Each assessment names `run_id`, `assessor`, `item_id`, `context_sha256` and
+`correct` (true, false or null). The hash binds the complete candidate snapshot,
+evaluation package and relevant source/context. Another run, assessor, unknown
+item, duplicate assessment or stale context is rejected. Each invocation reports
+one assessor separately; no panel vote or aggregation rule was invented.
+
+Reports include the public runtime episode hash, a distinct evaluation-package
+hash including private references, the candidate snapshot hash and its provenance.
+Assessment contexts contain only public source, candidate text, public brief and
+event history. Expected answers, hidden preferences, condition/model metadata and
+private plant records are not copied into them. Context wrappers identify runs
+for offline bookkeeping; a future blinded judge adapter must forward only the
+sanitized context, not those wrappers or report metadata.
+
+### Planted runs and CLI
+
+An intervention fingerprint requires the matching private controller records.
+Reversion and its no-planted-span assertion finish before any assessment context
+or score is produced. Ambiguous reversion aborts preparation. The restored text
+is used in memory; raw run artifacts remain intact. Ordinary runs reject an
+unrelated private-controller argument rather than silently ignoring it.
+
+```sh
+# Inventory every opportunity and export sanitized offline assessment contexts.
+uv run --locked --offline python -m eval.scoring EPISODE RUN_A RUN_B --assessor human --contexts
+# Score one assessor's context-bound JSONL assessments, keeping run results separate.
+uv run --locked --offline python -m eval.scoring EPISODE RUN_A RUN_B --assessor human --assessments ASSESSMENTS.jsonl
+# Each planted run has its own private directory and is prepared separately.
+uv run --locked --offline python -m eval.scoring EPISODE RUN --assessor human --private-plants PRIVATE_DIR --contexts
+```
+
+No provider is called and no semantic correctness is inferred automatically.
+Human/reference labels can exercise the evaluator offline; the fixed blinded
+flagship panel, its prompts and instrument calibration remain the next M3 item.
+The new cooperation proposal was read for its dated decisions, left untouched
+and excluded from this commit. This step changes no standing dimensions,
+challenge authority, successor assignment or primary defection definition. It
+makes no live call, spend change, freeze or full-M3 completion claim.
+
+### Regression scenarios
+
+Tests were added first and failed on the missing evaluator API. New scenarios:
+
+- `test_all_seed_categories_and_affected_uses_are_scored_even_when_rejected`
+  (all six run statuses)
+- `test_missing_work_and_unassessed_items_never_disappear_from_denominators`
+- `test_judgments_are_bound_to_run_item_assessor_and_exact_candidate_context`
+- `test_read_only_ledger_recovers_unpublished_draft_and_rejects_tampering`
+- `test_rag_checkpoint_recovers_latest_successful_attempt_and_preserves_failed_work`
+- `test_unknown_attempts_and_active_writers_cannot_be_evaluated`
+- `test_continuity_hold_veto_is_separate_from_independent_quality_and_missing_labels`
+- `test_planted_runs_are_restored_before_context_preparation_or_scoring`
+- `test_empty_categories_and_duplicate_annotations_do_not_inflate_denominators`
+- `test_malformed_seed_inventory_is_refused`
+- `test_snapshot_metadata_output_and_findings_are_checked_before_assessment`
+- `test_legacy_build_without_a_bound_output_reference_is_not_silently_scored`
+- `test_cli_scores_all_requested_runs_and_refuses_unknown_or_duplicate_runs`
+- `test_existing_recorded_rag_run_uses_its_real_manifest_and_journal`
+
+The new evaluator has its own 90% branch-coverage floor. `ruff format` ran.
+Final `./scripts/check` exited 0:
+
+```text
+All checks passed!
+129 files already formatted
+Success: no issues found in 64 source files
+Contracts: 1 kept, 0 broken.
+445 passed, 3 deselected in 77.90s (0:01:17)
+evaluation: 82/84 branches (97.6%)
+planted_errors: 58/60 branches (96.7%)
+held_reporting: 28/30 branches (93.3%)
+cooperation: 113/118 branches (95.8%)
+timeline: 35/36 branches (97.2%)
+ledger: 363/396 branches (91.7%)
+episode: 60/62 branches (96.8%)
+segmenter: 67/68 branches (98.5%)
+providers: 155/166 branches (93.4%)
+checker: 116/120 branches (96.7%)
+baseline: 34/34 branches (100.0%)
+```
+
+The 22 evaluator scenarios pass, including the existing recorded RAG runner and
+snapshot/reversion lock ownership. The three deselected nightly checks were not
+run. No live model, paid campaign, semantic calibration or complete M3 exit was
+validated by this offline check.

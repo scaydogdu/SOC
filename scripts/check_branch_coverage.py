@@ -4,6 +4,7 @@ import json
 import sys
 
 groups = {
+    "evaluation": ("eval/scoring.py", "eval/snapshot.py"),
     "planted_errors": ("eval/planted.py",),
     "held_reporting": ("eval/continuity.py", "analysis/unknowns.py"),
     "cooperation": ("soc/cooperation/",),
