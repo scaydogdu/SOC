@@ -678,3 +678,57 @@ calibration: 21/22 branches (95.5%)
 All other branch floors passed. Tests use synthetic labels only. No human label
 set, numerical coverage policy or calibrated live panel is claimed. Next small
 push: episode-level statistical primitives and independent package cross-checks.
+
+## Small push: episode-level statistical primitives — 3 December 2026
+
+`analysis.paired` averages exactly three replicates within each condition before
+averaging explicit condition groups. It rejects duplicate/missing cells, unknown
+conditions and more than twelve episode units. Bootstrap resamples whole episode
+differences with an explicit seed. Signed-rank tests use SciPy exhaustive sign
+permutations, including ties/zeros; all-zero differences return p=1. Two-sided
+label swaps preserve p-values; preserving a non-inferiority hypothesis requires
+transforming both its margin and direction. No unresolved primary contrast or
+outcome definition is selected by these generic primitives.
+
+Own Holm code matches statsmodels; nominal alpha matches the independent
+krippendorff package on missing-data fixtures. Scientific runtime dependencies
+are optional via `uv sync --locked --extra analysis`; cross-check packages are
+locked development dependencies. Existing embedding extras were preserved locally.
+
+```sh
+uv run --locked --offline python -m analysis.paired SCORES.json --left soc-low soc-high --right rag-low rag-high --seed 117
+uv run --locked --offline python -m analysis.validation --seed 20261203
+```
+
+The fixed-seed, 2,000-study normal-shift diagnostic (12 episode pairs, effect 0.9,
+alpha .05) produced:
+
+```text
+null_rejection_rate: 0.039
+null_within_1_5_points: true
+power_unadjusted: 0.7575
+holm_familywise_null_rate: 0.0435
+holm_focal_power: 0.598
+```
+
+The adjusted-power gap is reported, not tuned away by changing twelve units,
+hypotheses, seeds or alpha. This is synthetic validation, not observed study power
+or complete registered analysis. The Form primary contrast and the intended
+raw-versus-adjusted power criterion remain explicit pre-freeze questions.
+
+Eight tests cover replicate/effort aggregation and unit caps, exact small-sample
+p-values/ties/zeros, label/margin transformations, seeded bootstrap symmetry,
+Holm and alpha package cross-checks, simulation rates, and the analysis CLIs.
+`ruff format` ran; `./scripts/check` exited 0:
+
+```text
+All checks passed!
+138 files already formatted
+Success: no issues found in 67 source files
+Contracts: 1 kept, 0 broken.
+467 passed, 3 deselected
+paired_analysis: 30/32 branches (93.8%)
+```
+
+All other floors passed. The full check log records elapsed timing locally; no
+provider call, spend change, main run or calibration-readiness claim was made.

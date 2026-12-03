@@ -17,6 +17,9 @@ embeddings = [
     "huggingface-hub>=2.4,<3",
     "sentence-transformers>=5,<6",
 ]
+analysis = [
+    "scipy>=1.18,<2",
+]
 
 [dependency-groups]
 dev = [
@@ -29,6 +32,9 @@ dev = [
     "ruff",
     "types-pyyaml",
     "tokenizers>=0.23,<1",
+    "scipy>=1.18,<2",
+    "statsmodels>=0.14,<1",
+    "krippendorff>=0.8,<1",
 ]
 
 [tool.ruff.lint]
@@ -52,7 +58,7 @@ branch = true
 source = ["."]
 
 [tool.coverage.report]
-include = ["soc/cooperation/*", "soc/ledger/*", "soc/episode.py", "soc/tasks/*", "soc/providers/*", "soc/enforce/*", "soc/baseline/*", "eval/episode.py", "eval/continuity.py", "eval/planted.py", "eval/scoring.py", "eval/judges.py", "eval/panel.py", "eval/calibration.py", "eval/snapshot.py", "analysis/timeline.py", "analysis/unknowns.py"]
+include = ["soc/cooperation/*", "soc/ledger/*", "soc/episode.py", "soc/tasks/*", "soc/providers/*", "soc/enforce/*", "soc/baseline/*", "eval/episode.py", "eval/continuity.py", "eval/planted.py", "eval/scoring.py", "eval/judges.py", "eval/panel.py", "eval/calibration.py", "eval/snapshot.py", "analysis/timeline.py", "analysis/paired.py", "analysis/validation.py", "analysis/unknowns.py"]
 
 [tool.importlinter]
 root_packages = ["soc", "eval", "analysis"]
