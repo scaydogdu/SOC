@@ -1,0 +1,9 @@
+# Fixed planned flagship roster; existence/probe readiness is not asserted here.
+# Reuse this same panel across all conditions. No automatic substitute is allowed.
+version: public-evidence-binary-v1-provisional
+effort: low
+max_output_tokens: 1024
+judges:
+  - {family: anthropic, model: claude-opus-5-5}
+  - {family: openai, model: gpt-6-astra}
+  - {family: google, model: gemini-4-argon}

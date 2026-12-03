@@ -567,3 +567,35 @@ The 22 evaluator scenarios pass, including the existing recorded RAG runner and
 snapshot/reversion lock ownership. The three deselected nightly checks were not
 run. No live model, paid campaign, semantic calibration or complete M3 exit was
 validated by this offline check.
+
+## Small push: blinded panel inputs — 3 December 2026
+
+Added `eval.judges.Panel` and `judge_messages`. Exactly one distinct configured
+flagship per Anthropic/OpenAI/Google family is required. The same panel object is
+used for every condition. `config/m3-judges.example.yaml` records the planned
+roster without claiming that its IDs have passed probes.
+
+The input builder accepts only typed public assessment context. It revalidates
+the public brief/schedule, rejects extra metadata and strips replacement/fixture
+information. Only source/candidate observations, public brief, approvals and brief
+revision reach judge messages. The provisional binary rubric requires null when
+public evidence cannot settle correctness, including unwritten preferences.
+This does not select a primary quality aggregation or claim rubric calibration.
+
+Tests: `test_judge_input_is_identical_across_conditions_and_excludes_private_metadata`,
+`test_judge_context_rejects_extra_metadata_instead_of_forwarding_it`, and
+`test_panel_requires_exactly_one_distinct_model_per_family`.
+
+`ruff format` ran; `./scripts/check` exited 0:
+
+```text
+All checks passed!
+131 files already formatted
+Success: no issues found in 65 source files
+Contracts: 1 kept, 0 broken.
+448 passed, 3 deselected in 79.47s (0:01:19)
+judges: 4/4 branches (100.0%)
+```
+
+Other branch floors passed unchanged. No provider call or campaign change was
+made. Recorded judge execution and calibration follow as separate small pushes.
