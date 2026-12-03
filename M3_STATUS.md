@@ -599,3 +599,43 @@ judges: 4/4 branches (100.0%)
 
 Other branch floors passed unchanged. No provider call or campaign change was
 made. Recorded judge execution and calibration follow as separate small pushes.
+
+## Small push: recorded per-judge execution — 3 December 2026
+
+`eval.panel.judge_runs` preflights one fixed panel for the whole condition batch,
+records through the shared ModelClient, binds job/configuration/input/prompt
+fingerprints, restores usage on resume and emits independent assessments and
+scores for every judge. It never converts a panel majority into correctness.
+Missing text, cache misses, provider failures, budget exhaustion and unknown
+judgments remain non-positive results with their own outcomes. Recording APIs
+require a caller-configured client under the existing live gates; the CLI is
+strict replay only and supplies no paid-call path.
+
+```sh
+uv run --locked --offline python -m eval.panel EPISODE RUN_A RUN_B --panel config/m3-judges.example.yaml --prices PRICES.json --cache CACHE.sqlite --job-dir NEW_REPLAY_DIR --job-id RECORDED_JOB_ID
+```
+
+`PRICES.json` maps model IDs to the shared Price schema. Replay uses exact job,
+call and request records, never another job's response. Keep recording/replay job
+settings stable; a new replay directory can consume the exact recorded job.
+Outputs are `panel-results.json` and `assessments.jsonl`. Token/cost values describe
+recorded logical calls, not additional spend incurred by replay. The provisional
+public-evidence rubric cannot settle unwritten preferences; those remain unknown.
+
+New tests in `test_judge_execution.py`: separate score/replay preservation,
+interrupted recovery and configuration binding, missing/budget/cache-miss
+handling, invalid-client/provider-failure handling, and exact-job replay CLI.
+
+`ruff format` ran; `./scripts/check` exited 0:
+
+```text
+All checks passed!
+133 files already formatted
+Success: no issues found in 66 source files
+Contracts: 1 kept, 0 broken.
+453 passed, 3 deselected in 80.34s (0:01:20)
+judges: 31/32 branches (96.9%)
+```
+
+All other floors passed. Only fake models were recorded. No real model ID was
+probed, no paid judge was called, and no pilot or full-M3 readiness is claimed.
