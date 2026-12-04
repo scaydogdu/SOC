@@ -4,6 +4,7 @@ import json
 import sys
 
 groups = {
+    "principal": ("soc/principal/", "eval/principal_keys.py"),
     "paired_analysis": (
         "analysis/paired.py",
         "analysis/validation.py",

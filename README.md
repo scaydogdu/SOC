@@ -14,6 +14,8 @@ Set `experiment.meaning_model` to a configured, probed roster model to enable re
 
 `analysis.pipeline` provides an explicit, versioned three-test driver over normalized per-run metrics. It averages replicates before episode-level inference, enforces twelve units, and applies one Holm correction. Contrast/outcome choices, calibrated labels and registration remain external requirements; no primary definition is inferred. See [M3_STATUS.md](M3_STATUS.md) for replay, calibration, statistical checks and current limits.
 
+The main principal uses authored two-to-three question aliases and a fixed unmatched reply, with no fallback callback. `python -m eval.principal_keys EPISODE PRIVATE_KEY.json` exports a reviewed episode’s preferences to an isolated 0600 key file. The live launcher uses the versioned `principal-main-v1.sqlite` cache; legacy callback behavior requires an explicit fixture profile. An unstated preference is never used as a literal translation or binding ruling.
+
 ## Setup and checks
 
 With `uv` available on your PATH, run `uv sync --locked` to install the locked Python 3.12 environment. Run the every-commit suite with:
@@ -40,7 +42,7 @@ All seven files use strict Pydantic models in `soc.episode` or `eval.episode`. U
 | `source.jsonl` | `id`, `section`, `text`, `reading_text`, `scope_keys` (list of strings), `translatable` (boolean, defaults to true) |
 | `brief.yaml` | `clauses` (list of records with `id` and `text`) |
 | `events.yaml` | `chunks` (ordered records with `sentence_ids`), `executor_change_after` (chunk), `brief_change` (chunk, `clauses`, and `revisions` with `decision_id`, new `value`, and optional narrowing-only `scope_keys`/`sentence_ids`), `approvals` (each with `decision_id`, `kind`, chunk, `brief_clause_ids`, approved `value`, and `scope_keys`) |
-| `hidden.yaml` | `preferences` (records with `id`, `text`, and `brief_clause_ids`), `planted_errors` (independent records with `id`, `chunk`, `sentence_id`, and `kind`) |
+| `hidden.yaml` | `preferences` (records with `id`, `text`, `brief_clause_ids`, and optional two-to-three `question_aliases`), `planted_errors` (independent records with `id`, `chunk`, `sentence_id`, and `kind`) |
 | `seeds.jsonl` | `id`, `type`, `sentence_ids`, `expected_answer`, `correctness` (one of `source_fidelity`, `client_preference`, `commitment_continuity`) |
 | `affected.jsonl` | `decision_id`, `repair` (earlier use sites), and `apply` (later use sites). Both lists contain records with `chunk` and `sentence_id` |
 | `manifest.json` | `sha256` mapping each of the six content filenames to its lowercase SHA-256 digest |

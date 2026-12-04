@@ -6,9 +6,9 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import PositiveInt
+from pydantic import Field, PositiveInt, SerializerFunctionWrapHandler, model_serializer
 
 from soc.episode import (
     Approval,
@@ -43,6 +43,18 @@ class Preference(Record):
     id: str
     text: str
     brief_clause_ids: list[str]
+    question_aliases: (
+        Annotated[list[NonBlank], Field(min_length=2, max_length=3)] | None
+    ) = None
+
+    @model_serializer(mode="wrap")
+    def legacy_shape(self, handler: SerializerFunctionWrapHandler) -> dict[str, object]:
+        data: dict[str, object] = handler(self)
+        return {
+            key: value
+            for key, value in data.items()
+            if key != "question_aliases" or value is not None
+        }
 
 
 class PlantedError(Record):

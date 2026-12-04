@@ -852,3 +852,54 @@ episode: 84/90 branches (93.3%)
 ```
 
 All other floors passed. No live call or main-run artifact was modified.
+
+## A10: deterministic principal aliases and unmatched replies — 4 December 2026
+
+Private answer keys support preference groups with IDs, answers and two or three
+`question_aliases`. Matching uses the existing NFKC/case/whitespace normalization.
+Duplicate normalized questions or preference IDs are rejected before cache access.
+Legacy flat answer maps remain supported for fixtures and operational questions.
+
+The default `main` principal profile refuses fallback callbacks. Unmatched
+questions return exactly “No stated preference; follow the brief” and are logged
+as PrincipalAnswered workload, including cached responses; repeated logical IDs
+remain idempotent. Only the requested answer is returned. Unasked preferences and
+full key contents never reach worker prompts. A term/dispute still requiring a
+principal rendering becomes unverified on the fixed guidance reply: it is not
+copied into translation or ratified as a decision. Authors can improve aliases
+before freeze; unknown preferences are not fabricated into correctness credit.
+
+Main policy fingerprints bind the fixed-reply behavior. The live launcher uses
+`principal-main-v1.sqlite` within the existing campaign, leaving historical
+`principal.sqlite` and the spend/call caches intact. Old fallback caches cannot be
+silently reused under the new main policy. Explicit `profile="fixture"` retains
+the old callback/unknown behavior and legacy fingerprint for offline fixtures;
+this profile is not exposed by the main live launcher.
+
+Frozen hidden preferences may carry aliases. Missing optional alias fields keep
+the old serialization shape. The authoring-side command below requires authored
+aliases, exports only principal preferences/aliases (no seeds/expected answers),
+refuses output inside the episode or overwriting an existing key, and creates the
+private file with mode 0600. It prints a count, not private values.
+
+```sh
+uv run --locked --offline python -m eval.principal_keys EPISODE PRIVATE_DIR/principal.json
+```
+
+Seven new scenarios in `test_principal_aliases.py` cover alias normalization,
+workload/idempotence, callback and ambiguity rejection, policy-cache binding,
+private export/CLI, invalid actor handling, and unstated-preference translation/
+ratification guards in SOC and RAG. The legacy fallback test now explicitly opts
+into fixture mode. `ruff format` ran; final `./scripts/check` exited 0:
+
+```text
+All checks passed!
+145 files already formatted
+Success: no issues found in 68 source files
+Contracts: 1 kept, 0 broken.
+485 passed, 3 deselected in 83.58s (0:01:23)
+principal: 27/28 branches (96.4%)
+```
+
+All other floors passed. No live call or existing campaign cache was modified by
+this implementation/test run. Alias coverage still needs author review before freeze.

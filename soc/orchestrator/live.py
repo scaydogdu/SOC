@@ -27,7 +27,7 @@ from soc.orchestrator.model_triad import ModelTeam, run_model_ledger_episode
 from soc.orchestrator.prompts import digest, json_text
 from soc.orchestrator.runner import ExperimentSettings, RunResult, RunSpec, run_episode
 from soc.orchestrator.spend_ops import spend_main
-from soc.principal.simulator import PrincipalSimulator
+from soc.principal.simulator import MAIN_POLICY, PrincipalSimulator
 from soc.providers.anthropic import AnthropicProvider
 from soc.providers.cache import ResponseCache
 from soc.providers.client import (
@@ -518,7 +518,7 @@ async def run_live_soc(
         )
     principal = PrincipalSimulator(
         answer_key,
-        root / "principal.sqlite",
+        root / f"{MAIN_POLICY}.sqlite",
         episode_id=spec.episode_id,
         actor=Actor(agent="principal", model="simulator", role="principal"),
     )

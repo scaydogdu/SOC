@@ -29,7 +29,12 @@ def test_principal_cache_is_shared_and_each_logical_answer_counts_once(tmp_path)
     async def scenario():
         for arm in ("cross-examination", "principal-only"):
             simulator = PrincipalSimulator(
-                key, cache, episode_id="toy", actor=CLIENT, fallback=fallback
+                key,
+                cache,
+                episode_id="toy",
+                actor=CLIENT,
+                fallback=fallback,
+                profile="fixture",
             )
             with open_run_ledger(
                 TOY, tmp_path / f"{arm}.sqlite", arm, authority=AUTHORITY

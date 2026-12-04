@@ -41,7 +41,11 @@ from soc.orchestrator.ledger_runner import (
 )
 from soc.orchestrator.prompts import digest, json_text
 from soc.orchestrator.runner import ExperimentSettings, _write
-from soc.principal.simulator import PrincipalSimulator, UnansweredQuestion
+from soc.principal.simulator import (
+    NO_STATED_PREFERENCE,
+    PrincipalSimulator,
+    UnansweredQuestion,
+)
 from soc.providers.client import (
     CacheMiss,
     ModelClient,
@@ -691,6 +695,10 @@ class ModelTriad:
             answer = await memory.answer(
                 f"{task.chunk_id}/r{task.round_number}/{sid}", question
             )
+            if answer == NO_STATED_PREFERENCE:
+                # No preference is guidance, not an authorized rendering. Preserve
+                # the logged workload without publishing or ratifying the reply.
+                raise TriadCallFailed(Outcome.UNVERIFIED)
             return PrincipalResolution(rendering=answer)
 
         result = await run_triad(

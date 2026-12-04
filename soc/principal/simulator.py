@@ -8,6 +8,9 @@ from asyncio import Lock
 from collections.abc import Awaitable, Callable
 from contextlib import closing
 from pathlib import Path
+from typing import Annotated, Literal
+
+from pydantic import Field
 
 from soc.episode import BriefChange, NonBlank, Record, read_yaml
 from soc.ledger.models import Actor, BriefChanged, Event, PrincipalAnswered
@@ -17,8 +20,19 @@ from soc.providers.client import configured_credentials, ensure_no_credentials
 type Fallback = Callable[[str], Awaitable[str | None]]
 
 
+class PreferenceAnswer(Record):
+    id: NonBlank
+    answer: NonBlank
+    question_aliases: Annotated[list[NonBlank], Field(min_length=2, max_length=3)]
+
+
 class AnswerKey(Record):
-    answers: dict[NonBlank, NonBlank]
+    answers: dict[NonBlank, NonBlank] = Field(default_factory=dict)
+    preferences: list[PreferenceAnswer] = Field(default_factory=list)
+
+
+NO_STATED_PREFERENCE = "No stated preference; follow the brief"
+MAIN_POLICY = "principal-main-v1"
 
 
 class UnansweredQuestion(LookupError):
@@ -35,6 +49,23 @@ def normalize_question(question: str) -> str:
 class PrincipalSimulator:
     """One episode's principal. Reuse a cache path across experimental conditions."""
 
+    @staticmethod
+    def validate_key(key: AnswerKey) -> dict[str, str]:
+        entries = [
+            *key.answers.items(),
+            *(
+                (question, row.answer)
+                for row in key.preferences
+                for question in row.question_aliases
+            ),
+        ]
+        answers = {normalize_question(q): answer for q, answer in entries}
+        if len(answers) != len(entries) or len(
+            {row.id for row in key.preferences}
+        ) != len(key.preferences):
+            raise ValueError("answer key has duplicate normalized questions")
+        return answers
+
     def __init__(
         self,
         key_path: Path,
@@ -43,22 +74,36 @@ class PrincipalSimulator:
         episode_id: str,
         actor: Actor,
         fallback: Fallback | None = None,
+        profile: Literal["main", "fixture"] = "main",
     ) -> None:
         if actor.role != "principal" or not episode_id.strip():
             raise ValueError("a principal actor and episode ID are required")
+        if profile not in {"main", "fixture"} or (
+            profile == "main" and fallback is not None
+        ):
+            raise ValueError("main principal profile forbids fallback callbacks")
         key = read_yaml(key_path, AnswerKey)
-        self._answers = {
-            normalize_question(q): answer for q, answer in key.answers.items()
-        }
-        if len(self._answers) != len(key.answers):
-            raise ValueError("answer key has duplicate normalized questions")
-        encoded = json.dumps(self._answers, sort_keys=True, ensure_ascii=False)
+        self._answers = self.validate_key(key)
+        # Fixture mode retains the old behavioral fingerprint. Main mode binds the
+        # new unmatched-answer policy so old fallback cache entries cannot leak in.
+        encoded = json.dumps(
+            self._answers
+            if profile == "fixture"
+            else {
+                "policy": MAIN_POLICY,
+                "answers": self._answers,
+                "unmatched": NO_STATED_PREFERENCE,
+            },
+            sort_keys=True,
+            ensure_ascii=False,
+        )
         ensure_no_credentials(configured_credentials(), encoded)
         self.fingerprint = hashlib.sha256(encoded.encode()).hexdigest()
         self._path = cache_path
         self._episode_id = episode_id
         self._actor = actor
         self._fallback = fallback
+        self._profile = profile
         self._lock = Lock()
         cache_path.parent.mkdir(parents=True, exist_ok=True)
         with closing(sqlite3.connect(cache_path)) as db, db:
@@ -112,7 +157,9 @@ class PrincipalSimulator:
                 ).fetchone()
                 if row is None:
                     answer = self._answers.get(normalized)
-                    if answer is None and self._fallback is not None:
+                    if answer is None and self._profile == "main":
+                        answer = NO_STATED_PREFERENCE
+                    elif answer is None and self._fallback is not None:
                         answer = await self._fallback(normalized)
                     if answer is None or not answer.strip():
                         raise UnansweredQuestion(normalized)
