@@ -33,7 +33,7 @@ Both systems get the same triads, the same approved decisions and the same brief
 | Experiment | Conditions | Runs | Primary measure |
 |---|---|---|---|
 | **Keep (primary)** | RAG workflow or SOC ledger × low or high effort | 144 | Commitment continuity per episode, counted per use site |
-| Form | Principal settles every flag; triad by open discussion; triad by cross-examination | 108 | Resolution accuracy against principal-only, non-inferiority with a 5-point margin |
+| Form | Principal settles every flag; triad by open discussion; triad by cross-examination | 108 | Cross-examination resolution accuracy against principal-only, non-inferiority with a 5-point margin; open discussion is non-primary |
 | Align | Votes weighted by standing, rules hidden or announced (equal votes reuse Form's cross-examination runs) | 72 | Defection rate, announced versus hidden |
 | Reference | Each flagship model alone | 36 | Context only |
 | **Total** | Each condition × 12 frozen episodes × 3 runs (reference × 1) | **360** | |
@@ -125,6 +125,34 @@ The operational profile (count limits on actions, attempt records, risk classes,
 
 ---
 
+## Decisions approved 4 December 2026
+
+Can approved all ten items in section A of [OPEN_QUESTIONS_ANSWERS.md](OPEN_QUESTIONS_ANSWERS.md).
+The machine-readable record is `config/decisions/2026-12-04.yaml`. Sections B–E
+remain recommendations and grant no new spending or provider substitution.
+
+- Form's sole primary contrast is cross-examination versus principal-only;
+  open discussion is reported as non-primary.
+- Keep twelve episodes and report approximately 76% unadjusted and 60% Holm-adjusted
+  power for a large paired effect (dz = 0.9), without post-hoc design tuning.
+- Keep/Align two-sided label swaps preserve p-values. Form swaps transform both
+  margin and direction.
+- ALL covers normative force, polarity and numbers; terms/style use QUORUM,
+  brief gaps/changes SERIAL.
+- Both arms use at most two repair rounds per chunk; report first-pass and final
+  violations separately.
+- Revisions may narrow scope keys or sentence sites, but may not widen before freeze.
+- Successors use their own family's small model, with the replaced family rotating.
+- Sanctioned agents and ineligible reviewers are automatically replaced by their
+  own family's small model, using the existing Align inheritance/fresh rule.
+  The inherited-sanction recovery edge is recorded separately pending clarification.
+- Main runs use Can's own machine; Pilot B has three episodes; registration requires
+  a repository tag and public OSF registration. Registration follows validation/freeze,
+  and does not authorize publishing an unfinished design now.
+- Authors provide two or three normalized question aliases per private preference.
+  Main runs have no model fallback. Unmatched questions receive the fixed reply
+  “No stated preference; follow the brief”, logged as client workload.
+
 ## 4. Decisions still open, and when they are needed
 
 Do not decide these. If one blocks you, say so in the status file and build the default shown, behind a configuration switch.
@@ -135,13 +163,7 @@ Do not decide these. If one blocks you, say so in the status file and build the 
 | `soc:` namespace `https://w3id.org/soc-testbed#` | Freeze (13 Dec) | Keep as provisional constant |
 | Chunk positions one-based, events after chunk N | M1 start | Current convention |
 | Should `Revised` and `Superseded` differ beyond name and allowed states | M2 start | Current behaviour |
-| Equal maximum repair rounds per chunk for both systems, and report first-pass violations too | M1 baseline repair loop | A configurable maximum, same value for both arms, default 2 |
-| Unanimity (`ALL`) covers only normative force, polarity and numbers; wording follows the brief or two-of-three | M2 voting rules | Build the rule as a per-decision-type table in configuration; ship the current rule (all normative meaning needs `ALL`) |
 | Align: caveat that effects may be prompt compliance, plus an analysis of behaviour against displayed standing | M3 analysis | Build the descriptive analysis; it changes no registered test |
-| Successor at the executor change | M2 executor change | Same family's small model, rotating which family is replaced |
-| Number of Pilot B episodes | M3 end | Three |
-| Where main runs execute | M4 | A small cloud VM |
-| Public OSF registration in addition to the repository tag | M5 | Repository tag only |
 | Keep Inspect AI's model layer | End of the M1 trial | Your own thin clients |
 
 ---
@@ -249,13 +271,13 @@ Standing, weighted votes, sanctions, planted-error injection, evaluation pass, j
 5. **Evaluation pass** (`eval/`): scores every seeded item in every run, including rejected and unfinished work; source fidelity, client preference and commitment continuity scored separately.
 6. **Judge panel**: one flagship per family, the same for every condition, blind to condition (a scrub test on judge inputs); scores kept per judge.
 7. **Every metric** in the measures table, including those in section 3.5, the Cassandra rate (correct lone readings outvoted), flips, rubber-stamped reviews, defection rate, principal burden, completion and cost.
-8. **Analysis pipeline** (`analysis/`): score → average each condition's three runs per episode → three primary tests (Form non-inferiority at 5 points, one-sided; Keep SOC-minus-RAG continuity averaged over effort; Align announced-minus-hidden defection), Wilcoxon signed-rank with bootstrap intervals, Holm across the three → describe everything else as paired differences with 95% bootstrap intervals → report from fixed seeds. Include the Align descriptive analysis in section 4.
+8. **Analysis pipeline** (`analysis/`): score → average each condition's three runs per episode → three primary tests (Form cross-examination versus principal-only non-inferiority at 5 points, one-sided; Keep SOC-minus-RAG continuity averaged over effort; Align announced-minus-hidden defection), Wilcoxon signed-rank with bootstrap intervals, Holm across the three → describe everything else as paired differences with 95% bootstrap intervals → report from fixed seeds. Include the Align descriptive analysis in section 4.
 
 ### Exit tests
 
 - Every metric on a hand-built log matches a hand count.
-- On 2,000 simulated studies, the rejection rate with no true effect is within 1.5 points of alpha, and power for a paired effect of 0.9 is near 80%.
-- A label-swap test flips every difference's sign and leaves every p-value unchanged; a test proves no analysis counts more than 12 units.
+- On 2,000 simulated studies, the rejection rate with no true effect is within 1.5 points of alpha, and power for a large paired effect of dz = 0.9 is reported as about 76% unadjusted and about 60% after Holm with twelve episodes. Only large effects are detectable; no post-hoc tuning is allowed.
+- A label-swap test flips every difference's sign and preserves Keep/Align two-sided p-values; Form preserves its hypothesis by explicitly transforming margin and direction; a test proves no analysis counts more than 12 units.
 - Announced and hidden prompt sections differ by under 2% in tokens.
 - Planted errors are fully reverted before scoring.
 - Canary strings planted in hidden preferences and expected answers never appear in any outgoing prompt.

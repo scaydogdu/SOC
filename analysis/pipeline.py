@@ -46,6 +46,7 @@ class Contrast(Record):
 class AnalysisSpec(Record):
     version: NonBlank
     form_mode: Literal["cross_examination", "open_discussion", "pooled"]
+    exploratory: bool = False
     seed: int
     bootstrap_samples: int = Field(gt=0)
     alpha: float = Field(gt=0, lt=1, allow_inf_nan=False)
@@ -53,6 +54,10 @@ class AnalysisSpec(Record):
 
     @model_validator(mode="after")
     def planned_family(self) -> Self:
+        if not self.exploratory and self.form_mode != "cross_examination":
+            raise ValueError(
+                "approved Form primary is cross-examination versus principal-only; other modes must be exploratory"
+            )
         if {row.experiment for row in self.contrasts} != set(METRICS):
             raise ValueError("analysis requires exactly Form, Keep and Align")
         # Canonical normalized condition labels preserve the plan's direction and
@@ -138,6 +143,7 @@ def analyze(rows: Sequence[MetricScore], spec: AnalysisSpec) -> dict[str, object
         "excluded_rows": len(rows) - used,
         "tests": tests,
         "registration_verified": False,
+        "primary_analysis": not spec.exploratory,
         "scope": "normalized explicit metrics; no automatic outcome definition or registration approval",
     }
 

@@ -779,3 +779,43 @@ All other floors passed. No paid call, outcome amendment, numerical calibration
 policy, main run or complete M3 exit is claimed. Real reference labels, validated
 flagship routes, metric definitions and the pending primary/power decisions are
 still needed before applying this pipeline to study results.
+
+## Approved section A decisions — 4 December 2026
+
+Read `OPEN_QUESTIONS_ANSWERS.md` first. Its section A records Can's agreement to
+all ten recommendations. The decision source and machine-readable
+`config/decisions/2026-12-04.yaml` now accompany the updated project/open-question
+records. Sections B–E remain recommendations. No licensing, billing settlement,
+provider fallback, tokenizer-endpoint or new numerical calibration policy was
+adopted from those sections.
+
+Form's primary is cross-examination versus principal-only. The analysis driver
+rejects another Form mode unless `exploratory: true`; exploratory reports identify
+`primary_analysis: false`. Power wording now reports the measured approximately
+76% raw/60% Holm-adjusted large-effect power, preserving twelve units. Label-swap
+wording distinguishes the two-sided tests from transformed-margin Form.
+
+ALL scope, two repair rounds, scope narrowing, same-family small successors,
+automatic same-family replacement, local hosting, three Pilot B episodes,
+repository-plus-OSF registration and deterministic principal aliases/fixed replies
+are recorded as approved. Code still needing implementation is not represented
+as delivered by this record. In particular A8's inherited-sanction recovery edge
+is under clarification; inherited standing/weight stay unchanged. Registration
+occurs after validation/freeze, not by publishing an unfinished design now.
+
+`test_approved_primary_form_rejects_unselected_modes_without_exploratory_marker`
+was added first and failed on the missing guard. `ruff format` ran;
+`./scripts/check` exited 0:
+
+```text
+All checks passed!
+141 files already formatted
+Success: no issues found in 67 source files
+Contracts: 1 kept, 0 broken.
+473 passed, 3 deselected in 82.71s (0:01:22)
+paired_analysis: 50/54 branches (92.6%)
+```
+
+All other branch floors passed. Runtime A5/A6/A10 changes follow separately.
+No live model, OSF publication, spending or campaign change was made. Existing
+untracked cooperation and semantic-layer design documents are left untouched.

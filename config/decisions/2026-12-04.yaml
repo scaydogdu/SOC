@@ -1,0 +1,42 @@
+# Section A only. Sections B–E of the source remain recommendations.
+id: OPEN-A-2026-12-04
+decided_by: Can
+date: "2026-12-04"
+source: OPEN_QUESTIONS_ANSWERS.md#A
+A1:
+  form_primary: cross_examination_vs_principal_only
+  open_discussion: non_primary
+A2:
+  episodes: 12
+  effect_dz: 0.9
+  power_reporting: unadjusted_and_holm_adjusted
+  redesign_authorized: false
+A3:
+  two_sided_label_swap: invariant
+  non_inferiority_swap: transform_margin_and_direction
+A4:
+  ALL: [normative_force, polarity, numbers]
+  QUORUM: [term, style]
+  SERIAL: [brief_gap, brief_change]
+A5:
+  max_repair_rounds: 2
+  arms: shared
+  report: [first_pass_violations, final_violations]
+A6:
+  revision_scope: narrowing_only
+  fields: [scope_keys, sentence_ids]
+A7:
+  successor: same_family_small
+  family_schedule: rotate_across_episodes
+A8:
+  automatic_replacement: same_family_small
+  standing: existing_align_arm_rule
+  recovery_detail: pending_clarification
+A9:
+  main_run_host: own_machine
+  pilot_b_episodes: 3
+  registration: [repository_tag, public_osf]
+A10:
+  aliases_per_preference: [2, 3]
+  main_model_fallback: false
+  unmatched_reply: "No stated preference; follow the brief"

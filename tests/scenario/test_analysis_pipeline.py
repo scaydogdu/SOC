@@ -7,6 +7,7 @@ def spec(mode="cross_examination"):
     return AnalysisSpec(
         version="synthetic-only",
         form_mode=mode,
+        exploratory=mode != "cross_examination",
         seed=177,
         bootstrap_samples=200,
         alpha=0.05,
@@ -121,3 +122,13 @@ def test_pipeline_cli_uses_only_the_explicit_spec(tmp_path, monkeypatch, capsys)
     result = json.loads(capsys.readouterr().out)
     assert result["episodes"] == 12 and result["family_size"] == 3
     assert len(result["specification_sha256"]) == 64
+
+
+def test_approved_primary_form_rejects_unselected_modes_without_exploratory_marker():
+    for mode in ("open_discussion", "pooled"):
+        raw = spec(mode).model_dump(mode="json")
+        raw.pop("exploratory", None)
+        with pytest.raises(ValueError, match="cross-examination"):
+            AnalysisSpec.model_validate(raw)
+    assert analyze(scores(), spec())["primary_analysis"]
+    assert not analyze(scores(), spec("open_discussion"))["primary_analysis"]
