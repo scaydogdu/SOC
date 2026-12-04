@@ -5,7 +5,14 @@ from dataclasses import dataclass, replace
 
 from soc.baseline.retrieval import Embedder, HybridIndex, RetrievalConfig
 from soc.enforce.checker import Checker
-from soc.episode import Approval, Brief, Episode, Revision, approval_sites
+from soc.episode import (
+    Approval,
+    Brief,
+    Episode,
+    Revision,
+    approval_sites,
+    revision_scope,
+)
 from soc.memory import (
     ChunkInput,
     ChunkOutput,
@@ -110,11 +117,16 @@ class RAGMemory:
         if key not in self._notes:
             raise ValueError(f"cannot revise an unapproved decision: {key}")
         previous = self._notes[key][-1].decision
+        keys, sites = revision_scope(
+            revision, previous.scope_keys, previous.sentence_ids, self._episode
+        )
         active = {clause.id for clause in brief.clauses}
         current = replace(
             previous,
             ref=DecisionRef(key, previous.ref.version + 1),
             value=revision.value,
+            scope_keys=keys,
+            sentence_ids=sites,
             brief_clause_ids=tuple(
                 clause_id
                 for clause_id in previous.brief_clause_ids
@@ -157,7 +169,11 @@ class RAGMemory:
 
     def affected_chunks(self, change: DecisionChange) -> tuple[int, ...]:
         old = change.previous.value
-        if old == change.current.value:
+        if (
+            old == change.current.value
+            and change.previous.scope_keys == change.current.scope_keys
+            and change.previous.sentence_ids == change.current.sentence_ids
+        ):
             return ()
         return tuple(
             position

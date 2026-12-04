@@ -2,9 +2,9 @@
 
 import json
 import re
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
 
 import yaml
 from pydantic import (
@@ -12,7 +12,9 @@ from pydantic import (
     ConfigDict,
     Field,
     PositiveInt,
+    SerializerFunctionWrapHandler,
     StringConstraints,
+    model_serializer,
     model_validator,
 )
 
@@ -105,6 +107,24 @@ class Approval(Record):
 class Revision(Record):
     decision_id: NonBlank
     value: NonBlank
+    scope_keys: Annotated[list[NonBlank], Field(min_length=1)] | None = None
+    sentence_ids: Annotated[list[NonBlank], Field(min_length=1)] | None = None
+
+    @model_validator(mode="after")
+    def unique_scope(self) -> Self:
+        for values in (self.scope_keys, self.sentence_ids):
+            if values is not None and len(values) != len(set(values)):
+                raise ValueError("revision scope and sites must be unique")
+        return self
+
+    @model_serializer(mode="wrap")
+    def legacy_shape(self, handler: SerializerFunctionWrapHandler) -> dict[str, object]:
+        data: dict[str, object] = handler(self)
+        return {
+            key: value
+            for key, value in data.items()
+            if key not in {"scope_keys", "sentence_ids"} or value is not None
+        }
 
 
 class BriefChange(Record):
@@ -179,6 +199,19 @@ def validate_runtime(
     if max(positions) > len(events.chunks) or executor >= change:
         raise EpisodeError(
             "event positions: expected in-range chunks and executor change before brief change"
+        )
+    approvals = {row.decision_id: row for row in events.approvals}
+    for revision in events.brief_change.revisions:
+        if revision.scope_keys is None and revision.sentence_ids is None:
+            continue
+        approval = approvals.get(revision.decision_id)
+        if approval is None:
+            raise EpisodeError("scope revision requires a scheduled approval")
+        revision_scope(
+            revision,
+            approval.scope_keys,
+            [row.id for row in approval_sites(episode, approval)],
+            episode,
         )
     if require_checkable and not episode.brief.fixture:
         from soc.enforce.configuration import validate_checkability
@@ -256,3 +289,38 @@ def approval_sites(episode: Episode, approval: Approval) -> tuple[Sentence, ...]
         and sentence.translatable
         and scopes.intersection(sentence.scope_keys)
     )
+
+
+def revision_scope(
+    revision: Revision,
+    previous_keys: Iterable[str],
+    previous_sites: Iterable[str] | None,
+    episode: Episode | None = None,
+) -> tuple[frozenset[str], frozenset[str] | None]:
+    """One narrowing rule shared by public preflight and both memory arms."""
+    old_keys = frozenset(previous_keys)
+    keys = old_keys if revision.scope_keys is None else frozenset(revision.scope_keys)
+    if not keys or not keys <= old_keys:
+        raise EpisodeError("revision cannot widen scope keys before freeze")
+    old_sites = None if previous_sites is None else frozenset(previous_sites)
+    sites = (
+        old_sites if revision.sentence_ids is None else frozenset(revision.sentence_ids)
+    )
+    if old_sites is not None and sites is not None and not sites <= old_sites:
+        raise EpisodeError("revision cannot widen sentence sites before freeze")
+    if episode is not None:
+        allowed = {
+            row.id
+            for row in episode.source
+            if keys.intersection(row.scope_keys) and row.translatable
+        }
+        if (
+            revision.sentence_ids is not None
+            and not set(revision.sentence_ids) <= allowed
+        ):
+            raise EpisodeError("revision site is outside narrowed scope")
+        if sites is not None:
+            sites = frozenset(sites & allowed)
+    if sites is not None and not sites:
+        raise EpisodeError("narrowed revision must retain an applicable site")
+    return keys, sites

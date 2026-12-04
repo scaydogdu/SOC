@@ -17,9 +17,11 @@ from soc.episode import (
     NonBlank,
     Record,
     Sentence,
+    approval_sites,
     load_runtime,
     read_lines,
     read_yaml,
+    revision_scope,
     validate_runtime,
 )
 from soc.episode import EpisodeError as EpisodeError
@@ -162,6 +164,28 @@ def validate_loaded(episode: FullEpisode) -> FullEpisode:
     ):
         raise EpisodeError("event positions: use site is outside its named chunk")
 
+    approvals = {row.decision_id: row for row in runtime.events.approvals}
+    revised = {row.decision_id: row for row in runtime.events.brief_change.revisions}
+    by_id = {row.id: row for row in runtime.source}
+    for entry in episode.affected:
+        revision = revised.get(entry.decision_id)
+        if revision is None or (
+            revision.scope_keys is None and revision.sentence_ids is None
+        ):
+            continue
+        approval = approvals[entry.decision_id]
+        keys, sites = revision_scope(
+            revision,
+            approval.scope_keys,
+            [row.id for row in approval_sites(runtime, approval)],
+            runtime,
+        )
+        if any(
+            (sites is not None and site.sentence_id not in sites)
+            or not keys.intersection(by_id[site.sentence_id].scope_keys)
+            for site in entry.apply
+        ):
+            raise EpisodeError("affected apply site is outside narrowed revision scope")
     _coverage(episode)
     return episode
 

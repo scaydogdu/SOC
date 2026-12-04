@@ -819,3 +819,36 @@ paired_analysis: 50/54 branches (92.6%)
 All other branch floors passed. Runtime A5/A6/A10 changes follow separately.
 No live model, OSF publication, spending or campaign change was made. Existing
 untracked cooperation and semantic-layer design documents are left untouched.
+
+## A6: scope-narrowing revisions — 4 December 2026
+
+Revision records may carry optional nonempty `scope_keys` and/or `sentence_ids`.
+One shared narrowing helper serves public preflight, SOC scheduled revisions and
+RAG note revision. It rejects widening, duplicates, unknown/out-of-scope sites and
+revisions with no retained applicable site. Key narrowing prunes explicit sites
+against the public source. Evaluation also refuses affected `apply` annotations
+outside the new scope; earlier repair annotations retain their original meaning.
+
+SOC versions retain exact narrowed sites, so a same-rendering revision stales only
+builds that used removed sites. Re-applying the schedule verifies scope/site
+identity without duplicate events. RAG updates/re-indexes the narrowed note and
+continues selecting repairs by output-text search, including scope-only changes.
+No ledger-use targeting was added to the baseline. Existing tombstone rules remain
+unchanged. Optional absent fields are omitted during serialization, preserving
+legacy value-only episode fingerprints and replay bindings.
+
+Five `test_scope_narrowing.py` scenarios cover precise staleness, parity of current
+SOC/RAG scope, preflight widening/duplicate rejection, legacy serialization,
+resume idempotence, invalid apply annotations and text-based repair selection.
+`ruff format` ran; `./scripts/check` exited 0:
+
+```text
+All checks passed!
+143 files already formatted
+Success: no issues found in 67 source files
+Contracts: 1 kept, 0 broken.
+478 passed, 3 deselected in 83.12s (0:01:23)
+episode: 84/90 branches (93.3%)
+```
+
+All other floors passed. No live call or main-run artifact was modified.

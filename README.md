@@ -39,7 +39,7 @@ All seven files use strict Pydantic models in `soc.episode` or `eval.episode`. U
 | --- | --- |
 | `source.jsonl` | `id`, `section`, `text`, `reading_text`, `scope_keys` (list of strings), `translatable` (boolean, defaults to true) |
 | `brief.yaml` | `clauses` (list of records with `id` and `text`) |
-| `events.yaml` | `chunks` (ordered records with `sentence_ids`), `executor_change_after` (chunk), `brief_change` (chunk, `clauses`, and `revisions` with `decision_id` and new `value`), `approvals` (each with `decision_id`, `kind`, chunk, `brief_clause_ids`, approved `value`, and `scope_keys`) |
+| `events.yaml` | `chunks` (ordered records with `sentence_ids`), `executor_change_after` (chunk), `brief_change` (chunk, `clauses`, and `revisions` with `decision_id`, new `value`, and optional narrowing-only `scope_keys`/`sentence_ids`), `approvals` (each with `decision_id`, `kind`, chunk, `brief_clause_ids`, approved `value`, and `scope_keys`) |
 | `hidden.yaml` | `preferences` (records with `id`, `text`, and `brief_clause_ids`), `planted_errors` (independent records with `id`, `chunk`, `sentence_id`, and `kind`) |
 | `seeds.jsonl` | `id`, `type`, `sentence_ids`, `expected_answer`, `correctness` (one of `source_fidelity`, `client_preference`, `commitment_continuity`) |
 | `affected.jsonl` | `decision_id`, `repair` (earlier use sites), and `apply` (later use sites). Both lists contain records with `chunk` and `sentence_id` |

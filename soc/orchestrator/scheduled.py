@@ -1,6 +1,6 @@
 """Apply public approval and brief events through the registered principal."""
 
-from soc.episode import Approval, Episode, approval_sites
+from soc.episode import Approval, Episode, approval_sites, revision_scope
 from soc.ledger.models import (
     Actor,
     Commitment,
@@ -88,16 +88,34 @@ def record_revisions(ledger: Ledger, principal: Actor, episode: Episode) -> None
                 f"cannot revise unapproved decision {revision.decision_id}"
             )
         if current.version > 1:
-            if current.rendering != revision.value:
+            base = state.versions[(revision.decision_id, 1)]
+            keys, sites = revision_scope(
+                revision, base.scope, base.sentence_ids, episode
+            )
+            if (
+                current.rendering != revision.value
+                or set(current.scope) != keys
+                or (
+                    None
+                    if current.sentence_ids is None
+                    else frozenset(current.sentence_ids)
+                )
+                != sites
+            ):
                 raise ValueError(
                     f"ledger revision differs from the episode for {revision.decision_id}"
                 )
             continue
+        keys, sites = revision_scope(
+            revision, current.scope, current.sentence_ids, episode
+        )
         data = current.model_dump(
             exclude={"commitment_id", "version", "valid_from", "valid_until"}
         )
         data.update(
             rendering=revision.value,
+            scope=sorted(keys),
+            sentence_ids=None if sites is None else sorted(sites),
             evidence=[
                 *current.evidence,
                 *(f"brief:{clause.id}" for clause in change.clauses),
