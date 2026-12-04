@@ -16,6 +16,8 @@ Set `experiment.meaning_model` to a configured, probed roster model to enable re
 
 The main principal uses authored two-to-three question aliases and a fixed unmatched reply, with no fallback callback. `python -m eval.principal_keys EPISODE PRIVATE_KEY.json` exports a reviewed episode’s preferences to an isolated 0600 key file. The live launcher uses the versioned `principal-main-v1.sqlite` cache; legacy callback behavior requires an explicit fixture profile. An unstated preference is never used as a literal translation or binding ruling.
 
+Both runners retain first-pass findings separately from final checks in `first_pass_findings.jsonl` and `check_summary.json`. Missing/unchecked chunks remain explicit. The shared repair budget is capped at two rounds per chunk. These check counts are separate from independently evaluated correctness.
+
 ## Setup and checks
 
 With `uv` available on your PATH, run `uv sync --locked` to install the locked Python 3.12 environment. Run the every-commit suite with:

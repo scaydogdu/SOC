@@ -19,6 +19,7 @@ from soc.enforce.meaning import (
     apply_resolution,
     assess,
 )
+from soc.enforce.reporting import build_check_reports
 from soc.episode import Brief, Episode, NonBlank, load_runtime, validate_runtime
 from soc.interventions import DraftIntervention
 from soc.ledger.models import GateFinding, HeldResolution
@@ -48,7 +49,7 @@ class ExperimentSettings(BaseModel):
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
-    max_repair_rounds: int = Field(default=2, ge=0)
+    max_repair_rounds: int = Field(default=2, ge=0, le=2)
     max_output_tokens: int = Field(default=4096, gt=0)
     normative: tuple[NormativeRendering, ...] = ()
     require_checkable: bool = True
@@ -643,6 +644,19 @@ class _Execution:
             "final_findings.jsonl": final,
             "events.jsonl": self.events,
         }
+        first = {
+            cast(int, row["chunk"]): cast(list[dict[str, object]], row["findings"])
+            for row in self.violations
+            if row["round"] == 0 and row["outcome"] == Outcome.OK
+        }
+        last = {
+            cast(int, row["chunk"]): cast(list[dict[str, object]], row["findings"])
+            for row in final
+        }
+        for name, data in build_check_reports(
+            [chunk.position for chunk in chunks], first, last
+        ).items():
+            _write(directory, name, data)
         _write(
             directory,
             "unknowns.json",

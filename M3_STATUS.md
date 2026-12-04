@@ -903,3 +903,40 @@ principal: 27/28 branches (96.4%)
 
 All other floors passed. No live call or existing campaign cache was modified by
 this implementation/test run. Alias coverage still needs author review before freeze.
+
+## A5: first-pass and final check reporting — 4 December 2026
+
+The shared ExperimentSettings now rejects repair budgets above two rounds. Both
+memory arms export `first_pass_findings.jsonl` and `check_summary.json` through
+one check-reporting implementation. The first-pass snapshot uses SOC's earliest
+GateDecision for build 1 and RAG's checked round-0 candidate. Repairs, revisions,
+final rechecks and resume cannot overwrite that first observation.
+
+Every scheduled chunk appears, including unavailable/unparsed/unchecked chunks.
+Summaries expose checked/missing chunks, clear checks, violating/unknown chunks
+and finding counts separately for first pass and final output. Warnings count as
+observed violations; unknowns remain unknown. Chunk categories may overlap when
+one chunk has both a violation and an unknown. These are runtime check diagnostics,
+not independent correctness or a replacement definition of defection.
+
+Five scenarios in `test_first_pass_reporting.py` cover SOC/RAG repair followed by
+clean final checks, byte-identical first-pass resume, early budget exhaustion with
+four explicit missing chunks, shared counters and the maximum repair constraint.
+`ruff format` ran; final `./scripts/check` exited 0:
+
+```text
+All checks passed!
+147 files already formatted
+Success: no issues found in 69 source files
+Contracts: 1 kept, 0 broken.
+490 passed, 3 deselected in 77.18s (0:01:17)
+checker: 124/128 branches (96.9%)
+```
+
+All other floors passed. Earlier approved-decision, A6 and A10 pushes passed
+GitHub CI. A8 automatic replacement remains pending the recovery-permission
+clarification; no standing reset, permission waiver or unapproved B–E policy was
+applied. A7 confirms the existing same-family small successor configuration; its
+across-episode rotation belongs to the scheduled matrix. A9 hosting/registration
+requirements are recorded for M4/M5, not executed as an unfinished main run or
+public registration. No live call, billing settlement or cap change was made.

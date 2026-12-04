@@ -17,6 +17,7 @@ from soc.enforce.meaning import (
     MeaningStore,
     MeaningUnavailable,
 )
+from soc.enforce.reporting import build_check_reports
 from soc.episode import Approval, Brief, Clause, Episode, load_runtime, validate_runtime
 from soc.ledger.models import (
     BINDING_STATES,
@@ -608,6 +609,25 @@ class _LedgerExecution:
                 and findings[key].build_number == state.chunks[key].build_number
             ),
         )
+        first: dict[int, list[dict[str, object]]] = {}
+        for event in self.ledger.history():
+            if event.type != "GateDecision" or event.chunk_id not in self.chunks:
+                continue
+            gate = GateDecision.model_validate(event.payload["data"])
+            position = self.chunks[event.chunk_id].position
+            if gate.build_number == 1 and position not in first:
+                first[position] = [row.model_dump(mode="json") for row in gate.findings]
+        last = {
+            self.chunks[key].position: [
+                row.model_dump(mode="json") for row in verdict.findings
+            ]
+            for key, verdict in findings.items()
+            if key in outputs and verdict.build_number == state.chunks[key].build_number
+        }
+        for name, data in build_check_reports(
+            [chunk.position for chunk in self.chunks.values()], first, last
+        ).items():
+            _write(self.directory, name, data)
         _write(
             self.directory,
             "run.json",
