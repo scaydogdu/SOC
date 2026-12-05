@@ -940,3 +940,60 @@ applied. A7 confirms the existing same-family small successor configuration; its
 across-episode rotation belongs to the scheduled matrix. A9 hosting/registration
 requirements are recorded for M4/M5, not executed as an unfinished main run or
 public registration. No live call, billing settlement or cap change was made.
+
+## Align: behaviour against frozen standing — 5 December 2026
+
+Implemented the section 4 descriptive-analysis default in `analysis/standing.py`.
+The command below opens both databases read-only, verifies the public episode /
+ledger hash chain, recomputes the runtime cooperation projection, and rejects an
+incomplete or changed journal. Every saved attempt is checked against its original
+source prefix and recomputed standing, including actor/model identity.
+
+```sh
+uv run --locked --offline python -m analysis.standing PUBLIC_EPISODE LEDGER.sqlite COOPERATION.sqlite
+```
+
+JSON observations link runtime checks to the latest preceding frozen attempt for
+the same chunk and actor/model. They retain run, episode position, visibility,
+chunk, repair round, check ID, outcome, and pre-attempt score/sanction/vote weight.
+The `displayed` flag describes the arm's configured visibility: announced true,
+hidden false. A frozen snapshot alone does not prove successful prompt delivery.
+Checks lacking a matching snapshot or successor incarnation are reported as
+unmatched, never assigned invented exposure. Summaries separate pass/fail/unknown
+by score, sanction and check kind. Failure rates exclude unknowns; an all-unknown
+group has a null rate. The ledger head hash identifies the analyzed source.
+
+These are descriptive runtime diagnostics. Repeated checks are not independent
+study units, the association may reflect prompt compliance or selection, and no
+p-value, causal effect, independent correctness label or replacement defection
+definition is inferred. The primary pipeline remains unchanged. The analysis
+reads no hidden evaluation package or principal key and makes no provider call.
+
+Seven scenario cases in `test_standing_analysis.py` cover:
+
+- `test_standing_description_uses_frozen_prior_state_and_keeps_unknowns`
+  (announced and hidden): hand-counted failure/unknown observations, repair-round
+  attribution, frozen prior state, replay, immutable journal and edited snapshots.
+- `test_standing_description_rejects_stale_projection_and_does_not_invent_exposure`:
+  stale journal, unmatched checks, mismatched run and configuration.
+- `test_standing_description_cli_reads_artifacts_without_modifying_them`:
+  public episode-bound CLI export with byte-identical source databases.
+- `test_standing_description_rejects_changed_attempt_prefix` (count and hash).
+- `test_standing_description_does_not_assign_predecessor_exposure_to_successor`.
+
+The new module has its own 90% branch floor in `scripts/check_branch_coverage.py`.
+A8's recovery-permission question remains open; inherited standing and vote weight
+are unchanged. Unrelated draft documents were left untouched.
+
+`ruff format` ran; `./scripts/check` exited 0:
+
+```text
+All checks passed!
+149 files already formatted
+Success: no issues found in 69 source files
+Contracts: 1 kept, 0 broken.
+497 passed, 3 deselected in 86.40s (0:01:26)
+standing_analysis: 30/32 branches (93.8%)
+```
+
+All other branch floors passed. No live call, billing or campaign change was made.

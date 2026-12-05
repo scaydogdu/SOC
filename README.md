@@ -14,6 +14,14 @@ Set `experiment.meaning_model` to a configured, probed roster model to enable re
 
 `analysis.pipeline` provides an explicit, versioned three-test driver over normalized per-run metrics. It averages replicates before episode-level inference, enforces twelve units, and applies one Holm correction. Contrast/outcome choices, calibrated labels and registration remain external requirements; no primary definition is inferred. See [M3_STATUS.md](M3_STATUS.md) for replay, calibration, statistical checks and current limits.
 
+`python -m analysis.standing PUBLIC_EPISODE LEDGER.sqlite COOPERATION.sqlite`
+prints a read-only descriptive report linking runtime checks to frozen pre-attempt
+standing. It verifies the complete journal against the episode-bound ledger,
+labels configured announced versus hidden visibility, and retains unknowns and unmatched
+checks. Its failure rates are runtime diagnostics; associations may reflect
+prompt compliance and do not redefine the registered Align outcome.
+
+
 The main principal uses authored two-to-three question aliases and a fixed unmatched reply, with no fallback callback. `python -m eval.principal_keys EPISODE PRIVATE_KEY.json` exports a reviewed episode’s preferences to an isolated 0600 key file. The live launcher uses the versioned `principal-main-v1.sqlite` cache; legacy callback behavior requires an explicit fixture profile. An unstated preference is never used as a literal translation or binding ruling.
 
 Both runners retain first-pass findings separately from final checks in `first_pass_findings.jsonl` and `check_summary.json`. Missing/unchecked chunks remain explicit. The shared repair budget is capped at two rounds per chunk. These check counts are separate from independently evaluated correctness.
