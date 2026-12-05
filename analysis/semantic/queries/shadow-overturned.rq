@@ -1,0 +1,11 @@
+# Overturned provisional versions from immediate revision history.
+PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT DISTINCT ?old ?sequence WHERE {
+
+?old a soc:CommitmentVersion; soc:state "provisional"; soc:rendering ?oldRendering; soc:ruleKey ?oldRule; soc:strength ?oldStrength .
+?new prov:wasRevisionOf ?old; soc:validFrom ?sequence; soc:state ?newState; soc:rendering ?newRendering; soc:ruleKey ?newRule; soc:strength ?newStrength .
+FILTER(?newState = "revoked" || ?oldRendering != ?newRendering || ?oldRule != ?newRule || ?oldStrength != ?newStrength
+ || EXISTS { ?old soc:scope ?key . FILTER NOT EXISTS { ?new soc:scope ?key } }
+ || EXISTS { ?old soc:useSite ?sid . FILTER NOT EXISTS { ?new soc:useSite ?sid } })
+}

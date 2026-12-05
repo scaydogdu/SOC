@@ -1,0 +1,7 @@
+# What is every revision ancestor, including self, with reconciled intervals?
+PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT DISTINCT ?version ?ancestor ?start ?end WHERE {
+?version a soc:CommitmentVersion; prov:wasRevisionOf* ?ancestor .
+?ancestor a soc:CommitmentVersion; soc:validFrom ?start . OPTIONAL { ?ancestor soc:validUntil ?end }
+}

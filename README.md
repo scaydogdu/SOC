@@ -256,3 +256,77 @@ uv run --locked --offline python -m eval.authoring seal /path/to/draft
 ```
 
 The coverage report works before the event positions are filled and lists all unmet checks. Sealing validates the complete package before updating its manifest. For a nightly independent review, run `python -m eval.precheck /path/to/draft --campaign /path/to/m1-campaign` after the chosen flagship passes its high-effort probe. The precheck keeps the answer keys out of model prompts, puts reports and cache entries outside the episode, and leaves disagreements for the author to adjudicate. Seed wording differences, including paraphrases, appear for review.
+
+## Semantic audit (read-only)
+
+The semantic layer in `analysis/semantic/` exports finished SOC ledgers as
+standard TriG and audits them with twelve paired SPARQL/Python competency
+questions, a SPARQL shadow gate and analysis-only SHACL-SPARQL lifecycle rules.
+It does not change the experiment or runtime gate. Source databases are opened
+with `mode=ro`; SHA-256 checks detect changes during the audit. Only the three
+public episode files and the explicitly listed optional cooperation/final-check
+artifacts are read, plus the capture provenance sidecar `semantic_source.json`
+when present. Private keys, seeds, affected sets and hidden preferences are
+not inputs.
+
+```sh
+uv run --locked --offline python -m analysis.semantic export RUN_DIR PUBLIC_EPISODE --out run.trig
+uv run --locked --offline python -m analysis.semantic query run.trig CQ3
+uv run --locked --offline python -m analysis.semantic query run.trig analysis/semantic/queries/CQ9.rq
+uv run --locked --offline python -m analysis.semantic report RUN_DIR PUBLIC_EPISODE --out report.html
+uv run --locked --offline python -m analysis.semantic ontology --out ontology.html
+```
+
+Reports include the query text and both answers, gate comparisons, lifecycle
+pairs, an executed eighteen-fault matrix, code sizes and measured median runtimes.
+They require no network resources or JavaScript. Vocabulary IRIs appear as text.
+The JSON companion retains findings and source hashes. A mismatch exits nonzero
+**after retaining the report**; it must be reviewed rather than patched away in
+the runtime. Timings are empirical observations and can vary; RDF serialization
+and query results are deterministic for an unchanged ledger.
+
+The shadow gate uses versions, event order, scopes and use sites. It recomputes
+persistent revision-driven staleness, provisional overturns and structural
+blocks. It receives recorded **text** findings after the gate's held mapping;
+it does not reimplement Turkish matching, held mapping, post-run unverified
+assignment or standing. Recorded stale marks, structural findings and acceptance
+flags are comparison targets only. Store-owned structural findings are partitioned
+by their fixed message templates; evaluator findings sharing a rule name remain
+inputs. Legacy records do not carry a separate finding-origin field. Current-only staleness is reported separately
+because it can differ after a wording is restored without a rebuild. Counts are
+split by authority-bound versus unbound runs; ungated builds get no agreement
+credit. The tombstone query detects reuse in **declared build decisions**, with a
+scope-evidence label; missing use sites remain unknown, and arbitrary unrecorded
+translated text is outside its scope.
+
+Generate scripted examples or capture the existing scenario suite:
+
+```sh
+uv run --locked --offline python -m analysis.semantic fixtures --out /tmp/soc-semantic-fixtures
+uv run --locked --offline python -m analysis.semantic corpus --manifest /tmp/soc-semantic-fixtures/manifest.json --out /tmp/soc-semantic.html
+uv run --locked --offline pytest tests/scenario -p analysis.semantic.capture --semantic-corpus /tmp/soc-semantic-corpus
+uv run --locked --offline python -m analysis.semantic corpus --manifest /tmp/soc-semantic-corpus/manifest.json --out /tmp/soc-semantic-corpus.html
+```
+
+Use a fresh capture directory. Capture runs after fixture cleanup so test
+monkeypatches cannot affect the copy operation. It copies verified public-bound
+ledgers and three-file public episode packages; intentionally corrupted,
+unbound or unsupported sources are listed in `capture-skipped.json`. Corpus
+inputs may also be supplied as `corpus RUN_A RUN_B --episode PUBLIC_EPISODE
+--out PAGE.html`, or use each captured run's `semantic_source.json` to locate
+its public package. Future Pilot A/B/main ledgers require an explicit public
+episode binding; scripted evidence is not a live-run result.
+
+For an external SPARQL 1.1 store, create an empty dataset/database and upload the
+`.trig` file using the store's RDF import UI with format **TriG** (named graphs
+preserved). Run the fixed `.rq` files against the union of the metadata, derived
+and input graphs; recorded event graphs preserve historical snapshots, so they
+must not be unioned into an as-of-version query. The local CQ-name command constructs
+this view automatically. Custom `.rq` files see the complete dataset; constrain
+the named graphs explicitly for interval/epoch queries. Use a separate store dataset/database per run: runtime
+commitment IRIs are operation-local and are preserved verbatim. No external store
+is a dependency. The local custom-query tool refuses `SERVICE` and `FROM` to
+keep demos offline.
+
+See `SEMANTIC_STATUS.md` for the design interpretations, reproduced findings,
+source counts, tests and exact verification output.

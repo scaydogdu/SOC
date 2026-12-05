@@ -1,0 +1,8 @@
+# Which version governed each recorded use at the build snapshot?
+PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT DISTINCT ?build ?version ?snapshot WHERE {
+?build a soc:ChunkBuild; prov:used ?version; soc:ledgerSnapshot ?snapshot .
+?version soc:validFrom ?start . FILTER(?start <= ?snapshot)
+FILTER NOT EXISTS { ?version soc:validUntil ?end . FILTER(?end <= ?snapshot) }
+}

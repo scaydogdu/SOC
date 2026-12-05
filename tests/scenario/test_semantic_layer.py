@@ -1,0 +1,581 @@
+import json
+import shutil
+import sqlite3
+from datetime import UTC, datetime
+from pathlib import Path
+from unittest.mock import patch
+from uuid import UUID
+
+import pytest
+from rdflib import RDF, Dataset, Literal
+
+from analysis.semantic.data import (
+    DERIVED,
+    RECORDED,
+    S,
+    digest,
+    export,
+    key,
+    load,
+    serialize,
+    shadow_dataset,
+    unchanged,
+)
+from analysis.semantic.faults import CATALOGUE, hash_check, matrix, replay_store
+from analysis.semantic.fixtures import CLIENT, TOY, WORKER, generate
+from analysis.semantic.lifecycle import inspect
+from analysis.semantic.questions import (
+    IDS,
+    python_answers,
+)
+from analysis.semantic.questions import (
+    compare as compare_questions,
+)
+from analysis.semantic.report import audit, corpus, ontology_html, render
+from analysis.semantic.shadow import QUERIES, compare, recompute
+
+pytestmark = [
+    pytest.mark.filterwarnings(
+        "ignore:Dataset.default_context is deprecated:DeprecationWarning:rdflib"
+    ),
+    pytest.mark.filterwarnings(
+        "ignore:ConjunctiveGraph is deprecated:DeprecationWarning:rdflib.plugins.parsers.trig"
+    ),
+]
+
+
+@pytest.fixture(scope="module")
+def semantic_archives(tmp_path_factory):
+    root = tmp_path_factory.mktemp("semantic-scripted")
+
+    class FixedTime:
+        @staticmethod
+        def now(tz):
+            return datetime(2026, 12, 5, 12, 0, tzinfo=UTC)
+
+    ids = iter(UUID(int=i) for i in range(1, 1000))
+    with (
+        patch("soc.ledger.store.uuid4", side_effect=lambda: next(ids)),
+        patch("soc.ledger.store.datetime", FixedTime),
+    ):
+        manifest = generate(root)
+    return [load(Path(row["run"]), Path(row["episode"])) for row in manifest]
+
+
+def test_semantic_export_is_golden_deterministic_parseable_and_read_only(
+    semantic_archives,
+):
+    archive = semantic_archives[0]
+    before = digest(archive.run_dir / "ledger.sqlite")
+    trig = serialize(export(archive))
+    assert trig == serialize(export(load(archive.run_dir, archive.episode_dir)))
+    assert trig == (Path("tests/fixtures/semantic-history.trig")).read_text()
+    parsed = Dataset(default_union=True).parse(data=trig, format="trig")
+    assert len(parsed) == len(export(archive))
+    assert digest(archive.run_dir / "ledger.sqlite") == before
+    assert inspect(parsed)["conforms"]
+    # Derived intervals close earlier versions; their creation graphs stay open.
+    old = key("version", "D1", 1)
+    assert list(parsed.graph(DERIVED).objects(old, S.validUntil))
+    creation = key("event", archive.events[0].event_id)
+    assert not list(parsed.graph(creation).objects(old, S.validUntil))
+
+
+@pytest.mark.parametrize("index", range(7))
+def test_semantic_competency_pairs_and_shadow_gate_match_scripted_histories(
+    semantic_archives, index
+):
+    archive = semantic_archives[index]
+    ds = export(archive)
+    assert all(row["agreement"] for row in compare_questions(archive, ds))
+    assert all(row["agreement"] for row in compare(archive, ds))
+    assert inspect(ds)["conforms"]
+    replay_store(archive, [e.model_dump(mode="json") for e in archive.events])
+    hash_check([e.model_dump(mode="json") for e in archive.events])
+
+
+def test_shadow_does_not_read_targets_and_mutation_is_detected(semantic_archives):
+    history, sites = semantic_archives[:2]
+    ds = export(history)
+    original = recompute(ds)
+    assert any(r["stale"] != r["current_only_stale"] for r in original.values())
+    ds.remove_graph(RECORDED)
+    for event in history.events:
+        if event.type in {"StaleMarked", "StaleDetected", "GateDecision"}:
+            ds.remove_graph(key("event", event.event_id))
+    assert recompute(ds) == original
+    inputs = shadow_dataset(ds)
+    assert not list(inputs.triples((None, S.accepted, None)))
+    assert not list(inputs.triples((None, S.markedChunk, None)))
+    query = (QUERIES / "shadow-refresh.rq").read_text()
+    broken = query.replace("(?hasSites && EXISTS", "(false && EXISTS")
+    assert broken != query
+    assert any(not row["agreement"] for row in compare(sites, refresh_query=broken))
+
+
+def test_optional_public_artifacts_and_cooperation_are_lifted_without_private_reads(
+    semantic_archives, tmp_path, monkeypatch
+):
+    from soc.cooperation.runtime import CooperationJournal, CooperationSettings
+    from soc.orchestrator.ledger import open_run_ledger
+    from tests.scenario.test_ledger_checks import POLICY
+
+    run = tmp_path / "run"
+    shutil.copytree(semantic_archives[0].run_dir, run)
+    (run / "final_findings.jsonl").write_text(
+        json.dumps(
+            {
+                "chunk": 1,
+                "findings": [
+                    {
+                        "sentence_id": "9999-1-s01",
+                        "check_id": "held-1",
+                        "status": "unverified",
+                    }
+                ],
+            }
+        )
+        + "\n"
+    )
+    (run / "unknowns.json").write_text('{"must_checks":1}')
+    (run / "hidden.yaml").write_text("CANARY_DO_NOT_READ")
+    with open_run_ledger(TOY, run / "ledger.sqlite", "history", authority=POLICY) as (
+        _,
+        ledger,
+    ):
+        journal = CooperationJournal(
+            run / "cooperation.sqlite",
+            "history",
+            CooperationSettings(episode_position=1, visibility="hidden"),
+            (CLIENT, WORKER),
+        )
+        journal.sync(ledger)
+    original = Path.open
+
+    def guard(path, *args, **kwargs):
+        assert path.name not in {"hidden.yaml", "seeds.jsonl", "affected.jsonl"}
+        return original(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", guard)
+    archive = load(run, TOY)
+    ds = export(archive)
+    assert all(row["agreement"] for row in compare_questions(archive, ds))
+    assert python_answers(archive, "CQ11") == [
+        {
+            "chunk": "1",
+            "sentence": "9999-1-s01",
+            "check": "held-1",
+            "outcome": "unverified",
+        }
+    ]
+    assert list(ds.subjects(RDF.type, S.StandingSnapshot))
+    assert "CANARY_DO_NOT_READ" not in serialize(ds)
+    with sqlite3.connect(run / "cooperation.sqlite") as db:
+        db.execute("DROP TRIGGER source_no_update")
+        db.execute("UPDATE source_events SET records='[]'")
+    with pytest.raises(ValueError, match="projection"):
+        load(run, TOY)
+
+
+def test_semantic_input_changes_and_broken_ledgers_fail_closed(
+    semantic_archives, tmp_path
+):
+    run = tmp_path / "run"
+    shutil.copytree(semantic_archives[0].run_dir, run)
+    path = run / "ledger.sqlite"
+    with sqlite3.connect(path) as db:
+        db.execute("DROP TRIGGER event_no_update")
+        db.execute("UPDATE events SET hash='wrong' WHERE seq=1")
+    with pytest.raises(ValueError, match="hash chain"):
+        load(run, TOY)
+    source = tmp_path / "guard"
+    source.write_text("before")
+    with pytest.raises(ValueError, match="input artifact changed"):
+        with unchanged([source]):
+            source.write_text("after")
+    with pytest.raises(FileExistsError):
+        generate(semantic_archives[0].run_dir.parent)
+
+
+@pytest.fixture(scope="module")
+def semantic_fault_matrix(semantic_archives):
+    return matrix(semantic_archives)
+
+
+def test_semantic_fault_matrix_is_executed_and_distinguishes_layers(
+    semantic_fault_matrix,
+):
+    rows = {row["fault"]: row for row in semantic_fault_matrix}
+    assert set(rows) == set(CATALOGUE)
+    assert all(row["tested"] and row["caught_by_any"] for row in rows.values())
+    missing = rows["missing-ratified-quote"]["layers"]
+    assert missing["runtime_shacl_core"]["caught"] is True
+    assert missing["store"]["caught"] is False
+    assert rows["revision-cycle"]["layers"]["analysis_shacl_sparql"]["caught"] is True
+    assert rows["revision-cycle"]["layers"]["hash_chain"]["caught"] is None
+    assert rows["remove-stale-mark"]["layers"]["shadow_gate"]["caught"] is True
+    assert (
+        rows["quote-one-character"]["layers"]["analysis_shacl_sparql"]["caught"] is True
+    )
+    assert rows["unauthorized-voter"]["layers"]["store"]["caught"] is True
+
+
+def test_semantic_report_contains_paired_results_and_no_network_dependencies(
+    semantic_archives, semantic_fault_matrix
+):
+    result = corpus([semantic_archives[0]], repeats=1, faults=False)
+    result["faults"] = semantic_fault_matrix
+    assert result["all_agree"]
+    assert all(row["agreement"] for row in result["runs"][0]["lifecycle_pairs"])
+    page = render(result)
+    assert "<script" not in page and "<link" not in page and "src=" not in page
+    assert "Generated fault-injection matrix" in page
+    assert "Code" in page and "SPARQL" in page and "Python" in page
+    assert all(question in page for question in IDS)
+    reference = ontology_html()
+    assert (
+        "soc-testbed#Commitment" in reference and "AnalysisAuthorityShape" in reference
+    )
+    with pytest.raises(ValueError, match="positive"):
+        audit(semantic_archives[0], repeats=0)
+
+
+def test_semantic_cli_exports_queries_reports_and_protects_inputs(
+    semantic_archives, tmp_path, monkeypatch, capsys
+):
+    import sys
+
+    from analysis.semantic import __main__ as cli
+
+    archive = semantic_archives[0]
+
+    def call(*args):
+        monkeypatch.setattr(sys, "argv", ["semantic", *map(str, args)])
+        cli.main()
+
+    trig = tmp_path / "run.trig"
+    call("export", archive.run_dir, archive.episode_dir, "--out", trig)
+    call("query", trig, "CQ1")
+    assert json.loads(capsys.readouterr().out)
+    query = tmp_path / "query.rq"
+    query.write_text("SELECT ?s WHERE { ?s a <https://w3id.org/soc-testbed#Run> }")
+    call("query", trig, query)
+    assert json.loads(capsys.readouterr().out) == [{"s": "urn:soc:run:history"}]
+    for bad in (
+        "SELECT * WHERE { SERVICE <https://example.invalid> { ?s ?p ?o } }",
+        "SELECT * FROM <https://example.invalid> WHERE { ?s ?p ?o }",
+    ):
+        query.write_text(bad)
+        with pytest.raises(ValueError, match="offline queries"):
+            call("query", trig, query)
+    call("ontology", "--out", tmp_path / "ontology.html")
+    assert (tmp_path / "ontology.html").is_file()
+    call("fixtures", "--out", tmp_path / "generated")
+    capsys.readouterr()
+    metadata = {"runs": [], "totals": [], "faults": [], "all_agree": True}
+    monkeypatch.setattr(cli, "corpus", lambda *args, **kwargs: metadata)
+    call(
+        "report",
+        archive.run_dir,
+        archive.episode_dir,
+        "--out",
+        tmp_path / "report.html",
+    )
+    assert (tmp_path / "report.json").exists()
+    call("corpus", archive.run_dir, "--out", tmp_path / "corpus.html")
+    call(
+        "corpus",
+        archive.run_dir,
+        "--episode",
+        archive.episode_dir,
+        "--out",
+        tmp_path / "corpus.html",
+    )
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(
+        json.dumps([{"run": str(archive.run_dir), "episode": str(archive.episode_dir)}])
+    )
+    call("corpus", "--manifest", manifest, "--out", tmp_path / "corpus.html")
+    with pytest.raises(ValueError, match="duplicate"):
+        call(
+            "corpus",
+            archive.run_dir,
+            archive.run_dir,
+            "--out",
+            tmp_path / "corpus.html",
+        )
+    with pytest.raises(SystemExit):
+        call("corpus", "--out", tmp_path / "none.html")
+    with pytest.raises(SystemExit):
+        call("corpus", tmp_path, "--out", tmp_path / "none.html")
+    with pytest.raises(ValueError, match="overwrite"):
+        call(
+            "export",
+            archive.run_dir,
+            archive.episode_dir,
+            "--out",
+            archive.run_dir / "ledger.sqlite",
+        )
+    metadata["all_agree"] = False
+    with pytest.raises(SystemExit, match="findings retained"):
+        call(
+            "report",
+            archive.run_dir,
+            archive.episode_dir,
+            "--out",
+            tmp_path / "findings.html",
+        )
+    assert (tmp_path / "findings.json").exists()
+
+
+def test_semantic_capture_copies_only_verified_public_runs(semantic_archives, tmp_path):
+    from types import SimpleNamespace
+
+    from analysis.semantic.capture import (
+        capture_tree,
+        pytest_addoption,
+        pytest_runtest_teardown,
+    )
+
+    source = tmp_path / "source"
+    shutil.copytree(semantic_archives[0].run_dir, source / "run")
+    (source / "not-a-ledger.sqlite").write_bytes(b"not SQLite")
+    (source / "run" / "final_findings.jsonl").write_text("")
+    output = tmp_path / "captured"
+    entries, skipped = capture_tree(source, output, "scripted-test")
+    assert len(entries) == 1 and len(skipped) == 1
+    copy = Path(entries[0]["run"])
+    assert load(copy, Path(entries[0]["episode"])).run_id == "history"
+    assert not (copy / "episode" / "hidden.yaml").exists()
+    with pytest.raises(FileExistsError):
+        capture_tree(source, output, "scripted-test")
+    options = []
+    pytest_addoption(
+        SimpleNamespace(addoption=lambda *args, **kwargs: options.append(args))
+    )
+    assert options
+    list(
+        pytest_runtest_teardown(
+            SimpleNamespace(
+                config=SimpleNamespace(getoption=lambda _: None),
+                funcargs={},
+                nodeid="not-requested",
+            )
+        )
+    )
+    item = SimpleNamespace(
+        config=SimpleNamespace(getoption=lambda _: tmp_path / "hook"),
+        funcargs={"tmp_path": source},
+        nodeid="scripted-hook",
+    )
+    list(pytest_runtest_teardown(item))
+    assert json.loads((tmp_path / "hook" / "manifest.json").read_text())
+
+
+def test_semantic_reconciliation_rejects_edited_intervals(semantic_archives):
+    from analysis.semantic.data import reconciliation
+
+    archive = semantic_archives[0]
+    ds = export(archive)
+    assert reconciliation(archive, ds) == []
+    ds.graph(DERIVED).set((key("version", "D1", 1), S.validUntil, Literal(10000)))
+    assert reconciliation(archive, ds) == ["urn:soc:version:D1/1"]
+    assert all(not row["tested"] for row in matrix([]))
+
+
+def test_semantic_principal_ballots_are_advisory_and_valid(tmp_path):
+    from soc.ledger.models import OperationAuthority, RulingApproval, RulingBallot
+    from soc.orchestrator.ledger import open_run_ledger
+    from tests.ledger_examples import IDENTITY, RULING
+
+    ruling = RULING.model_copy(update={"ratifier": "client", "consistency": "SERIAL"})
+    identity = IDENTITY.model_copy(update={"owner": "client", "authority": "principal"})
+    with open_run_ledger(
+        TOY,
+        tmp_path / "ledger.sqlite",
+        "advisory",
+        authority=OperationAuthority(operation="toy", principal="client"),
+    ) as (_, ledger):
+        ledger.ratify(
+            CLIENT,
+            identity,
+            0,
+            ruling,
+            "principal resolution",
+            approval=RulingApproval(operation="toy", approvers=["client"]),
+            ballots=tuple(
+                RulingBallot(
+                    voter=v, choice=ruling.rendering if v == "one" else "alternative"
+                )
+                for v in ("one", "two", "three")
+            ),
+        )
+    archive = load(tmp_path, TOY)
+    ds = export(archive)
+    assert inspect(ds)["conforms"]
+    assert all(row["agreement"] for row in compare_questions(archive, ds))
+
+
+def test_semantic_python_lifecycle_pairs_report_corrupt_primitive_records(
+    semantic_archives,
+):
+    from dataclasses import replace
+
+    from analysis.semantic import rules
+    from soc.ledger.models import Event
+
+    archive = semantic_archives[4]
+    raw = [e.model_dump(mode="json") for e in archive.events]
+    first = next(e for e in raw if e["new_version"])
+    first["actor"]["agent"] = "intruder"
+    first["base_version"] = 10
+    first["payload"]["data"]["version"]["valid_from"] = first["seq"] + 1
+    binding = next(
+        e
+        for e in raw
+        if e["new_version"] and e["payload"]["data"]["version"]["state"] == "amended"
+    )
+    binding["payload"]["data"]["version"]["source_quote"]["text"] = "not in source"
+    ballot = next(e for e in raw if e["type"] == "VoteCast")
+    ballot["payload"]["data"]["voter"] = "intruder"
+    rebound = {
+        "seq": raw[-1]["seq"] + 1,
+        "event_id": "one",
+        "run_id": archive.run_id,
+        "time": raw[-1]["time"],
+        "type": "ExecutorRebound",
+        "actor": WORKER.model_dump(mode="json"),
+        "commitment_id": None,
+        "base_version": None,
+        "new_version": None,
+        "ledger_version": raw[-1]["seq"] + 1,
+        "chunk_id": None,
+        "payload": {"data": {"old_model": "a", "new_model": "b", "ledger_version": 0}},
+        "prev_hash": "",
+        "hash": "",
+    }
+    raw += [rebound, {**rebound, "seq": rebound["seq"] + 1, "event_id": "two"}]
+    broken = replace(archive, events=[Event.model_validate(e) for e in raw])
+    assert all(pair(broken) for pair in rules.PAIRS.values())
+
+
+def test_semantic_source_validation_rejects_unknown_references_and_orphan_gates(
+    semantic_archives,
+):
+    from dataclasses import replace
+
+    from analysis.semantic.data import validate_source
+    from soc.ledger.models import Event
+
+    for kind in ("ChunkBuilt", "VoteCast", "GateDecision"):
+        archive = semantic_archives[4]
+        raw = [e.model_dump(mode="json") for e in archive.events]
+        event = next(e for e in raw if e["type"] == kind)
+        if kind == "ChunkBuilt":
+            event["payload"]["data"]["uses"][0]["commitment_id"] = "unknown"
+        elif kind == "VoteCast":
+            event["payload"]["data"]["decision_id"] = "unknown"
+        else:
+            event["payload"]["data"]["build_number"] = 999
+        with pytest.raises(ValueError, match="source"):
+            validate_source(
+                replace(archive, events=[Event.model_validate(e) for e in raw])
+            )
+
+
+def test_semantic_evaluate_impact_is_input_and_resolved_held_sites_are_excluded(
+    semantic_archives, tmp_path
+):
+    from soc.ledger.models import Actor, GateFinding, HeldResolution
+    from soc.orchestrator.ledger import open_run_ledger
+    from tests.scenario.test_ledger_checks import POLICY
+
+    run = tmp_path / "run"
+    shutil.copytree(semantic_archives[0].run_dir, run)
+    with open_run_ledger(TOY, run / "ledger.sqlite", "history", authority=POLICY) as (
+        _,
+        ledger,
+    ):
+        ledger.check_builds(
+            WORKER,
+            {"chunk-1": 3},
+            evaluate=lambda *_: [
+                GateFinding(
+                    rule="impact",
+                    detail="Administrative evaluator finding",
+                    outcome="block",
+                )
+            ],
+        )
+        ledger.check_builds(
+            WORKER,
+            {"chunk-1": 3},
+            evaluate=lambda *_: [
+                GateFinding(
+                    rule="meaning",
+                    detail="Missing model",
+                    outcome="unknown",
+                    strength="must",
+                    check_id="held-1",
+                )
+            ],
+        )
+        resolver = Actor(agent="resolver", model="deterministic", role="resolver")
+        ledger.record(
+            resolver,
+            HeldResolution(
+                check_id="held-1",
+                chunk_id="chunk-1",
+                build_number=3,
+                resolver=resolver,
+                verdict="compliant",
+                rationale="Deterministic scripted resolution",
+                evidence=[],
+            ),
+            chunk_id="chunk-1",
+        )
+    (run / "final_findings.jsonl").write_text(
+        json.dumps(
+            {
+                "chunk": 1,
+                "findings": [
+                    {
+                        "sentence_id": "9999-1-s01",
+                        "check_id": "held-1",
+                        "status": "unverified",
+                    }
+                ],
+            }
+        )
+        + "\n"
+    )
+    archive = load(run, TOY)
+    ds = export(archive)
+    assert all(row["agreement"] for row in compare(archive, ds))
+    assert all(row["agreement"] for row in compare_questions(archive, ds))
+    assert python_answers(archive, "CQ11") == []
+
+
+def test_semantic_tombstone_query_requires_retired_scope_evidence(semantic_archives):
+    sites = semantic_archives[1]
+    results = python_answers(sites, "CQ12")
+    assert results and all(r["scopeStatus"] == "confirmed-site" for r in results)
+    assert all(row["agreement"] for row in compare_questions(sites, export(sites)))
+    history = python_answers(semantic_archives[0], "CQ12")
+    assert any(r["scopeStatus"] == "unknown" for r in history)
+
+
+def test_semantic_fault_matrix_never_credits_an_unsupported_baseline(
+    semantic_archives, monkeypatch
+):
+    from analysis.semantic import faults
+
+    monkeypatch.setattr(faults, "CATALOGUE", ("non-owner-ratifier",))
+
+    def unsupported(*args):
+        raise ValueError("unsupported original replay")
+
+    monkeypatch.setattr(faults, "replay_store", unsupported)
+    result = faults.matrix([semantic_archives[0]])[0]
+    assert result["layers"]["store"]["caught"] is None
+    assert "Baseline replay unsupported" in result["layers"]["store"]["reason"]

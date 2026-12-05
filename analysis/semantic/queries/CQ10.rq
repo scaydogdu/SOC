@@ -1,0 +1,6 @@
+# Which agents acted on behalf of whom in each executor epoch?
+PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT DISTINCT ?epoch ?executor ?delegatedTo WHERE {
+?epoch a soc:ExecutorEpoch; soc:executor ?executor . ?executor prov:actedOnBehalfOf+ ?delegatedTo . FILTER(?executor != ?delegatedTo)
+}

@@ -1,0 +1,10 @@
+# Who proposed/approved each version, and what episode text supports it?
+PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT DISTINCT ?version ?proposer ?approver ?evidence ?sentence ?quote WHERE {
+?version a soc:CommitmentVersion; soc:proposer ?proposer .
+OPTIONAL { ?version soc:approver ?approver }
+OPTIONAL { ?version soc:evidence ?evidence }
+OPTIONAL { ?version soc:sourceQuote ?q . ?q soc:sentenceId ?sentence; soc:text ?quote .
+ ?source a soc:Sentence; soc:sentenceId ?sentence; soc:text ?sourceText . FILTER(CONTAINS(?sourceText, ?quote)) }
+}

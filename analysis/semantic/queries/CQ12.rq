@@ -1,0 +1,22 @@
+# Which declared build decisions reuse a retired wording, with scope evidence?
+PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT DISTINCT ?build ?tombstone ?rendering ?scopeStatus WHERE {
+?tombstone a soc:Tombstoned; soc:sequence ?retired; soc:rendering ?rendering; soc:commitmentId ?id .
+?build a soc:ChunkBuild; soc:sequence ?built; soc:decision ?decision . FILTER(?built > ?retired)
+?decision soc:commitmentId ?id; soc:rendering ?rendering .
+BIND(EXISTS {
+ ?build soc:use ?site . ?site prov:used ?used . ?used soc:commitment ?identity . ?identity soc:commitmentId ?id
+} AS ?hasSites)
+BIND(EXISTS {
+ ?build soc:use ?site . ?site prov:used ?used; soc:sentenceId ?sid .
+ ?used soc:commitment ?identity . ?identity soc:commitmentId ?id .
+ FILTER(EXISTS { ?tombstone soc:useSite ?sid } || (
+  NOT EXISTS { ?tombstone soc:useSite ?any } && EXISTS {
+   ?tombstone soc:scope ?scope . ?source a soc:Sentence; soc:sentenceId ?sid; soc:scope ?scope
+  }
+ ))
+} AS ?overlap)
+FILTER(!?hasSites || ?overlap)
+BIND(IF(?hasSites, "confirmed-site", "unknown") AS ?scopeStatus)
+}

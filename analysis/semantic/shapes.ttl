@@ -1,0 +1,116 @@
+@prefix soc: <https://w3id.org/soc-testbed#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+soc:AnalysisAuthorityShape a sh:NodeShape ;
+ sh:targetClass soc:CommitmentVersion ;
+ sh:sparql [ sh:message "Authority lifecycle constraint" ; sh:select """PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT $this WHERE {
+$this soc:commitment ?id; soc:createdBy ?event; soc:ratifier ?ratifier; soc:version ?number .
+?event soc:actor ?actor . ?id soc:owner ?owner .
+FILTER(?actor != ?ratifier || EXISTS { ?id soc:authorityClass "principal" . FILTER(?actor != ?owner) }
+ || (NOT EXISTS { ?id soc:authorityClass ?class } && ?number > 1 && ?actor != ?owner)
+ || (EXISTS { ?id soc:authorityClass "triad" } && NOT EXISTS { $this soc:authorizedVoter ?actor }))
+}""" ] .
+
+soc:AnalysisIntervalsShape a sh:NodeShape ;
+ sh:targetClass soc:CommitmentVersion ;
+ sh:sparql [ sh:message "Intervals lifecycle constraint" ; sh:select """PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT $this WHERE {
+$this soc:validFrom ?start .
+FILTER(EXISTS { $this soc:validUntil ?end . FILTER(?end <= ?start) }
+ || EXISTS { ?next prov:wasRevisionOf $this; soc:validFrom ?nextStart . FILTER NOT EXISTS { $this soc:validUntil ?nextStart } }
+ || EXISTS { $this soc:validUntil ?end . FILTER NOT EXISTS { ?next prov:wasRevisionOf $this; soc:validFrom ?end } })
+}""" ] .
+
+soc:AnalysisChainShape a sh:NodeShape ;
+ sh:targetClass soc:CommitmentVersion ;
+ sh:sparql [ sh:message "Chain lifecycle constraint" ; sh:select """PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT $this WHERE {
+FILTER(EXISTS { $this prov:wasRevisionOf+ $this }
+ || EXISTS { ?first prov:wasRevisionOf $this . ?second prov:wasRevisionOf $this . FILTER(?first != ?second) }
+ || EXISTS { $this prov:wasRevisionOf ?old; soc:commitment ?id; soc:version ?v . ?old soc:commitment ?other; soc:version ?ov . FILTER(?id != ?other || ?v != ?ov + 1) }
+ || EXISTS { $this soc:version ?v . FILTER(?v > 1) FILTER NOT EXISTS { $this prov:wasRevisionOf ?old } })
+}""" ] .
+
+soc:AnalysisEpochsShape a sh:NodeShape ;
+ sh:targetClass soc:ExecutorEpoch ;
+ sh:sparql [ sh:message "Epochs lifecycle constraint" ; sh:select """PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT $this WHERE {
+$this soc:delegator ?agent; soc:validFrom ?start .
+FILTER(EXISTS { $this soc:validUntil ?end . FILTER(?end <= ?start) }
+ || EXISTS { ?other a soc:ExecutorEpoch; soc:delegator ?agent; soc:validFrom ?otherStart .
+ FILTER(?other != $this && ?otherStart >= ?start)
+ FILTER NOT EXISTS { $this soc:validUntil ?end . FILTER(?end <= ?otherStart) } })
+}""" ] .
+
+soc:AnalysisHandoverShape a sh:NodeShape ;
+ sh:targetClass soc:CommitmentVersion ;
+ sh:sparql [ sh:message "Handover lifecycle constraint" ; sh:select """PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT $this WHERE {
+$this soc:validFrom ?start; soc:createdBy ?event . ?event soc:sequence ?created . FILTER(?start != ?created)
+}""" ] .
+
+soc:AnalysisBallotsShape a sh:NodeShape ;
+ sh:targetClass soc:Ballot ;
+ sh:sparql [ sh:message "Ballots lifecycle constraint" ; sh:select """PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT $this WHERE {
+$this soc:forVersion ?version; soc:voter ?voter .
+?version soc:rendering ?rendering; soc:commitment ?identity . ?identity soc:authorityClass "triad" .
+FILTER(NOT EXISTS { ?version soc:authorizedVoter ?voter }
+ || (EXISTS { $this soc:choice ?rendering } && NOT EXISTS { ?version soc:approver ?voter })
+ || (EXISTS { ?version soc:approver ?voter } && NOT EXISTS { $this soc:choice ?rendering }))
+}""" ] .
+
+soc:AnalysisApprovalBallotsShape a sh:NodeShape ;
+ sh:targetClass soc:CommitmentVersion ;
+ sh:sparql [ sh:message "ApprovalBallots lifecycle constraint" ; sh:select """PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT $this WHERE {
+$this soc:commitment ?id; soc:approver ?approver; soc:rendering ?rendering . ?id soc:authorityClass "triad" .
+FILTER NOT EXISTS { ?ballot a soc:Ballot; soc:forVersion $this; soc:voter ?approver; soc:choice ?rendering }
+}""" ] .
+
+soc:AnalysisEvidenceShape a sh:NodeShape ;
+ sh:targetClass soc:CommitmentVersion ;
+ sh:sparql [ sh:message "Evidence lifecycle constraint" ; sh:select """PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT $this WHERE {
+$this soc:state ?state . FILTER(?state IN ("ratified", "amended"))
+FILTER NOT EXISTS { $this soc:sourceQuote ?quote . ?quote soc:sentenceId ?sid; soc:text ?text .
+?source a soc:Sentence; soc:sentenceId ?sid; soc:text ?sourceText . FILTER(CONTAINS(?sourceText, ?text)) }
+}""" ] .
+
+soc:AnalysisBuildSnapshotShape a sh:NodeShape ;
+ sh:targetClass soc:ChunkBuild ;
+ sh:sparql [ sh:message "BuildSnapshot lifecycle constraint" ; sh:select """PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT $this WHERE {
+$this soc:ledgerSnapshot ?snapshot; prov:used ?version; soc:sequence ?built . ?version soc:validFrom ?start .
+FILTER(?snapshot > ?built || ?snapshot < ?start || EXISTS { ?version soc:validUntil ?end . FILTER(?end <= ?snapshot) })
+}""" ] .
+
+soc:AnalysisUseSitesShape a sh:NodeShape ;
+ sh:targetClass soc:UseSite ;
+ sh:sparql [ sh:message "UseSites lifecycle constraint" ; sh:select """PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT $this WHERE {
+$this soc:sentenceId ?sid . FILTER NOT EXISTS { ?source a soc:Sentence; soc:sentenceId ?sid }
+}""" ] .
+
+soc:AnalysisUseShape a sh:NodeShape ; sh:targetClass soc:UseSite ;
+ sh:property [ sh:path soc:sentenceId; sh:minCount 1; sh:maxCount 1; sh:datatype xsd:string ] ;
+ sh:property [ sh:path prov:used; sh:minCount 1; sh:maxCount 1; sh:nodeKind sh:IRI ] .
+soc:AnalysisBallotShape a sh:NodeShape ; sh:targetClass soc:Ballot ;
+ sh:property [ sh:path soc:voter; sh:minCount 1; sh:maxCount 1; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path soc:forVersion; sh:minCount 1; sh:maxCount 1; sh:nodeKind sh:IRI ] .
+soc:AnalysisFindingShape a sh:NodeShape ; sh:targetClass soc:GateFinding ;
+ sh:property [ sh:path soc:rule; sh:minCount 1; sh:maxCount 1; sh:datatype xsd:string ] ;
+ sh:property [ sh:path soc:outcome; sh:minCount 1; sh:maxCount 1; sh:in ("block" "warning" "allowed" "unknown" "held" "unverified") ] .

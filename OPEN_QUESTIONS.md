@@ -37,3 +37,20 @@
 The five M2 design decisions approved on 11 November 2026 are recorded in [Section B of the second M0 review](REVIEW_M0_2.md#b-design-questions--decided-by-can-on-11-november-2026).
 
 Section A decisions are recorded in [OPEN_QUESTIONS_ANSWERS.md](OPEN_QUESTIONS_ANSWERS.md) and `config/decisions/2026-12-04.yaml`. Sections B–E of the answer document remain proposals.
+
+## Semantic audit design interpretations — 5 December 2026
+
+Implementation authorized by Can's request to implement
+`docs/superpowers/specs/2026-12-04-semantic-layer-design.md`.
+
+- The design's "only approvers can cast ballots" sentence conflicts with CQ6
+  (dissent/abstention) and the actual API. Triad ballots are checked against the
+  version's authorized triad, and supporters must equal approvers. A SERIAL
+  principal ruling can carry advisory triad ballots; those are not principal
+  approval signatures. The analysis preserves this distinction. Runtime and
+  experiment policy are unchanged; the wording is logged for reviewer attention.
+- CQ12 can prove reuse of retired wordings in recorded build decisions. Actual
+  translated artifact contents are not among this design's allowed inputs, so
+  arbitrary textual reuse is not claimed.
+- A human author is exported only when present in recorded public provenance;
+  no author identity is invented from private preferences or filesystem names.

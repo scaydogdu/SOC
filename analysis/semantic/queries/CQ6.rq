@@ -1,0 +1,8 @@
+# Which authorized ballots dissented or abstained?
+PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT DISTINCT ?version ?voter ?choice ?abstained WHERE {
+?ballot a soc:Ballot; soc:forVersion ?version; soc:voter ?voter; soc:abstained ?abstained .
+?version soc:rendering ?rendering . OPTIONAL { ?ballot soc:choice ?choice }
+FILTER(?abstained || ?choice != ?rendering)
+}

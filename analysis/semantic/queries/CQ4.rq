@@ -1,0 +1,12 @@
+# Which builds were marked stale, by which revision and detection path?
+PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT DISTINCT ?build ?revision ?path WHERE {
+?mark a soc:StaleMarked; soc:markedChunk ?chunk; soc:sequence ?marked .
+?build a soc:ChunkBuild; soc:chunkId ?chunk; soc:sequence ?built; soc:buildNumber ?number .
+FILTER(?built < ?marked)
+FILTER NOT EXISTS { ?build soc:validUntil ?rebuilt . FILTER(?rebuilt <= ?marked) }
+OPTIONAL { ?mark soc:replaced_by ?revision }
+OPTIONAL { ?mark soc:overturned ?old . ?revision prov:wasRevisionOf ?old }
+OPTIONAL { ?d a soc:StaleDetected; soc:chunkId ?chunk; soc:buildNumber ?number; soc:path ?path; soc:sequence ?detected . FILTER(?detected > ?marked) }
+}

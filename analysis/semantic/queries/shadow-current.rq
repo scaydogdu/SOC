@@ -1,0 +1,14 @@
+# Deliberately simpler current-only semantic comparison; not the history gate.
+PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT DISTINCT ?gate WHERE {
+?gate a soc:GateContext; soc:sequence ?time; soc:build ?build .
+?build soc:sequence ?built; prov:used ?used .
+FILTER(EXISTS {
+ ?used soc:overturnedAt ?overturned . FILTER(?overturned <= ?time)
+} || EXISTS {
+ ?run a soc:Run; soc:authoritySet true . ?build soc:refreshBy ?new .
+ ?new soc:validFrom ?changed . FILTER(?changed <= ?time)
+ FILTER NOT EXISTS { ?new soc:validUntil ?end . FILTER(?end <= ?time) }
+})
+}

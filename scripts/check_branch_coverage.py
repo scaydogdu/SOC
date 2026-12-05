@@ -10,6 +10,7 @@ groups = {
         "analysis/validation.py",
         "analysis/pipeline.py",
     ),
+    "semantic_analysis": ("analysis/semantic/",),
     "standing_analysis": ("analysis/standing.py",),
     "calibration": ("eval/calibration.py",),
     "judges": ("eval/judges.py", "eval/panel.py"),

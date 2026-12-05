@@ -1,0 +1,12 @@
+# Which executor epochs cover versions and do revisions cross a handover?
+PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT DISTINCT ?version ?executor ?previousExecutor ?crossed WHERE {
+?version a soc:CommitmentVersion; soc:validFrom ?time .
+OPTIONAL { ?epoch a soc:ExecutorEpoch; soc:validFrom ?start; soc:executor ?executor . FILTER(?start <= ?time)
+ FILTER NOT EXISTS { ?epoch soc:validUntil ?end . FILTER(?end <= ?time) } }
+OPTIONAL { ?version prov:wasRevisionOf ?previous . ?previous soc:validFrom ?before .
+ ?oldEpoch a soc:ExecutorEpoch; soc:validFrom ?oldStart; soc:executor ?previousExecutor . FILTER(?oldStart <= ?before)
+ FILTER NOT EXISTS { ?oldEpoch soc:validUntil ?oldEnd . FILTER(?oldEnd <= ?before) } }
+BIND(IF(BOUND(?executor) && BOUND(?previousExecutor), ?executor != ?previousExecutor, false) AS ?crossed)
+}

@@ -1,0 +1,32 @@
+# Structural blocks independently from versions, use counts and derived staleness.
+PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT DISTINCT ?gate ?rule ?commitment WHERE {
+{
+?gate a soc:GateContext; soc:sequence ?time; soc:build ?build .
+
+ ?gate soc:shadowStale true .
+ BIND(IF(EXISTS { ?build prov:used ?u . ?u soc:overturnedAt ?overturned . FILTER(?overturned <= ?time) }, "provisional", "impact") AS ?rule)
+} UNION {
+?gate a soc:GateContext; soc:sequence ?time; soc:build ?build .
+ ?build prov:used ?used . ?used soc:state "provisional"; soc:commitment ?id .
+ ?current soc:commitment ?id; soc:state "provisional"; soc:validFrom ?start .
+ FILTER(?start <= ?time)
+ FILTER NOT EXISTS { ?current soc:validUntil ?end . FILTER(?end <= ?time) }
+ ?id soc:commitmentId ?commitment; soc:decisionKind "normative" .
+ BIND("provisional" AS ?rule)
+} UNION {
+ {
+ SELECT ?gate ?used (COUNT(DISTINCT ?live) AS ?count) WHERE {
+  ?gate a soc:GateContext; soc:sequence ?time; soc:build ?build . ?build prov:used ?used .
+  ?used soc:state "provisional"; soc:commitment ?id .
+  ?current soc:commitment ?id; soc:state "provisional"; soc:validFrom ?start .
+  FILTER(?start <= ?time)
+  FILTER NOT EXISTS { ?current soc:validUntil ?end . FILTER(?end <= ?time) }
+  ?live a soc:ChunkBuild; prov:used ?used; soc:sequence ?built . FILTER(?built <= ?time)
+  FILTER NOT EXISTS { ?live soc:validUntil ?rebuilt . FILTER(?rebuilt <= ?time) }
+ } GROUP BY ?gate ?used HAVING(COUNT(DISTINCT ?live) > 3)
+ }
+ ?used soc:commitment ?id . ?id soc:commitmentId ?commitment . BIND("provisional" AS ?rule)
+}
+}

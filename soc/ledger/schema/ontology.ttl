@@ -311,3 +311,255 @@ soc:parameters a owl:DatatypeProperty ;
   rdfs:range xsd:string ;
   rdfs:label "rule parameters" ;
   rdfs:comment "The rule parameters serialized as JSON text." .
+
+soc:Ballot a owl:Class ;
+  rdfs:label "Ballot" ;
+  rdfs:comment "Analysis-only Ballot: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:Chunk a owl:Class ;
+  rdfs:label "Chunk" ;
+  rdfs:comment "Analysis-only Chunk: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:GateContext a owl:Class ;
+  rdfs:label "Gate Context" ;
+  rdfs:comment "Analysis-only Gate Context: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:GateFinding a owl:Class ;
+  rdfs:label "Gate Finding" ;
+  rdfs:comment "Analysis-only Gate Finding: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:HeldResolved a owl:Class ;
+  rdfs:label "Held Resolved" ;
+  rdfs:comment "Analysis-only Held Resolved: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:Run a owl:Class ;
+  rdfs:label "Run" ;
+  rdfs:comment "Analysis-only Run: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:Sentence a owl:Class ;
+  rdfs:label "Sentence" ;
+  rdfs:comment "Analysis-only Sentence: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:StaleDetected a owl:Class ;
+  rdfs:label "Stale Detected" ;
+  rdfs:comment "Analysis-only Stale Detected: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:StaleMarked a owl:Class ;
+  rdfs:label "Stale Marked" ;
+  rdfs:comment "Analysis-only Stale Marked: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:StandingSnapshot a owl:Class ;
+  rdfs:label "Standing Snapshot" ;
+  rdfs:comment "Analysis-only Standing Snapshot: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:Tombstoned a owl:Class ;
+  rdfs:label "Tombstoned" ;
+  rdfs:comment "Analysis-only Tombstoned: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:UnverifiedUse a owl:Class ;
+  rdfs:label "Unverified Use" ;
+  rdfs:comment "Analysis-only Unverified Use: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:UseSite a owl:Class ;
+  rdfs:label "Use Site" ;
+  rdfs:comment "Analysis-only Use Site: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:abstained a owl:DatatypeProperty ;
+  rdfs:label "abstained" ;
+  rdfs:comment "Analysis-only abstained: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:accepted a owl:DatatypeProperty ;
+  rdfs:label "accepted" ;
+  rdfs:comment "Analysis-only accepted: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:approvalPresent a owl:DatatypeProperty ;
+  rdfs:label "approval Present" ;
+  rdfs:comment "Analysis-only approval Present: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:authoritySet a owl:DatatypeProperty ;
+  rdfs:label "authority Set" ;
+  rdfs:comment "Analysis-only authority Set: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:authorizedVoter a owl:ObjectProperty ;
+  rdfs:label "authorized Voter" ;
+  rdfs:comment "Analysis-only authorized Voter: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:build a owl:ObjectProperty ;
+  rdfs:label "build" ;
+  rdfs:comment "Analysis-only build: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:build_number a owl:DatatypeProperty ;
+  rdfs:label "build number" ;
+  rdfs:comment "Analysis-only build number: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:checkId a owl:DatatypeProperty ;
+  rdfs:label "check Id" ;
+  rdfs:comment "Analysis-only check Id: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:check_id a owl:DatatypeProperty ;
+  rdfs:label "check id" ;
+  rdfs:comment "Analysis-only check id: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:choice a owl:DatatypeProperty ;
+  rdfs:label "choice" ;
+  rdfs:comment "Analysis-only choice: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:commitmentId a owl:DatatypeProperty ;
+  rdfs:label "commitment Id" ;
+  rdfs:comment "Analysis-only commitment Id: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:commitment_id a owl:DatatypeProperty ;
+  rdfs:label "commitment id" ;
+  rdfs:comment "Analysis-only commitment id: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:createdBy a owl:ObjectProperty ;
+  rdfs:label "created By" ;
+  rdfs:comment "Analysis-only created By: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:currentOnlyStale a owl:DatatypeProperty ;
+  rdfs:label "current Only Stale" ;
+  rdfs:comment "Analysis-only current Only Stale: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:decision a owl:ObjectProperty ;
+  rdfs:label "decision" ;
+  rdfs:comment "Analysis-only decision: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:delegator a owl:ObjectProperty ;
+  rdfs:label "delegator" ;
+  rdfs:comment "Analysis-only delegator: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:detail a owl:DatatypeProperty ;
+  rdfs:label "detail" ;
+  rdfs:comment "Analysis-only detail: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:dimension a owl:DatatypeProperty ;
+  rdfs:label "dimension" ;
+  rdfs:comment "Analysis-only dimension: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:end a owl:DatatypeProperty ;
+  rdfs:label "end" ;
+  rdfs:comment "Analysis-only end: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:event a owl:DatatypeProperty ;
+  rdfs:label "event" ;
+  rdfs:comment "Analysis-only event: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:eventCount a owl:DatatypeProperty ;
+  rdfs:label "event Count" ;
+  rdfs:comment "Analysis-only event Count: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:finding a owl:ObjectProperty ;
+  rdfs:label "finding" ;
+  rdfs:comment "Analysis-only finding: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:forVersion a owl:ObjectProperty ;
+  rdfs:label "for Version" ;
+  rdfs:comment "Analysis-only for Version: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:graph a owl:DatatypeProperty ;
+  rdfs:label "graph" ;
+  rdfs:comment "Analysis-only graph: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:hasSites a owl:DatatypeProperty ;
+  rdfs:label "has Sites" ;
+  rdfs:comment "Analysis-only has Sites: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:markedChunk a owl:DatatypeProperty ;
+  rdfs:label "marked Chunk" ;
+  rdfs:comment "Analysis-only marked Chunk: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:outcome a owl:DatatypeProperty ;
+  rdfs:label "outcome" ;
+  rdfs:comment "Analysis-only outcome: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:overturned a owl:ObjectProperty ;
+  rdfs:label "overturned" ;
+  rdfs:comment "Analysis-only overturned: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:overturnedAt a owl:DatatypeProperty ;
+  rdfs:label "overturned At" ;
+  rdfs:comment "Analysis-only overturned At: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:path a owl:DatatypeProperty ;
+  rdfs:label "path" ;
+  rdfs:comment "Analysis-only path: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:principal a owl:ObjectProperty ;
+  rdfs:label "principal" ;
+  rdfs:comment "Analysis-only principal: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:refreshBy a owl:ObjectProperty ;
+  rdfs:label "refresh By" ;
+  rdfs:comment "Analysis-only refresh By: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:render a owl:DatatypeProperty ;
+  rdfs:label "render" ;
+  rdfs:comment "Analysis-only render: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:replaced_by a owl:ObjectProperty ;
+  rdfs:label "replaced by" ;
+  rdfs:comment "Analysis-only replaced by: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:rule a owl:DatatypeProperty ;
+  rdfs:label "rule" ;
+  rdfs:comment "Analysis-only rule: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:ruleKey a owl:DatatypeProperty ;
+  rdfs:label "rule Key" ;
+  rdfs:comment "Analysis-only rule Key: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:runId a owl:DatatypeProperty ;
+  rdfs:label "run Id" ;
+  rdfs:comment "Analysis-only run Id: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:score a owl:DatatypeProperty ;
+  rdfs:label "score" ;
+  rdfs:comment "Analysis-only score: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:sentence a owl:ObjectProperty ;
+  rdfs:label "sentence" ;
+  rdfs:comment "Analysis-only sentence: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:sentence_id a owl:DatatypeProperty ;
+  rdfs:label "sentence id" ;
+  rdfs:comment "Analysis-only sentence id: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:shadowBlocked a owl:DatatypeProperty ;
+  rdfs:label "shadow Blocked" ;
+  rdfs:comment "Analysis-only shadow Blocked: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:shadowStale a owl:DatatypeProperty ;
+  rdfs:label "shadow Stale" ;
+  rdfs:comment "Analysis-only shadow Stale: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:start a owl:DatatypeProperty ;
+  rdfs:label "start" ;
+  rdfs:comment "Analysis-only start: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:successor a owl:ObjectProperty ;
+  rdfs:label "successor" ;
+  rdfs:comment "Analysis-only successor: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:unknownReport a owl:DatatypeProperty ;
+  rdfs:label "unknown Report" ;
+  rdfs:comment "Analysis-only unknown Report: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:unknown_cause a owl:DatatypeProperty ;
+  rdfs:label "unknown cause" ;
+  rdfs:comment "Analysis-only unknown cause: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:use a owl:ObjectProperty ;
+  rdfs:label "use" ;
+  rdfs:comment "Analysis-only use: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:verdict a owl:DatatypeProperty ;
+  rdfs:label "verdict" ;
+  rdfs:comment "Analysis-only verdict: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:voter a owl:ObjectProperty ;
+  rdfs:label "voter" ;
+  rdfs:comment "Analysis-only voter: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
+
+soc:window a owl:DatatypeProperty ;
+  rdfs:label "window" ;
+  rdfs:comment "Analysis-only window: a recorded or explicitly derived audit fact; it does not alter runtime validation." .

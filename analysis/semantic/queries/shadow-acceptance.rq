@@ -1,0 +1,9 @@
+# Held mapping is recorded text input, not recomputed.
+PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT ?gate ?accepted WHERE {
+ ?gate a soc:GateContext .
+ BIND(!(EXISTS { ?gate soc:shadowBlocked true } || EXISTS {
+  ?gate soc:finding ?finding . ?finding soc:outcome ?outcome . FILTER(?outcome IN ("block", "held", "unverified"))
+ }) AS ?accepted)
+}

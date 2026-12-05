@@ -1,0 +1,24 @@
+# Independent refresh relation; no gate outcomes, marks or structural findings.
+PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT DISTINCT ?build ?used ?new WHERE {
+
+?build a soc:ChunkBuild; prov:used ?used .
+?used soc:commitment ?identity; soc:version ?uv; soc:rendering ?ur; soc:ruleKey ?uk; soc:strength ?us; soc:hasSites ?hasSites .
+?new soc:commitment ?identity; soc:version ?nv; soc:rendering ?nr; soc:ruleKey ?nk; soc:strength ?ns; soc:state ?state .
+FILTER(?nv > ?uv)
+FILTER(
+ ?ur != ?nr || ?uk != ?nk || ?us != ?ns || ?state = "revoked" ||
+ (?hasSites && EXISTS {
+   ?used soc:useSite ?removed . FILTER NOT EXISTS { ?new soc:useSite ?removed }
+   FILTER(EXISTS { ?build soc:use ?site . ?site prov:used ?used; soc:sentenceId ?removed }
+       || NOT EXISTS { ?build soc:use ?any . ?any prov:used ?used })
+ }) ||
+ (!?hasSites && EXISTS {
+   ?used soc:scope ?removedKey . FILTER NOT EXISTS { ?new soc:scope ?removedKey }
+   FILTER(NOT EXISTS { ?build soc:use ?any . ?any prov:used ?used }
+     || EXISTS { ?build soc:use ?site . ?site prov:used ?used; soc:sentenceId ?sid .
+                 ?sentence a soc:Sentence; soc:sentenceId ?sid; soc:scope ?removedKey })
+ })
+)
+}

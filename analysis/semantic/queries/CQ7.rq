@@ -1,0 +1,7 @@
+# Which versions remain provisional and how many current chunks use them?
+PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT ?version (COUNT(DISTINCT ?build) AS ?chunks) WHERE {
+?version a soc:CommitmentVersion; soc:state "provisional" . FILTER NOT EXISTS { ?version soc:validUntil ?end }
+OPTIONAL { ?build a soc:ChunkBuild; prov:used ?version . FILTER NOT EXISTS { ?build soc:validUntil ?rebuilt } }
+} GROUP BY ?version

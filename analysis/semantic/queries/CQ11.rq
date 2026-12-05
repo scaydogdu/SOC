@@ -1,0 +1,8 @@
+# Which final held/unverified sites lack a compliant/violation resolution?
+PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT DISTINCT ?chunk ?sentence ?check ?outcome WHERE {
+?item a soc:UnverifiedUse; soc:chunkId ?chunk; soc:outcome ?outcome .
+OPTIONAL { ?item soc:sentenceId ?sentence } OPTIONAL { ?item soc:checkId ?check }
+FILTER NOT EXISTS { ?resolution a soc:HeldResolved; soc:checkId ?check; soc:verdict ?verdict . FILTER(BOUND(?check) && ?verdict IN ("compliant", "violation")) }
+}

@@ -1,0 +1,9 @@
+# Which brief clauses support which versions and dependent builds?
+PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT DISTINCT ?clause ?version ?build WHERE {
+?version a soc:CommitmentVersion; soc:evidence ?evidence . FILTER(STRSTARTS(?evidence,"brief:"))
+BIND(STRAFTER(?evidence,"brief:") AS ?clause)
+?brief a soc:BriefCitation; soc:clauseId ?clause .
+OPTIONAL { ?build a soc:ChunkBuild; prov:used ?version }
+}
