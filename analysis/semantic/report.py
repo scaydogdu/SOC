@@ -280,7 +280,7 @@ def fault_html(rows):
         "shadow_gate",
     )
     body = (
-        "<h2>Generated fault-injection matrix</h2><p>Each applicable cell records an executed check. N/A means that layer could not be exercised for that representation. Store checks are isolated with runtime SHACL disabled in an ephemeral replay. No recorded ledger is edited. Graph-only faults do not receive hash-chain or model credit.</p><table><tr><th>Corruption</th>"
+        "<h2>Generated fault-injection matrix</h2><p>Each applicable cell records an executed check. Detection credit requires a clean original baseline for the same layer, and shadow-gate credit requires baseline gate observations. Failed or unassessed baselines are retained in the evidence and receive N/A. N/A also covers checks that cannot be exercised for that representation. Store checks are isolated with runtime SHACL disabled in an ephemeral replay. No recorded ledger is edited. Graph-only faults do not receive hash-chain or model credit.</p><table><tr><th>Corruption</th>"
         + "".join("<th>" + esc(x) + "</th>" for x in layers)
         + "</tr>"
     )

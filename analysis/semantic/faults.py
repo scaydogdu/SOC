@@ -365,9 +365,46 @@ def catches(call):
     return {"caught": False, "reason": "Executed without rejection"}
 
 
+def baseline_checks(archive):
+    """Attest the original source for every layer before granting fault credit."""
+    events = [event.model_dump(mode="json") for event in archive.events]
+    checks = {}
+    for layer, call in (
+        ("pydantic", lambda: models_check(events)),
+        ("hash_chain", lambda: hash_check(events)),
+        ("store", lambda: replay_store(archive, events)),
+    ):
+        result = catches(call)
+        checks[layer] = {"passed": not result["caught"], "reason": result["reason"]}
+    dataset = export(archive)
+    validation = inspect(dataset)
+    for layer, key_ in (
+        ("runtime_shacl_core", "runtime_core"),
+        ("analysis_shacl_sparql", "analysis_sparql"),
+    ):
+        issues = validation[key_]
+        checks[layer] = {"passed": not bool(issues), "reason": issues}
+    try:
+        rows = compare(archive, dataset)
+        differences = [row for row in rows if not row["agreement"]]
+        checks["shadow_gate"] = {
+            "passed": not bool(differences) if rows else None,
+            "gate_checks": len(rows),
+            "reason": differences
+            if rows
+            else "No baseline gate observations; shadow detection cannot be assessed",
+        }
+    except (ValueError, KeyError, TypeError) as error:
+        checks["shadow_gate"] = {
+            "passed": False,
+            "reason": "Cannot form baseline gate comparison: " + str(error),
+        }
+    return checks
+
+
 def matrix(archives):
     rows = []
-    store_baselines = {}
+    baselines = {}
     for name in CATALOGUE:
         # Use the first applicable source; history restoration is essential for a
         # missing mark test, and triad sources are essential for ballot tests.
@@ -388,6 +425,10 @@ def matrix(archives):
             )
             continue
         archive, (ds, events, _, event_mutation) = candidate
+        source_key = str(archive.run_dir.resolve())
+        if source_key not in baselines:
+            baselines[source_key] = baseline_checks(archive)
+        original = baselines[source_key]
         layers = {}
         layers["pydantic"] = (
             catches(lambda events=events: models_check(events))
@@ -409,20 +450,6 @@ def matrix(archives):
             if event_mutation
             else {"caught": None, "reason": "No writable store API for graph-only fact"}
         )
-        source_key = str(archive.run_dir.resolve())
-        if source_key not in store_baselines:
-            original_events = [e.model_dump(mode="json") for e in archive.events]
-            store_baselines[source_key] = catches(
-                lambda archive=archive, original_events=original_events: replay_store(
-                    archive, original_events
-                )
-            )
-        if event_mutation and store_baselines[source_key]["caught"]:
-            layers["store"] = {
-                "caught": None,
-                "reason": "Baseline replay unsupported: "
-                + store_baselines[source_key]["reason"],
-            }
         validation = inspect(ds)
         layers["runtime_shacl_core"] = {
             "caught": bool(validation["runtime_core"]),
@@ -441,10 +468,22 @@ def matrix(archives):
                 "caught": None,
                 "reason": "Cannot form a gate comparison: " + str(error),
             }
+        for layer, baseline in original.items():
+            if baseline["passed"] is not True:
+                prefix = (
+                    "Baseline replay unsupported"
+                    if layer == "store"
+                    else "Baseline validation failed or unassessed"
+                )
+                layers[layer] = {
+                    "caught": None,
+                    "reason": prefix + ": " + str(baseline["reason"]),
+                }
         rows.append(
             {
                 "fault": name,
                 "tested": True,
+                "baseline": original,
                 "source": archive.run_id,
                 "layers": layers,
                 "caught_by_any": any(

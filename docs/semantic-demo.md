@@ -80,8 +80,11 @@ are not claimed as independently recomputed.
 Use the generated eighteen-fault matrix in the report. Removing a ratified quote
 passes the isolated store checks but fails runtime SHACL. Corrupted evidence
 text is checked against the public source by the analysis evidence constraint.
-Graph-only faults receive no hash-chain credit. Unsupported baseline replays
-receive N/A rather than an invented detection.
+Graph-only faults receive no hash-chain credit. Every credited layer must first
+pass its own unmodified baseline; failed or unassessed baselines receive N/A.
+Shadow-gate credit additionally requires original gate observations. The expanded
+evidence includes these baseline results, so a pre-existing source failure cannot
+be attributed to the injected fault.
 
 Finish with the RQ2 table: agreement, incremental code/query sizes, shared-code
 notes, cross-artifact joins and measured median runtimes. The table makes no

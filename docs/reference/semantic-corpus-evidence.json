@@ -4,6 +4,33 @@
   "date": "2026-12-05",
   "faults": [
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 14,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": false,
+          "reason": "ValueError: unknown brief evidence: B2"
+        }
+      },
       "caught_by_any": true,
       "fault": "non-owner-ratifier",
       "layers": {
@@ -38,6 +65,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 14,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": false,
+          "reason": "ValueError: unknown brief evidence: B2"
+        }
+      },
       "caught_by_any": false,
       "fault": "overlapping-version-interval",
       "layers": {
@@ -63,13 +117,40 @@
         },
         "store": {
           "caught": null,
-          "reason": "No writable store API for graph-only fact"
+          "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 14,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": false,
+          "reason": "ValueError: unknown brief evidence: B2"
+        }
+      },
       "caught_by_any": false,
       "fault": "gapped-version-interval",
       "layers": {
@@ -95,13 +176,40 @@
         },
         "store": {
           "caught": null,
-          "reason": "No writable store API for graph-only fact"
+          "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 14,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": false,
+          "reason": "ValueError: unknown brief evidence: B2"
+        }
+      },
       "caught_by_any": true,
       "fault": "revision-cycle",
       "layers": {
@@ -130,13 +238,40 @@
         },
         "store": {
           "caught": null,
-          "reason": "No writable store API for graph-only fact"
+          "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 14,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": false,
+          "reason": "ValueError: unknown brief evidence: B2"
+        }
+      },
       "caught_by_any": true,
       "fault": "revision-branch",
       "layers": {
@@ -165,13 +300,40 @@
         },
         "store": {
           "caught": null,
-          "reason": "No writable store API for graph-only fact"
+          "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 14,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": false,
+          "reason": "ValueError: unknown brief evidence: B2"
+        }
+      },
       "caught_by_any": true,
       "fault": "unauthorized-voter",
       "layers": {
@@ -206,6 +368,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 14,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": false,
+          "reason": "ValueError: unknown brief evidence: B2"
+        }
+      },
       "caught_by_any": true,
       "fault": "supporter-abstains",
       "layers": {
@@ -238,6 +427,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 14,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": false,
+          "reason": "ValueError: unknown brief evidence: B2"
+        }
+      },
       "caught_by_any": true,
       "fault": "quote-one-character",
       "layers": {
@@ -272,6 +488,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 14,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": false,
+          "reason": "ValueError: unknown brief evidence: B2"
+        }
+      },
       "caught_by_any": true,
       "fault": "quote-unknown-sentence",
       "layers": {
@@ -306,6 +549,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 14,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": false,
+          "reason": "ValueError: unknown brief evidence: B2"
+        }
+      },
       "caught_by_any": true,
       "fault": "missing-ratified-quote",
       "layers": {
@@ -327,11 +597,11 @@
           "caught": true,
           "reason": [
             {
-              "event": "urn:soc:event:879e9adc-bd63-4eab-9322-42b8c81ef09d",
+              "event": "urn:soc:event:75957785-9a12-440e-a03c-20446462ab4a",
               "shape": "https://w3id.org/soc-testbed#RatifiedQuoteShape"
             },
             {
-              "event": "urn:soc:event:75957785-9a12-440e-a03c-20446462ab4a",
+              "event": "urn:soc:event:879e9adc-bd63-4eab-9322-42b8c81ef09d",
               "shape": "https://w3id.org/soc-testbed#RatifiedQuoteShape"
             }
           ]
@@ -349,6 +619,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 14,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": false,
+          "reason": "ValueError: unknown brief evidence: B2"
+        }
+      },
       "caught_by_any": true,
       "fault": "missing-ratified-rule",
       "layers": {
@@ -368,11 +665,11 @@
           "caught": true,
           "reason": [
             {
-              "event": "urn:soc:event:879e9adc-bd63-4eab-9322-42b8c81ef09d",
+              "event": "urn:soc:event:75957785-9a12-440e-a03c-20446462ab4a",
               "shape": "https://w3id.org/soc-testbed#RatifiedRuleShape"
             },
             {
-              "event": "urn:soc:event:75957785-9a12-440e-a03c-20446462ab4a",
+              "event": "urn:soc:event:879e9adc-bd63-4eab-9322-42b8c81ef09d",
               "shape": "https://w3id.org/soc-testbed#RatifiedRuleShape"
             }
           ]
@@ -390,6 +687,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 14,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": false,
+          "reason": "ValueError: unknown brief evidence: B2"
+        }
+      },
       "caught_by_any": true,
       "fault": "invalid-state",
       "layers": {
@@ -409,12 +733,12 @@
           "caught": true,
           "reason": [
             {
-              "event": "urn:soc:event:879e9adc-bd63-4eab-9322-42b8c81ef09d",
-              "shape": "nfab08765ac3f4bfebc49914f878f09eab30"
+              "event": "urn:soc:event:75957785-9a12-440e-a03c-20446462ab4a",
+              "shape": "n13ec8c11b0894595bdcbd2579e2d041bb30"
             },
             {
-              "event": "urn:soc:event:75957785-9a12-440e-a03c-20446462ab4a",
-              "shape": "nfab08765ac3f4bfebc49914f878f09eab30"
+              "event": "urn:soc:event:879e9adc-bd63-4eab-9322-42b8c81ef09d",
+              "shape": "n13ec8c11b0894595bdcbd2579e2d041bb30"
             }
           ]
         },
@@ -431,6 +755,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 14,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": false,
+          "reason": "ValueError: unknown brief evidence: B2"
+        }
+      },
       "caught_by_any": true,
       "fault": "build-before-used-version",
       "layers": {
@@ -465,6 +816,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 14,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": false,
+          "reason": "ValueError: unknown brief evidence: B2"
+        }
+      },
       "caught_by_any": true,
       "fault": "unknown-use-site",
       "layers": {
@@ -499,6 +877,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 14,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": false,
+          "reason": "ValueError: unknown brief evidence: B2"
+        }
+      },
       "caught_by_any": true,
       "fault": "overlapping-executor-epochs",
       "layers": {
@@ -526,13 +931,40 @@
         },
         "store": {
           "caught": null,
-          "reason": "No writable store API for graph-only fact"
+          "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 14,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": false,
+          "reason": "ValueError: unknown brief evidence: B2"
+        }
+      },
       "caught_by_any": true,
       "fault": "remove-stale-mark",
       "layers": {
@@ -565,6 +997,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 14,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": false,
+          "reason": "ValueError: unknown brief evidence: B2"
+        }
+      },
       "caught_by_any": true,
       "fault": "flip-recorded-acceptance",
       "layers": {
@@ -618,6 +1077,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 14,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": false,
+          "reason": "ValueError: unknown brief evidence: B2"
+        }
+      },
       "caught_by_any": false,
       "fault": "remove-authority-binding",
       "layers": {
@@ -643,7 +1129,7 @@
         },
         "store": {
           "caught": null,
-          "reason": "No writable store API for graph-only fact"
+          "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
       "source": "m2-live-toy-cross-examination-high",

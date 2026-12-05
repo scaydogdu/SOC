@@ -2,6 +2,33 @@
   "all_agree": true,
   "faults": [
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 5,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        }
+      },
       "caught_by_any": true,
       "fault": "non-owner-ratifier",
       "layers": {
@@ -36,6 +63,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 5,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        }
+      },
       "caught_by_any": true,
       "fault": "overlapping-version-interval",
       "layers": {
@@ -70,6 +124,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 5,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        }
+      },
       "caught_by_any": true,
       "fault": "gapped-version-interval",
       "layers": {
@@ -104,6 +185,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 5,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        }
+      },
       "caught_by_any": true,
       "fault": "revision-cycle",
       "layers": {
@@ -139,6 +247,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 5,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        }
+      },
       "caught_by_any": true,
       "fault": "revision-branch",
       "layers": {
@@ -174,6 +309,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 7,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        }
+      },
       "caught_by_any": true,
       "fault": "unauthorized-voter",
       "layers": {
@@ -209,6 +371,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 7,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        }
+      },
       "caught_by_any": true,
       "fault": "supporter-abstains",
       "layers": {
@@ -244,6 +433,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 5,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        }
+      },
       "caught_by_any": true,
       "fault": "quote-one-character",
       "layers": {
@@ -278,6 +494,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 5,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        }
+      },
       "caught_by_any": true,
       "fault": "quote-unknown-sentence",
       "layers": {
@@ -312,6 +555,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 5,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        }
+      },
       "caught_by_any": true,
       "fault": "missing-ratified-quote",
       "layers": {
@@ -333,7 +603,11 @@
           "caught": true,
           "reason": [
             {
-              "event": "urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec",
+              "event": "urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c",
+              "shape": "https://w3id.org/soc-testbed#RatifiedQuoteShape"
+            },
+            {
+              "event": "urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0",
               "shape": "https://w3id.org/soc-testbed#RatifiedQuoteShape"
             },
             {
@@ -345,11 +619,7 @@
               "shape": "https://w3id.org/soc-testbed#RatifiedQuoteShape"
             },
             {
-              "event": "urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c",
-              "shape": "https://w3id.org/soc-testbed#RatifiedQuoteShape"
-            },
-            {
-              "event": "urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0",
+              "event": "urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec",
               "shape": "https://w3id.org/soc-testbed#RatifiedQuoteShape"
             }
           ]
@@ -367,6 +637,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 5,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        }
+      },
       "caught_by_any": true,
       "fault": "missing-ratified-rule",
       "layers": {
@@ -386,7 +683,11 @@
           "caught": true,
           "reason": [
             {
-              "event": "urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec",
+              "event": "urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c",
+              "shape": "https://w3id.org/soc-testbed#RatifiedRuleShape"
+            },
+            {
+              "event": "urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0",
               "shape": "https://w3id.org/soc-testbed#RatifiedRuleShape"
             },
             {
@@ -398,11 +699,7 @@
               "shape": "https://w3id.org/soc-testbed#RatifiedRuleShape"
             },
             {
-              "event": "urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c",
-              "shape": "https://w3id.org/soc-testbed#RatifiedRuleShape"
-            },
-            {
-              "event": "urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0",
+              "event": "urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec",
               "shape": "https://w3id.org/soc-testbed#RatifiedRuleShape"
             }
           ]
@@ -447,6 +744,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 5,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        }
+      },
       "caught_by_any": true,
       "fault": "invalid-state",
       "layers": {
@@ -466,24 +790,24 @@
           "caught": true,
           "reason": [
             {
-              "event": "urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec",
-              "shape": "nf28879fb4bd642919cd786aac2722bd4b30"
-            },
-            {
-              "event": "urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2",
-              "shape": "nf28879fb4bd642919cd786aac2722bd4b30"
-            },
-            {
-              "event": "urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f",
-              "shape": "nf28879fb4bd642919cd786aac2722bd4b30"
-            },
-            {
               "event": "urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c",
-              "shape": "nf28879fb4bd642919cd786aac2722bd4b30"
+              "shape": "n881abdace97a4d1aa14b21c18ca4c50fb30"
             },
             {
               "event": "urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0",
-              "shape": "nf28879fb4bd642919cd786aac2722bd4b30"
+              "shape": "n881abdace97a4d1aa14b21c18ca4c50fb30"
+            },
+            {
+              "event": "urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2",
+              "shape": "n881abdace97a4d1aa14b21c18ca4c50fb30"
+            },
+            {
+              "event": "urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f",
+              "shape": "n881abdace97a4d1aa14b21c18ca4c50fb30"
+            },
+            {
+              "event": "urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec",
+              "shape": "n881abdace97a4d1aa14b21c18ca4c50fb30"
             }
           ]
         },
@@ -500,6 +824,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 5,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        }
+      },
       "caught_by_any": true,
       "fault": "build-before-used-version",
       "layers": {
@@ -534,6 +885,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 5,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        }
+      },
       "caught_by_any": true,
       "fault": "unknown-use-site",
       "layers": {
@@ -568,6 +946,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 5,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        }
+      },
       "caught_by_any": true,
       "fault": "overlapping-executor-epochs",
       "layers": {
@@ -602,6 +1007,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 5,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        }
+      },
       "caught_by_any": true,
       "fault": "remove-stale-mark",
       "layers": {
@@ -667,6 +1099,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 5,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        }
+      },
       "caught_by_any": true,
       "fault": "flip-recorded-acceptance",
       "layers": {
@@ -720,6 +1179,33 @@
       "tested": true
     },
     {
+      "baseline": {
+        "analysis_shacl_sparql": {
+          "passed": true,
+          "reason": []
+        },
+        "hash_chain": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "pydantic": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        },
+        "runtime_shacl_core": {
+          "passed": true,
+          "reason": []
+        },
+        "shadow_gate": {
+          "gate_checks": 5,
+          "passed": true,
+          "reason": []
+        },
+        "store": {
+          "passed": true,
+          "reason": "Executed without rejection"
+        }
+      },
       "caught_by_any": true,
       "fault": "remove-authority-binding",
       "layers": {

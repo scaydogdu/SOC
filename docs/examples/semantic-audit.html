@@ -13,8 +13,35 @@
     &quot;gate_checks&quot;: 29,
     &quot;runs&quot;: 6
   }
-]</pre><h2>Generated fault-injection matrix</h2><p>Each applicable cell records an executed check. N/A means that layer could not be exercised for that representation. Store checks are isolated with runtime SHACL disabled in an ephemeral replay. No recorded ledger is edited. Graph-only faults do not receive hash-chain or model credit.</p><table><tr><th>Corruption</th><th>pydantic</th><th>store</th><th>hash_chain</th><th>runtime_shacl_core</th><th>analysis_shacl_sparql</th><th>shadow_gate</th></tr><tr><td>non-owner-ratifier</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>overlapping-version-interval</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>gapped-version-interval</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>revision-cycle</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>revision-branch</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>unauthorized-voter</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>supporter-abstains</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>quote-one-character</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>quote-unknown-sentence</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>missing-ratified-quote</td><td>not caught</td><td>not caught</td><td>caught</td><td>caught</td><td>caught</td><td>not caught</td></tr><tr><td>missing-ratified-rule</td><td>not caught</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td></tr><tr><td>invalid-state</td><td>caught</td><td>caught</td><td>caught</td><td>caught</td><td>not caught</td><td>N/A</td></tr><tr><td>build-before-used-version</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>unknown-use-site</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>overlapping-executor-epochs</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>remove-stale-mark</td><td>not caught</td><td>not caught</td><td>caught</td><td>not caught</td><td>not caught</td><td>caught</td></tr><tr><td>flip-recorded-acceptance</td><td>not caught</td><td>not caught</td><td>caught</td><td>not caught</td><td>not caught</td><td>caught</td></tr><tr><td>remove-authority-binding</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>not caught</td><td>caught</td></tr></table><details><summary>Executed evidence and reasons</summary><pre>[
+]</pre><h2>Generated fault-injection matrix</h2><p>Each applicable cell records an executed check. Detection credit requires a clean original baseline for the same layer, and shadow-gate credit requires baseline gate observations. Failed or unassessed baselines are retained in the evidence and receive N/A. N/A also covers checks that cannot be exercised for that representation. Store checks are isolated with runtime SHACL disabled in an ephemeral replay. No recorded ledger is edited. Graph-only faults do not receive hash-chain or model credit.</p><table><tr><th>Corruption</th><th>pydantic</th><th>store</th><th>hash_chain</th><th>runtime_shacl_core</th><th>analysis_shacl_sparql</th><th>shadow_gate</th></tr><tr><td>non-owner-ratifier</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>overlapping-version-interval</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>gapped-version-interval</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>revision-cycle</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>revision-branch</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>unauthorized-voter</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>supporter-abstains</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>quote-one-character</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>quote-unknown-sentence</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>missing-ratified-quote</td><td>not caught</td><td>not caught</td><td>caught</td><td>caught</td><td>caught</td><td>not caught</td></tr><tr><td>missing-ratified-rule</td><td>not caught</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td></tr><tr><td>invalid-state</td><td>caught</td><td>caught</td><td>caught</td><td>caught</td><td>not caught</td><td>N/A</td></tr><tr><td>build-before-used-version</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>unknown-use-site</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>overlapping-executor-epochs</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>remove-stale-mark</td><td>not caught</td><td>not caught</td><td>caught</td><td>not caught</td><td>not caught</td><td>caught</td></tr><tr><td>flip-recorded-acceptance</td><td>not caught</td><td>not caught</td><td>caught</td><td>not caught</td><td>not caught</td><td>caught</td></tr><tr><td>remove-authority-binding</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>not caught</td><td>caught</td></tr></table><details><summary>Executed evidence and reasons</summary><pre>[
   {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
     &quot;caught_by_any&quot;: true,
     &quot;fault&quot;: &quot;non-owner-ratifier&quot;,
     &quot;layers&quot;: {
@@ -49,6 +76,33 @@
     &quot;tested&quot;: true
   },
   {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
     &quot;caught_by_any&quot;: true,
     &quot;fault&quot;: &quot;overlapping-version-interval&quot;,
     &quot;layers&quot;: {
@@ -83,6 +137,33 @@
     &quot;tested&quot;: true
   },
   {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
     &quot;caught_by_any&quot;: true,
     &quot;fault&quot;: &quot;gapped-version-interval&quot;,
     &quot;layers&quot;: {
@@ -117,6 +198,33 @@
     &quot;tested&quot;: true
   },
   {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
     &quot;caught_by_any&quot;: true,
     &quot;fault&quot;: &quot;revision-cycle&quot;,
     &quot;layers&quot;: {
@@ -152,6 +260,33 @@
     &quot;tested&quot;: true
   },
   {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
     &quot;caught_by_any&quot;: true,
     &quot;fault&quot;: &quot;revision-branch&quot;,
     &quot;layers&quot;: {
@@ -187,6 +322,33 @@
     &quot;tested&quot;: true
   },
   {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 7,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
     &quot;caught_by_any&quot;: true,
     &quot;fault&quot;: &quot;unauthorized-voter&quot;,
     &quot;layers&quot;: {
@@ -222,6 +384,33 @@
     &quot;tested&quot;: true
   },
   {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 7,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
     &quot;caught_by_any&quot;: true,
     &quot;fault&quot;: &quot;supporter-abstains&quot;,
     &quot;layers&quot;: {
@@ -257,6 +446,33 @@
     &quot;tested&quot;: true
   },
   {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
     &quot;caught_by_any&quot;: true,
     &quot;fault&quot;: &quot;quote-one-character&quot;,
     &quot;layers&quot;: {
@@ -291,6 +507,33 @@
     &quot;tested&quot;: true
   },
   {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
     &quot;caught_by_any&quot;: true,
     &quot;fault&quot;: &quot;quote-unknown-sentence&quot;,
     &quot;layers&quot;: {
@@ -325,6 +568,33 @@
     &quot;tested&quot;: true
   },
   {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
     &quot;caught_by_any&quot;: true,
     &quot;fault&quot;: &quot;missing-ratified-quote&quot;,
     &quot;layers&quot;: {
@@ -346,7 +616,11 @@
         &quot;caught&quot;: true,
         &quot;reason&quot;: [
           {
-            &quot;event&quot;: &quot;urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec&quot;,
+            &quot;event&quot;: &quot;urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c&quot;,
+            &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedQuoteShape&quot;
+          },
+          {
+            &quot;event&quot;: &quot;urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0&quot;,
             &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedQuoteShape&quot;
           },
           {
@@ -358,11 +632,7 @@
             &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedQuoteShape&quot;
           },
           {
-            &quot;event&quot;: &quot;urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c&quot;,
-            &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedQuoteShape&quot;
-          },
-          {
-            &quot;event&quot;: &quot;urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0&quot;,
+            &quot;event&quot;: &quot;urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec&quot;,
             &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedQuoteShape&quot;
           }
         ]
@@ -380,6 +650,33 @@
     &quot;tested&quot;: true
   },
   {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
     &quot;caught_by_any&quot;: true,
     &quot;fault&quot;: &quot;missing-ratified-rule&quot;,
     &quot;layers&quot;: {
@@ -399,7 +696,11 @@
         &quot;caught&quot;: true,
         &quot;reason&quot;: [
           {
-            &quot;event&quot;: &quot;urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec&quot;,
+            &quot;event&quot;: &quot;urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c&quot;,
+            &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedRuleShape&quot;
+          },
+          {
+            &quot;event&quot;: &quot;urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0&quot;,
             &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedRuleShape&quot;
           },
           {
@@ -411,11 +712,7 @@
             &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedRuleShape&quot;
           },
           {
-            &quot;event&quot;: &quot;urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c&quot;,
-            &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedRuleShape&quot;
-          },
-          {
-            &quot;event&quot;: &quot;urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0&quot;,
+            &quot;event&quot;: &quot;urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec&quot;,
             &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedRuleShape&quot;
           }
         ]
@@ -460,6 +757,33 @@
     &quot;tested&quot;: true
   },
   {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
     &quot;caught_by_any&quot;: true,
     &quot;fault&quot;: &quot;invalid-state&quot;,
     &quot;layers&quot;: {
@@ -479,24 +803,24 @@
         &quot;caught&quot;: true,
         &quot;reason&quot;: [
           {
-            &quot;event&quot;: &quot;urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec&quot;,
-            &quot;shape&quot;: &quot;nf28879fb4bd642919cd786aac2722bd4b30&quot;
-          },
-          {
-            &quot;event&quot;: &quot;urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2&quot;,
-            &quot;shape&quot;: &quot;nf28879fb4bd642919cd786aac2722bd4b30&quot;
-          },
-          {
-            &quot;event&quot;: &quot;urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f&quot;,
-            &quot;shape&quot;: &quot;nf28879fb4bd642919cd786aac2722bd4b30&quot;
-          },
-          {
             &quot;event&quot;: &quot;urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c&quot;,
-            &quot;shape&quot;: &quot;nf28879fb4bd642919cd786aac2722bd4b30&quot;
+            &quot;shape&quot;: &quot;n881abdace97a4d1aa14b21c18ca4c50fb30&quot;
           },
           {
             &quot;event&quot;: &quot;urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0&quot;,
-            &quot;shape&quot;: &quot;nf28879fb4bd642919cd786aac2722bd4b30&quot;
+            &quot;shape&quot;: &quot;n881abdace97a4d1aa14b21c18ca4c50fb30&quot;
+          },
+          {
+            &quot;event&quot;: &quot;urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2&quot;,
+            &quot;shape&quot;: &quot;n881abdace97a4d1aa14b21c18ca4c50fb30&quot;
+          },
+          {
+            &quot;event&quot;: &quot;urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f&quot;,
+            &quot;shape&quot;: &quot;n881abdace97a4d1aa14b21c18ca4c50fb30&quot;
+          },
+          {
+            &quot;event&quot;: &quot;urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec&quot;,
+            &quot;shape&quot;: &quot;n881abdace97a4d1aa14b21c18ca4c50fb30&quot;
           }
         ]
       },
@@ -513,6 +837,33 @@
     &quot;tested&quot;: true
   },
   {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
     &quot;caught_by_any&quot;: true,
     &quot;fault&quot;: &quot;build-before-used-version&quot;,
     &quot;layers&quot;: {
@@ -547,6 +898,33 @@
     &quot;tested&quot;: true
   },
   {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
     &quot;caught_by_any&quot;: true,
     &quot;fault&quot;: &quot;unknown-use-site&quot;,
     &quot;layers&quot;: {
@@ -581,6 +959,33 @@
     &quot;tested&quot;: true
   },
   {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
     &quot;caught_by_any&quot;: true,
     &quot;fault&quot;: &quot;overlapping-executor-epochs&quot;,
     &quot;layers&quot;: {
@@ -615,6 +1020,33 @@
     &quot;tested&quot;: true
   },
   {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
     &quot;caught_by_any&quot;: true,
     &quot;fault&quot;: &quot;remove-stale-mark&quot;,
     &quot;layers&quot;: {
@@ -680,6 +1112,33 @@
     &quot;tested&quot;: true
   },
   {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
     &quot;caught_by_any&quot;: true,
     &quot;fault&quot;: &quot;flip-recorded-acceptance&quot;,
     &quot;layers&quot;: {
@@ -733,6 +1192,33 @@
     &quot;tested&quot;: true
   },
   {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
     &quot;caught_by_any&quot;: true,
     &quot;fault&quot;: &quot;remove-authority-binding&quot;,
     &quot;layers&quot;: {

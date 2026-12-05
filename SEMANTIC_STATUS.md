@@ -228,3 +228,57 @@ demo dataset confirmed CQ5 named/file/raw row counts of 3/3/10 and CQ10 counts
 of 4/4/8. Existing corpus reports need no regeneration: their query path and
 answers were already using the reconciled view. The browser inspection limit
 recorded above remains unchanged.
+
+## Fault attribution requires a clean baseline in every layer — 5 December 2026
+
+Review extended the existing store baseline safeguard to all six matrix layers.
+Before the fix, a source that already failed runtime SHACL, analysis SHACL or the
+shadow gate could make an unrelated mutation appear to be detected by that layer.
+Three regression cases reproduced this with copied SQLite histories whose hashes
+were recomputed correctly: a missing source quote already failed the two SHACL
+layers, and a deliberately incorrect recorded acceptance flag already failed the
+shadow comparison. All three tests failed against the old implementation.
+
+`baseline_checks` now records the original model, hash-chain, isolated-store,
+runtime-SHACL, analysis-SHACL and shadow-gate results. Results are cached per
+source and retained in each fault's JSON evidence. A detection gets credit only
+when its own layer passed the unmodified source. Failed or unassessed baselines
+produce N/A, with the original reason. Shadow attribution additionally requires
+at least one original gate observation; an empty comparison cannot serve as
+validation. Baseline comparison exceptions also remain unassessed.
+
+New scenario cases:
+
+- `test_semantic_fault_matrix_does_not_credit_preexisting_failures` (runtime SHACL,
+  analysis SHACL and shadow gate; three cases with hash-valid forged sources).
+- `test_semantic_fault_matrix_requires_baseline_gate_opportunities`.
+- `test_semantic_fault_matrix_keeps_baseline_comparison_errors_unassessed`.
+
+The existing full catalogue scenario now also asserts that every credited cell
+has an explicitly passing baseline. The focused baseline scenarios passed:
+`6 passed, 22 deselected in 5.36s`.
+
+Regenerated the eighteen-fault matrices in the seven-run example, the 99-source
+corpus evidence, and the local full-corpus report. No existing detection cell
+changed for these clean source corpora; they now include the baseline proof.
+Query/lifecycle answers, run/build/gate totals, and the original benchmark
+observations were preserved. Report wording, the README and the offline demo
+explain the stricter N/A semantics. No runtime, ontology, dataset, experiment,
+provider, spending or registered-measure change is involved. Browser rendering
+remains outside the verified checks under the previously recorded restriction.
+
+`ruff format` ran. The final `./scripts/check` exited 0:
+
+```text
+All checks passed!
+163 files already formatted
+Success: no issues found in 69 source files
+Contracts: 1 kept, 0 broken.
+525 passed, 3 deselected in 148.79s (0:02:28)
+semantic_analysis: 544/576 branches (94.4%)
+```
+
+All other branch floors passed. Static parsing of the regenerated example and
+full-corpus HTML also passed the no-script/resource-load checks. Source and
+corpus hashes were guarded during regeneration. The unrelated cooperation-plan
+draft was not modified or included.

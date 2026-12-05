@@ -208,6 +208,12 @@ def test_semantic_fault_matrix_is_executed_and_distinguishes_layers(
     rows = {row["fault"]: row for row in semantic_fault_matrix}
     assert set(rows) == set(CATALOGUE)
     assert all(row["tested"] and row["caught_by_any"] for row in rows.values())
+    assert all(
+        row["baseline"][layer]["passed"] is True
+        for row in rows.values()
+        for layer, cell in row["layers"].items()
+        if cell["caught"] is True
+    )
     missing = rows["missing-ratified-quote"]["layers"]
     assert missing["runtime_shacl_core"]["caught"] is True
     assert missing["store"]["caught"] is False
@@ -621,3 +627,86 @@ def test_semantic_query_files_match_named_questions_and_raw_is_explicit(
     with pytest.raises(ValueError, match="offline queries"):
         query(custom, "--raw")
     assert digest(dataset) == before
+
+
+@pytest.mark.parametrize(
+    "layer", ["runtime_shacl_core", "analysis_shacl_sparql", "shadow_gate"]
+)
+def test_semantic_fault_matrix_does_not_credit_preexisting_failures(
+    semantic_archives, tmp_path, monkeypatch, layer
+):
+    from analysis.semantic import faults
+    from soc.ledger.store import _canonical, _digest, _unpack
+
+    run = tmp_path / "invalid-baseline"
+    shutil.copytree(semantic_archives[0].run_dir, run)
+    path = run / "ledger.sqlite"
+    with sqlite3.connect(path) as db:
+        db.row_factory = sqlite3.Row
+        rows = [_unpack(row) for row in db.execute("SELECT * FROM events ORDER BY seq")]
+        if layer == "shadow_gate":
+            gate = next(row for row in reversed(rows) if row["type"] == "GateDecision")
+            gate["payload"]["data"]["accepted"] = not gate["payload"]["data"][
+                "accepted"
+            ]
+        else:
+            event = next(
+                row for row in reversed(rows) if row["new_version"] is not None
+            )
+            event["payload"]["data"]["version"]["source_quote"] = None
+            version = str(key("version", event["commitment_id"], event["new_version"]))
+            for node in event["payload"]["@graph"]:
+                if node.get("@id") == version:
+                    node.pop("sourceQuote", None)
+        db.execute("DROP TRIGGER event_no_update")
+        previous = "0" * 64
+        for row in rows:
+            row["prev_hash"] = previous
+            row.pop("hash")
+            previous = _digest(row)
+            db.execute(
+                "UPDATE events SET payload=?,prev_hash=?,hash=? WHERE seq=?",
+                (_canonical(row["payload"]), row["prev_hash"], previous, row["seq"]),
+            )
+    # The forged source has a valid hash chain but already fails the target layer.
+    archive = load(run, TOY)
+    hash_check([event.model_dump(mode="json") for event in archive.events])
+    monkeypatch.setattr(faults, "CATALOGUE", ("non-owner-ratifier",))
+    result = faults.matrix([archive])[0]
+    assert result["layers"][layer]["caught"] is None
+    assert result["baseline"][layer]["passed"] is False
+
+
+def test_semantic_fault_matrix_requires_baseline_gate_opportunities(
+    tmp_path, monkeypatch
+):
+    from analysis.semantic import faults
+    from soc.orchestrator.ledger import open_run_ledger
+    from tests.scenario.test_ledger_checks import POLICY, _ratify
+
+    with open_run_ledger(
+        TOY, tmp_path / "ledger.sqlite", "no-gates", authority=POLICY
+    ) as (_, ledger):
+        _ratify(ledger, "term", "erişim jetonu")
+    monkeypatch.setattr(faults, "CATALOGUE", ("non-owner-ratifier",))
+    row = faults.matrix([load(tmp_path, TOY)])[0]
+    assert row["baseline"]["shadow_gate"]["gate_checks"] == 0
+    assert row["baseline"]["shadow_gate"]["passed"] is None
+    assert row["layers"]["shadow_gate"]["caught"] is None
+
+
+def test_semantic_fault_matrix_keeps_baseline_comparison_errors_unassessed(
+    semantic_archives, monkeypatch
+):
+    from analysis.semantic import faults
+
+    monkeypatch.setattr(faults, "CATALOGUE", ("non-owner-ratifier",))
+
+    def unavailable(*args):
+        raise ValueError("comparison unavailable")
+
+    monkeypatch.setattr(faults, "compare", unavailable)
+    row = faults.matrix([semantic_archives[0]])[0]
+    assert row["baseline"]["shadow_gate"]["passed"] is False
+    assert row["layers"]["shadow_gate"]["caught"] is None
+    assert "comparison unavailable" in row["layers"]["shadow_gate"]["reason"]
