@@ -123,3 +123,66 @@ The sixteen named tests in `tests/scenario/test_semantic_layer.py` expand to
 
 Store fault-detection credit additionally requires a successful unmodified
 baseline replay. Unsupported baseline replays produce N/A, never a claimed catch.
+
+### Corpus evidence and demonstration artifacts
+
+The opt-in capture ran the full repository suite with
+`PYTEST_ADDOPTS='-p analysis.semantic.capture --semantic-corpus /private/tmp/soc-semantic-final-captured'`.
+The retained source inventory and per-test hashes are committed in
+`docs/reference/semantic-corpus-evidence.json`.
+
+| Source | Authority | Runs | Builds | Gate checks | Gate agreements |
+|---|---|---:|---:|---:|---:|
+| Existing scenario captures, including the timeline toy run | set | 95 | 230 | 572 | 572 |
+| Existing scenario captures | not set | 4 | 0 | 0 | 0 |
+| New API-generated semantic scenarios | set | 6 | 24 | 29 | 29 |
+| New API-generated semantic scenarios | not set | 1 | 2 | 3 | 3 |
+
+Every captured source's twelve competency pairs and six lifecycle pairs agreed:
+1,188 competency comparisons and 594 lifecycle comparisons in the existing
+99-source corpus, plus 84 and 42 in the seven new scripted runs. Empty answers
+are not disguised as nonempty evidence; per-question occupancy is retained in
+the corpus evidence. Every recorded gate check is compared separately, including
+rechecks; ungated builds receive no acceptance-agreement credit. These are audit
+counts, not independent experimental units.
+
+Capture explicitly rejected 351 candidate files: 344 lacked an episode binding
+(most are caches rather than ledgers), two came from the deliberately tampered
+cooperation-projection test, two had deliberately broken hash chains, two had
+unsupported/malformed recorded references, and one was a deliberately unsafe
+private-journal path. The exact test IDs and rejection reasons are retained.
+No rejected source is counted as an agreement.
+
+The generated eighteen-fault matrix is included in both the example report and
+the corpus evidence. Its actual detections, non-detections and N/A cells remain
+visible; store credit requires a successful baseline replay. The reports make
+no claim about Pilot A/B or main-model campaigns: no such ledgers were present
+in the workspace search.
+
+Delivered examples:
+
+- `docs/examples/semantic-audit.html` and `.json`: seven scripted sources, all
+  twelve questions, history/current-only gate comparison, lifecycle/RQ2 tables,
+  actual median timings and the generated eighteen-fault matrix.
+- `docs/examples/semantic-history.trig`: standard RDF dataset for a live query demo.
+- `docs/reference/soc-ontology.html`: offline vocabulary, shapes and example query.
+- `docs/reference/semantic-corpus-evidence.json`: existing-suite source inventory,
+  hashes, counts, rejections and generated fault evidence.
+
+Full existing-corpus HTML/JSON reports are also retained locally under
+`/private/tmp/soc-semantic-corpus/`; the committed evidence avoids duplicating
+that large page. Regeneration commands are in the README.
+
+### Report inspection limit
+
+Static parsing found zero script tags, resource-loading attributes, event-handler
+attributes, CSS imports or CSS URL loads in the example, ontology and full-corpus
+pages (2,032, 505 and 27,340 elements respectively). The pages contain no scripts
+that could produce JavaScript errors.
+
+Actual visual rendering remains **unverified**: the browser tool rejected the
+local `file://` URL under its protocol policy. No alternate browser surface,
+server workaround or policy bypass was attempted. Therefore design exit test 7
+is only statically checked, not claimed visually complete. The artifacts are
+ready for Can/Claude to open locally and review. No independent Claude review
+has been claimed.

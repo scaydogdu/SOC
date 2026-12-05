@@ -330,3 +330,11 @@ keep demos offline.
 
 See `SEMANTIC_STATUS.md` for the design interpretations, reproduced findings,
 source counts, tests and exact verification output.
+
+Committed examples: [audit report](docs/examples/semantic-audit.html),
+[JSON evidence](docs/examples/semantic-audit.json),
+[queryable TriG](docs/examples/semantic-history.trig),
+[ontology reference](docs/reference/soc-ontology.html), and
+[existing-corpus evidence](docs/reference/semantic-corpus-evidence.json).
+Open the HTML files locally; they have no external resources. Visual inspection
+was blocked in the builder's browser tooling and remains a review step.
