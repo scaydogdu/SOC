@@ -321,9 +321,11 @@ For an external SPARQL 1.1 store, create an empty dataset/database and upload th
 `.trig` file using the store's RDF import UI with format **TriG** (named graphs
 preserved). Run the fixed `.rq` files against the union of the metadata, derived
 and input graphs; recorded event graphs preserve historical snapshots, so they
-must not be unioned into an as-of-version query. The local CQ-name command constructs
-this view automatically. Custom `.rq` files see the complete dataset; constrain
-the named graphs explicitly for interval/epoch queries. Use a separate store dataset/database per run: runtime
+must not be unioned into an as-of-version query. Both CQ names and custom SELECT `.rq` files use this reconciled view by
+default. Use `query RUN.trig QUERY.rq --raw` to inspect the complete dataset,
+including the original named event graphs. In raw mode, constrain named graphs
+explicitly for interval/epoch queries. Named competency questions reject `--raw`
+so their audited meaning remains fixed. Use a separate store dataset/database per run: runtime
 commitment IRIs are operation-local and are preserved verbatim. No external store
 is a dependency. The local custom-query tool refuses `SERVICE` and `FROM` to
 keep demos offline.
@@ -338,3 +340,5 @@ Committed examples: [audit report](docs/examples/semantic-audit.html),
 [existing-corpus evidence](docs/reference/semantic-corpus-evidence.json).
 Open the HTML files locally; they have no external resources. Visual inspection
 was blocked in the builder's browser tooling and remains a review step.
+
+A short, fully offline walkthrough is in [the semantic demo guide](docs/semantic-demo.md).

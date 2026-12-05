@@ -186,3 +186,45 @@ server workaround or policy bypass was attempted. Therefore design exit test 7
 is only statically checked, not claimed visually complete. The artifacts are
 ready for Can/Claude to open locally and review. No independent Claude review
 has been claimed.
+
+## Query-file view consistency — 5 December 2026
+
+Review reproduced a CLI discrepancy on the committed history dataset: `query
+DATASET CQ5` returned three reconciled version/executor rows, while passing
+`queries/CQ5.rq` returned ten rows from the complete union of recorded and derived
+graphs. CQ10 similarly returned four versus eight rows. The fixed CQ/report
+pipeline was already using the correct view; its corpus evidence is unchanged.
+
+Custom SELECT query files now use the same reconciled competency view as CQ
+names. `--raw` explicitly selects the full dataset for custom files. Named CQs
+reject that flag so the fixed audit question cannot silently change meaning.
+Results have stable ordering and complete variable keys, including empty strings
+for missing bindings; SPARQL multiplicity is preserved. Both modes retain the
+SERVICE/FROM network restriction and source-file immutability checks.
+
+`test_semantic_query_files_match_named_questions_and_raw_is_explicit` compares all
+twelve query files with their named forms, reproduces the CQ5/CQ10 raw differences,
+checks duplicate/unbound SELECT results, rejects raw named queries and remote
+SERVICE access, and verifies the dataset hash is unchanged. The focused CLI
+scenarios passed (2 passed, 21 deselected). `docs/semantic-demo.md` supplies an
+offline walkthrough over committed artifacts, including the graph-selection
+example and the limits of the shadow-gate claim. No runtime, ontology, experiment,
+provider, spending or existing corpus-answer change is involved.
+
+Final verification for this increment: `ruff format` ran and `./scripts/check`
+exited 0:
+
+```text
+All checks passed!
+163 files already formatted
+Success: no issues found in 69 source files
+Contracts: 1 kept, 0 broken.
+520 passed, 3 deselected in 139.14s (0:02:19)
+semantic_analysis: 538/570 branches (94.4%)
+```
+
+All other branch floors passed. A subprocess smoke check against the committed
+demo dataset confirmed CQ5 named/file/raw row counts of 3/3/10 and CQ10 counts
+of 4/4/8. Existing corpus reports need no regeneration: their query path and
+answers were already using the reconciled view. The browser inspection limit
+recorded above remains unchanged.

@@ -579,3 +579,45 @@ def test_semantic_fault_matrix_never_credits_an_unsupported_baseline(
     result = faults.matrix([semantic_archives[0]])[0]
     assert result["layers"]["store"]["caught"] is None
     assert "Baseline replay unsupported" in result["layers"]["store"]["reason"]
+
+
+def test_semantic_query_files_match_named_questions_and_raw_is_explicit(
+    semantic_archives, tmp_path, monkeypatch, capsys
+):
+    import sys
+
+    from analysis.semantic.__main__ import main
+
+    archive = semantic_archives[0]
+    dataset = tmp_path / "history.trig"
+    dataset.write_text(serialize(export(archive)))
+    before = digest(dataset)
+
+    def query(question, *options):
+        monkeypatch.setattr(
+            sys, "argv", ["semantic", "query", str(dataset), str(question), *options]
+        )
+        main()
+        return json.loads(capsys.readouterr().out)
+
+    for name in IDS:
+        assert query(QUERIES / (name + ".rq")) == query(name)
+    assert len(query("CQ5")) == 3
+    assert len(query(QUERIES / "CQ5.rq", "--raw")) == 10
+    assert len(query("CQ10")) == 4
+    assert len(query(QUERIES / "CQ10.rq", "--raw")) == 8
+    with pytest.raises(SystemExit):
+        query("CQ5", "--raw")
+    capsys.readouterr()
+    # Explicit raw access must preserve SPARQL multiplicity, and stay offline.
+    custom = tmp_path / "custom.rq"
+    custom.write_text(
+        'SELECT ?value ?missing WHERE { VALUES ?value { "same" "same" } }'
+    )
+    assert query(custom) == [{"value": "same", "missing": ""}] * 2
+    custom.write_text(
+        "SELECT * WHERE { SERVICE <https://example.invalid> { ?s ?p ?o } }"
+    )
+    with pytest.raises(ValueError, match="offline queries"):
+        query(custom, "--raw")
+    assert digest(dataset) == before

@@ -8,7 +8,7 @@ from rdflib import Dataset
 
 from analysis.semantic.data import export, load, serialize, unchanged
 from analysis.semantic.fixtures import generate
-from analysis.semantic.questions import IDS, sparql_answers
+from analysis.semantic.questions import IDS, sparql_answers, view
 from analysis.semantic.report import corpus, ontology_html, render
 
 
@@ -42,6 +42,11 @@ def main():
     p = commands.add_parser("query")
     p.add_argument("dataset", type=Path)
     p.add_argument("question")
+    p.add_argument(
+        "--raw",
+        action="store_true",
+        help="Query all recorded graphs with a custom .rq file instead of the reconciled competency view",
+    )
     p = commands.add_parser("fixtures")
     p.add_argument("--out", type=Path, required=True)
     p = commands.add_parser("ontology")
@@ -57,18 +62,25 @@ def main():
         with unchanged([args.dataset]):
             ds = Dataset(default_union=True).parse(args.dataset, format="trig")
             if args.question in IDS:
+                if args.raw:
+                    parser.error(
+                        "--raw requires a custom .rq file; named competency questions use the reconciled view"
+                    )
                 result = sparql_answers(ds, args.question)
             else:
                 query_path = Path(args.question)
                 query = query_path.read_text()
                 forbid_network(query)
+                query_result = (ds if args.raw else view(ds)).query(query)
+                columns = tuple(str(variable) for variable in query_result.vars)
                 result = [
                     {
-                        str(k): None if v is None else str(v)
-                        for k, v in row.asdict().items()
+                        column: "" if row[column] is None else str(row[column])
+                        for column in columns
                     }
-                    for row in ds.query(query)
+                    for row in query_result
                 ]
+                result.sort(key=lambda row: tuple(row[column] for column in columns))
             print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
             return
     if args.command in {"export", "report"}:
