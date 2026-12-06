@@ -53,7 +53,17 @@ def rebind_executor(
     else:
         rebound_sequence = previous.ledger_version + 1
     # Use the same partial output and decisions after a crash or restart.
-    snapshot = ledger.rebuild(through=rebound_sequence)
+    return read_handover(ledger, rebound_sequence, load_output=load_output)
+
+
+def read_handover(
+    ledger: Ledger, through: int, *, load_output: Callable[[str], ChunkOutput]
+) -> ExecutorHandover:
+    """Recover the knowledge available at a recorded replacement boundary."""
+    authority = ledger.authority
+    if authority is None:
+        raise ValueError("handover requires an operation-scoped ledger")
+    snapshot = ledger.rebuild(through=through)
 
     return ExecutorHandover(
         ledger_version=snapshot.ledger_version,

@@ -32,6 +32,7 @@ EventType = Literal[
     "BriefChanged",
     "ChunkBuilt",
     "ExecutorRebound",
+    "ParticipantRebound",
     "FlagRaised",
     "FlagResolved",
     "DecisionDeclared",
@@ -188,6 +189,13 @@ class ExecutorRebound(Record):
     old_model: Text
     new_model: Text
     ledger_version: BaseVersion
+
+
+class ParticipantRebound(Record):
+    predecessor: Actor
+    successor: Actor
+    ledger_version: BaseVersion
+    reason: Text
 
 
 class FlagRaised(Record):

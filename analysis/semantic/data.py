@@ -28,6 +28,16 @@ def key(kind, *parts):
     return URIRef(iri(kind, *parts))
 
 
+def executor_models(event):
+    """Read scheduled or automatic executor transitions without treating peers as executors."""
+    data = event.payload["data"]
+    if event.type == "ExecutorRebound":
+        return data["old_model"], data["new_model"]
+    if event.type == "ParticipantRebound" and event.actor.role == "executor":
+        return data["predecessor"]["model"], data["successor"]["model"]
+    return None
+
+
 def canonical(value):
     return json.dumps(
         value,
@@ -411,14 +421,14 @@ def _export(archive: Archive) -> Dataset:
             inputs.add((node, S.voter, key("agent", data["voter"])))
             add(inputs, node, S.choice, data["choice"])
             add(inputs, node, S.abstained, data["choice"] is None)
-        elif event.type == "ExecutorRebound":
+        elif (models := executor_models(event)) is not None:
             for model, start, end in (
                 (
-                    data["old_model"],
+                    models[0],
                     epochs.get(event.actor.agent, (0, None))[0],
                     event.seq,
                 ),
-                (data["new_model"], event.seq, None),
+                (models[1], event.seq, None),
             ):
                 epoch = key("epoch", archive.run_id, event.actor.agent, start)
                 derived.add((epoch, RDF.type, S.ExecutorEpoch))
@@ -454,7 +464,7 @@ def _export(archive: Archive) -> Dataset:
                             key("agent", archive.authority["principal"]),
                         )
                     )
-            epochs[event.actor.agent] = (event.seq, data["new_model"])
+            epochs[event.actor.agent] = (event.seq, models[1])
         elif event.type in {
             "StaleMarked",
             "StaleDetected",

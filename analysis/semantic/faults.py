@@ -17,6 +17,7 @@ from soc.ledger.models import (
     Event,
     ExecutorRebound,
     GateDecision,
+    ParticipantRebound,
     Ruling,
     RulingBallot,
     VersionChange,
@@ -219,12 +220,14 @@ def models_check(events):
         elif event.type in {
             "ChunkBuilt",
             "ExecutorRebound",
+            "ParticipantRebound",
             "GateDecision",
             "VoteCast",
         }:
             {
                 "ChunkBuilt": ChunkBuilt,
                 "ExecutorRebound": ExecutorRebound,
+                "ParticipantRebound": ParticipantRebound,
                 "GateDecision": GateDecision,
                 "VoteCast": VoteCast,
             }[event.type].model_validate(data)
@@ -331,6 +334,13 @@ def replay_store(archive, events):
                             ChunkBuilt.model_validate(data),
                             chunk_id=raw["chunk_id"],
                             base_build=data["build_number"] - 1,
+                        )
+                    elif kind == "ParticipantRebound":
+                        ledger.record(
+                            actor,
+                            ParticipantRebound.model_validate(
+                                d | {"ledger_version": ledger.snapshot().ledger_version}
+                            ),
                         )
                     elif kind == "ExecutorRebound":
                         ledger.record(

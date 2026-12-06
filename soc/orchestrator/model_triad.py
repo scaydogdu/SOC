@@ -1,14 +1,14 @@
 """Drive the existing triad protocol through the shared structured model client."""
 
 from collections.abc import Awaitable, Callable, Mapping
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field, replace
 from fractions import Fraction
 from pathlib import Path
 
 from pydantic import BaseModel
 
 from soc.cooperation.prompts import PromptPair, PromptRenderer
-from soc.cooperation.runtime import CooperationJournal
+from soc.cooperation.runtime import CooperationJournal, actor_key
 from soc.enforce.checker import Checker
 from soc.enforce.meaning import MeaningResolver, ModelMeaningResolver
 from soc.episode import Brief, Clause
@@ -22,6 +22,7 @@ from soc.ledger.models import (
     DecisionUse,
     FlagRaised,
     FlagResolved,
+    ParticipantRebound,
     Quote,
     Rule,
     Ruling,
@@ -30,6 +31,7 @@ from soc.ledger.models import (
 )
 from soc.ledger.store import Ledger
 from soc.memory import ChunkOutput
+from soc.orchestrator.handover import ExecutorHandover, read_handover
 from soc.orchestrator.ledger import record_triad_ruling
 from soc.orchestrator.ledger_checks import capture_worker_draft
 from soc.orchestrator.ledger_runner import (
@@ -79,6 +81,7 @@ from soc.triad.examination import (
 class ModelTeam:
     peer_model: str
     reviewer_model: str
+    replacements: dict[str, str] = field(default_factory=dict)
 
     def validate(self, spec: LedgerRunSpec, client: ModelClient) -> None:
         models = {spec.initial_model, self.peer_model, self.reviewer_model}
@@ -88,6 +91,28 @@ class ModelTeam:
             )
         if not (models | {spec.successor_model}) <= client.prices.keys():
             raise ValueError("each triad model needs a configured price")
+        for original, candidate in self.replacements.items():
+            if original not in models | {spec.successor_model} or candidate == original:
+                raise ValueError(
+                    "replacement must name a participating model and a different candidate"
+                )
+            if candidate not in client.prices:
+                raise ValueError("each replacement model needs a configured price")
+            if original == spec.initial_model and candidate != spec.successor_model:
+                raise ValueError(
+                    "the executor replacement must use its configured small successor"
+                )
+            if candidate in models - {original}:
+                raise ValueError(
+                    "replacement cannot use another triad participant's model"
+                )
+            if client.mode is not Mode.REPLAY and (
+                client.route_family(original) is None
+                or client.route_family(original) != client.route_family(candidate)
+            ):
+                raise ValueError(
+                    "replacement must have a route from the same model family"
+                )
         if client.mode is not Mode.REPLAY:
             families = {client.route_family(model) for model in models}
             if None in families or len(families) != 3:
@@ -194,6 +219,7 @@ async def run_model_ledger_episode(
             spec.successor_model,
             team.peer_model,
             team.reviewer_model,
+            *team.replacements.values(),
         ):
             worker.prompt_renderer.count(model, "")
         worker.cooperation = CooperationJournal(
@@ -257,11 +283,15 @@ class ModelTriad:
         draft_intervention: DraftIntervention | None = None,
     ) -> None:
         self.spec = spec
+        self.team = team
         self.experiment = experiment
         self.client = client
         self.agreement = agreement
+        team_data = asdict(team)
+        if not team.replacements:
+            team_data.pop("replacements")
         self.configuration: dict[str, object] = {
-            "team": asdict(team),
+            "team": team_data,
             "agreement": agreement.model_dump(mode="json"),
         }
         self.draft_intervention = draft_intervention
@@ -275,6 +305,7 @@ class ModelTriad:
         self.reviewer = Actor(
             agent="reviewer", model=team.reviewer_model, role="reviewer"
         )
+        self.replacement_context: dict[str, ExecutorHandover] = {}
 
     async def __call__(self, ledger: Ledger, task: ChunkTask) -> WorkerDraft | Outcome:
         try:
@@ -290,7 +321,81 @@ class ModelTriad:
         weights: dict[str, Fraction] | None = None
         prompt_sections: dict[str, PromptPair] | None = None
         if self.cooperation is not None:
+            replacements = ledger.snapshot().participants
+            self.peer = replacements.get(self.peer.agent, self.peer)
+            self.reviewer = replacements.get(self.reviewer.agent, self.reviewer)
+            task = replace(task, actor=replacements.get(task.actor.agent, task.actor))
+            tracker = self.cooperation.sync(ledger)
+            candidates = {
+                self.spec.initial_model: self.spec.successor_model,
+                **self.team.replacements,
+            }
+            frozen = self.cooperation.frozen_actors(task.chunk_id, task.round_number)
+            for actor in (
+                () if frozen is not None else (task.actor, self.peer, self.reviewer)
+            ):
+                standing = tracker.snapshot(actor_key(actor))
+                if not (
+                    standing.replace
+                    or (actor.agent == self.reviewer.agent and not standing.can_review)
+                ):
+                    continue
+                candidate = candidates.get(actor.model)
+                if candidate is None:
+                    return Outcome.COOPERATION_BLOCKED
+                successor = actor.model_copy(update={"model": candidate})
+                ledger.record(
+                    successor,
+                    ParticipantRebound(
+                        predecessor=actor,
+                        successor=successor,
+                        ledger_version=ledger.snapshot().ledger_version,
+                        reason="review permission lost"
+                        if not standing.can_review
+                        and actor.agent == self.reviewer.agent
+                        else "replacement sanction",
+                    ),
+                )
+                tracker = self.cooperation.sync(ledger)
+                if actor.agent == task.actor.agent:
+                    task = replace(task, actor=successor)
+                elif actor.agent == self.peer.agent:
+                    self.peer = successor
+                else:
+                    self.reviewer = successor
+            if frozen is not None:
+                actors_by_id = {actor.agent: actor for actor in frozen}
+                task = replace(task, actor=actors_by_id[task.actor.agent])
+                self.peer = actors_by_id[self.peer.agent]
+                self.reviewer = actors_by_id[self.reviewer.agent]
+            task = replace(task, ledger_version=ledger.snapshot().ledger_version)
             actors = (task.actor, self.peer, self.reviewer)
+            for event in ledger.history():
+                if event.type != "ParticipantRebound":
+                    continue
+                replacement = ParticipantRebound.model_validate(event.payload["data"])
+                if replacement.successor not in actors:
+                    continue
+
+                def load_recorded_output(reference: str) -> ChunkOutput:
+                    if len(reference) != 64 or any(
+                        char not in "0123456789abcdef" for char in reference
+                    ):
+                        raise ValueError("invalid replacement output reference")
+                    text = (
+                        self.client.run_dir / f"output-{reference}.json"
+                    ).read_text()
+                    if digest(text) != reference:
+                        raise ValueError(
+                            "replacement output differs from its ledger reference"
+                        )
+                    return ChunkOutput.model_validate_json(text)
+
+                self.replacement_context[replacement.successor.agent] = read_handover(
+                    ledger,
+                    event.seq,
+                    load_output=load_recorded_output,
+                )
             standings = self.cooperation.freeze(
                 ledger, task.chunk_id, task.round_number, actors
             )
@@ -412,6 +517,25 @@ class ModelTriad:
             payload: object,
         ) -> T:
             call_id = f"{task.chunk_id}/r{task.round_number}/{step}"
+            handover = self.replacement_context.get(actor.agent)
+            if handover is not None:
+                payload = {
+                    "task": payload,
+                    "replacement_handover": {
+                        "ledger_version": handover.ledger_version,
+                        "commitments": [
+                            row.model_dump(mode="json") for row in handover.commitments
+                        ],
+                        "open_flags": {
+                            key: {"chunk_id": chunk_id, **flag.model_dump(mode="json")}
+                            for key, (chunk_id, flag) in handover.open_flags.items()
+                        },
+                        "partial_output": {
+                            key: output.model_dump(mode="json")
+                            for key, output in handover.partial_output.items()
+                        },
+                    },
+                }
             audit = None
             if prompt_sections is not None:
                 if self.prompt_renderer is None or self.spec.cooperation is None:

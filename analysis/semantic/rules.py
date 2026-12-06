@@ -1,5 +1,6 @@
 """Small Python lifecycle pairs over original public event/model records."""
 
+from analysis.semantic.data import executor_models
 from soc.ledger.models import VersionChange
 from soc.ledger.schema.validation import version_iri
 
@@ -70,11 +71,10 @@ def epochs(archive):
     previous = None
     issues = []
     for e in archive.events:
-        if e.type == "ExecutorRebound":
-            data = e.payload["data"]
-            if previous is not None and previous != data["old_model"]:
+        if (models := executor_models(e)) is not None:
+            if previous is not None and previous != models[0]:
                 issues.append(str(e.seq))
-            previous = data["new_model"]
+            previous = models[1]
     return issues
 
 

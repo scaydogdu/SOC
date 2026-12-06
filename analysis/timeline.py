@@ -275,7 +275,8 @@ def export_data(run_dir: Path, episode_dir: Path, *, label: str | None = None) -
             "observed_changes": [
                 event["seq"]
                 for event in events
-                if event["type"] in {"ExecutorRebound", "BriefChanged"}
+                if event["type"]
+                in {"ExecutorRebound", "ParticipantRebound", "BriefChanged"}
             ],
         },
         "chunks": chunks,

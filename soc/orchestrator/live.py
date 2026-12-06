@@ -508,6 +508,7 @@ async def run_live_soc(
                 spec.successor_model,
                 team.peer_model,
                 team.reviewer_model,
+                *team.replacements.values(),
             }
             | (
                 {config.experiment.meaning_model}

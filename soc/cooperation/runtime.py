@@ -29,6 +29,7 @@ from soc.ledger.models import (
     FlagRaised,
     FlagResolved,
     GateDecision,
+    ParticipantRebound,
     Record,
 )
 from soc.ledger.store import Ledger
@@ -245,13 +246,32 @@ class _Projection:
                             "pass",
                             f"evidence:{resolution.flag_id}:{supporter}",
                         )
-        elif event.type == "ExecutorRebound":
-            rebound = ExecutorRebound.model_validate(data)
+        elif event.type in {"ExecutorRebound", "ParticipantRebound"}:
+            rebound = (
+                ExecutorRebound.model_validate(data)
+                if event.type == "ExecutorRebound"
+                else None
+            )
             predecessor = self.actors.get(event.actor.agent)
+            replacement = (
+                ParticipantRebound.model_validate(data) if rebound is None else None
+            )
             if (
                 predecessor is None
-                or predecessor.model != rebound.old_model
-                or event.actor.model != rebound.new_model
+                or (
+                    rebound is not None
+                    and (
+                        predecessor.model != rebound.old_model
+                        or event.actor.model != rebound.new_model
+                    )
+                )
+                or (
+                    replacement is not None
+                    and (
+                        replacement.predecessor != predecessor
+                        or replacement.successor != event.actor
+                    )
+                )
             ):
                 raise ValueError(
                     "executor transfer differs from authenticated participants"
@@ -404,3 +424,32 @@ class CooperationJournal:
                 elif stored[1:] != (source_hash, snapshot):
                     raise ValueError("cooperation attempt snapshot changed")
         return states
+
+    def frozen_actors(
+        self, chunk_id: str, round_number: int
+    ) -> tuple[Actor, ...] | None:
+        """Recover the authenticated actors of an already prepared attempt."""
+        if not self.path.exists():
+            return None
+        with closing(
+            sqlite3.connect(self.path.resolve().as_uri() + "?mode=ro", uri=True)
+        ) as db:
+            binding = db.execute("SELECT value FROM binding WHERE id=1").fetchone()
+            if binding != (self.binding,):
+                raise ValueError("cooperation configuration changed")
+            if (
+                db.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='attempts'"
+                ).fetchone()
+                is None
+            ):
+                return None
+            stored = db.execute(
+                "SELECT snapshot FROM attempts WHERE chunk=? AND round=?",
+                (chunk_id, round_number),
+            ).fetchone()
+        return (
+            None
+            if stored is None
+            else tuple(Actor.model_validate(row[0]) for row in json.loads(stored[0]))
+        )

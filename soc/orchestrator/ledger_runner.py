@@ -220,6 +220,7 @@ class _LedgerExecution:
         path: Literal["review", "gate", "final_sweep"] = "review",
     ) -> Outcome:
         state = self.ledger.snapshot()
+        self.actor = state.participants.get(self.actor.agent, self.actor)
         current = state.chunks.get(chunk_id)
         base = 0 if current is None else current.build_number
         repair = (
@@ -267,6 +268,9 @@ class _LedgerExecution:
             if candidate is Outcome.OK:
                 raise ValueError("a successful worker must return a draft")
             return candidate
+        self.actor = self.ledger.snapshot().participants.get(
+            self.actor.agent, self.actor
+        )
         if candidate.draft.worker != self.actor.agent:
             raise ValueError("chunk worker returned a draft for a different executor")
         translated = [row.sentence_id for row in candidate.draft.output.sentences]
@@ -412,12 +416,16 @@ class _LedgerExecution:
             for approval in approvals[end]:
                 record_approval(self.ledger, self.principal.actor, episode, approval)
             if end == schedule.executor_change_after:
-                self.handover = rebind_executor(
-                    self.ledger,
-                    self.actor,
-                    self.successor,
-                    load_output=self.load_output,
+                self.actor = self.ledger.snapshot().participants.get(
+                    self.actor.agent, self.actor
                 )
+                if self.actor.model != self.successor.model:
+                    self.handover = rebind_executor(
+                        self.ledger,
+                        self.actor,
+                        self.successor,
+                        load_output=self.load_output,
+                    )
                 self.actor = self.successor
             if end == change.chunk:
                 self.principal.issue_brief_change(self.ledger, change, after_chunk=end)

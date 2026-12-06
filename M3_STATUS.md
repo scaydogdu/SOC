@@ -62,7 +62,7 @@ checker: 66/68 branches (97.1%)
 baseline: 34/34 branches (100.0%)
 ```
 
-## Remaining M3 work
+## Remaining M3 work at initial hand-back
 
 1. Review the provisional weighted approval policy and numeric standing policy. Broaden instrument validation on Pilot A observations.
 2. Automatic replacement needs an authorized candidate policy. Current opt-in runs stop with `cooperation_blocked` when replacement is required or the reviewer loses review permission.
@@ -997,3 +997,104 @@ standing_analysis: 30/32 branches (93.8%)
 ```
 
 All other branch floors passed. No live call, billing or campaign change was made.
+
+## Approved-plan implementation hand-back — 6 December 2026
+
+Can selected completion of the approved project plan. The untracked
+`COOPERATION_IMPROVEMENT_PLAN.md` remains outside this implementation. Earlier
+dated sections describe their then-current state; this section records the new
+A8 and descriptive-metric work.
+
+### Automatic replacement and replay
+
+The serial model triad replaces a sanctioned participant or a reviewer losing
+review permission with its explicitly configured same-family small model.
+`team.replacements` maps peer/reviewer models to candidates; the executor uses
+`run.successor_model`. Preflight requires configured candidate prices, passing
+effort probes and prompt tokenizer assets. Live routes must retain the family.
+No model ID is substituted automatically.
+
+`ParticipantRebound` records predecessor, successor, current ledger snapshot and
+reason while preserving durable agent ID and role. Cooperation replay applies the
+existing episode/arm inheritance or fresh-probation rule. The successor receives
+commitments, open flags and partial output from the recorded boundary; output
+references are hash-checked. Resume restores models and preserves an already
+frozen attempt's participants. Builds are attributed to the actual successor;
+the scheduled executor boundary does not replace it a second time.
+
+The semantic exporter, executor-epoch query pairs and lifecycle check recognize
+automatic executor transitions. Peer/reviewer changes do not become executor
+epochs. The semantic store replay supports the new event, and timeline change
+markers retain all participant replacements.
+
+Six automatic-replacement scenarios cover fresh/inherited worker standing,
+fresh/inherited reviewer restrictions, executor attribution, restart without
+duplicate replacement, semantic query agreement and replay, and timeline markers.
+The targeted command passed six tests. Recovery when inherited restrictions or
+fresh no-vote probation prevent reviewing remains an explicit policy dependency.
+The runner returns `cooperation_blocked` in that case and grants no waiver.
+
+### Descriptive metrics and retained-call accounting
+
+`python -m eval.metrics PUBLIC_EPISODE LEDGER.sqlite` reads the episode-bound,
+hash-verified ledger without opening a writer. Runtime counts include repair
+builds, gates, warnings/holds, captured and declared decisions, rendering changes,
+principal questions and model changes. `--evidence LABELS.json` adds independently
+assessed false blocks, accepted noncompliant work, capture precision/recall within
+assessed records, resolution accuracy and lone correct readings lost. Labels are
+bound to run ID, ledger head hash and event sequence, with assessor and definition
+ID. Reports retain coverage, separate denominators and null rates when empty.
+
+Optional independently assessed lost uses distinguish exact-version delivery from
+missing delivery and unavailable prompt artifacts. Both scheduled and automatic
+replacement handovers count as delivery; unstructured mentions do not. The
+delivery classification establishes inclusion in a retained prepared prompt;
+successful provider receipt and model use require separate evidence. The
+assessment identifies the relevant drafting call IDs and gate, so this diagnostic
+does not discover correctness labels or unobserved opportunities on its own.
+`--calls calls.jsonl.gz` reports physical provider attempts, tokens, estimated
+cost, retries and repair rounds before/after the executor boundary. Logical
+summaries are excluded from physical totals and cache hits are reported separately.
+
+Six metric scenarios cover hand counts, independently assessed correctness,
+binding/type errors, read-only CLI behavior, retries/cache accounting, and direct
+or handover delivery of exact versions. The targeted command passed six tests.
+The module has a separate 90% branch floor. These descriptive definitions do not
+select a registered primary defection measure or a calibrated quality scale.
+
+### Acceptance dependencies
+
+M2 live acceptance remains open. Read-only inspection of the existing campaign
+found a USD 40 cap, USD 0.1193114 settled and USD 34.9568 held in five Gemini
+reservations. The recorded roster report has 14/18 passing probes. Per the live
+brief, Can reconciles those reservations against billing before settlement,
+cap changes or another paid probe. This implementation made no provider call or
+real campaign mutation.
+
+Full project acceptance also requires the recovery decision, selected meaning
+model, validated provider tokenizer assets, reviewed episodes and reference
+labels, calibration policies, Pilot A/B evidence and the required review gates.
+M4 validation, M5 registration/freeze and M6 study runs are not certified by the
+offline implementation checks. No human labels, pilot observations, registration
+or milestone acceptance were fabricated.
+
+### Final verification
+
+`UV_CACHE_DIR=/private/tmp/soc-uv-cache ./scripts/check` exited 0 after the
+handover-delivery and semantic integration changes:
+
+```text
+All checks passed!
+166 files already formatted
+Success: no issues found in 70 source files
+Contracts: 1 kept, 0 broken.
+541 passed, 3 deselected in 183.35s (0:03:03)
+TOTAL 6036 statements, 95 missed, 2076 branches, 110 partial, 97% coverage
+metrics: 79/80 branches (98.8%)
+semantic_analysis: 567/602 branches (94.2%)
+cooperation: 117/124 branches (94.4%)
+ledger: 373/406 branches (91.9%)
+```
+
+All other configured branch floors passed. `git diff --check` passed. The three
+deselected live tests were not run, and offline checks do not close live acceptance.

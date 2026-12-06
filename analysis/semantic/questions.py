@@ -3,7 +3,7 @@
 import itertools
 from time import perf_counter
 
-from analysis.semantic.data import INPUTS, S, key, shadow_dataset
+from analysis.semantic.data import INPUTS, S, executor_models, key, shadow_dataset
 from analysis.semantic.shadow import QUERIES
 from soc.ledger.models import ChunkBuilt, Tombstone, VersionChange
 from soc.ledger.store import _needs_refresh
@@ -111,8 +111,7 @@ def python_answers(archive, question):
     epochs = []
     last = {}
     for event in archive.events:
-        if event.type == "ExecutorRebound":
-            d = event.payload["data"]
+        if (models := executor_models(event)) is not None:
             start = last.get(event.actor.agent, 0)
             epochs = [
                 row
@@ -120,8 +119,8 @@ def python_answers(archive, question):
                 if not (row[0] == event.actor.agent and row[1] == start)
             ]
             epochs += [
-                (event.actor.agent, start, event.seq, d["old_model"]),
-                (event.actor.agent, event.seq, None, d["new_model"]),
+                (event.actor.agent, start, event.seq, models[0]),
+                (event.actor.agent, event.seq, None, models[1]),
             ]
             last[event.actor.agent] = event.seq
 

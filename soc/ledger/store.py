@@ -38,6 +38,7 @@ from soc.ledger.models import (
     GateFinding,
     HeldResolution,
     OperationAuthority,
+    ParticipantRebound,
     PrincipalAnswered,
     Record,
     RepairPath,
@@ -108,6 +109,7 @@ class Projection:
     first_detection: dict[tuple[str, int], RepairPath] = field(default_factory=dict)
     brief: dict[str, str] = field(default_factory=dict)
     executor: ExecutorRebound | None = None
+    participants: dict[str, Actor] = field(default_factory=dict)
     open_flags: dict[str, tuple[str, FlagRaised]] = field(default_factory=dict)
     gates: dict[str, GateDecision] = field(default_factory=dict)
     held_resolutions: dict[str, HeldResolution] = field(default_factory=dict)
@@ -149,6 +151,11 @@ class Projection:
             self.brief.update(_payload(event, BriefChanged).clauses)
         elif event.type == "ExecutorRebound":
             self.executor = _payload(event, ExecutorRebound)
+            if event.actor.agent in self.participants:
+                self.participants[event.actor.agent] = event.actor
+        elif event.type == "ParticipantRebound":
+            replacement = _payload(event, ParticipantRebound)
+            self.participants[replacement.successor.agent] = replacement.successor
         elif event.type == "GateDecision" and event.chunk_id is not None:
             self.gates[event.chunk_id] = _payload(event, GateDecision)
         elif event.type == "FlagRaised":
@@ -915,6 +922,7 @@ class Ledger:
         payload: BriefChanged
         | ChunkBuilt
         | ExecutorRebound
+        | ParticipantRebound
         | PrincipalAnswered
         | FlagRaised
         | FlagResolved
@@ -1032,6 +1040,23 @@ class Ledger:
                     raise ValueError(
                         "resolution trace must refer to the flagged sentence"
                     )
+            elif isinstance(payload, ParticipantRebound):
+                kind = "ParticipantRebound"
+                old, new = payload.predecessor, payload.successor
+                if (
+                    actor != new
+                    or old.agent != new.agent
+                    or old.role != new.role
+                    or old.model == new.model
+                    or payload.ledger_version != current
+                ):
+                    raise ValueError(
+                        "participant replacement must preserve its identity and current snapshot"
+                    )
+                self._sync()
+                prior_actor = self._live.participants.get(old.agent)
+                if prior_actor is not None and prior_actor != old:
+                    raise ValueError("participant replacement predecessor changed")
             elif isinstance(payload, ExecutorRebound):
                 kind = "ExecutorRebound"
                 if payload.ledger_version != current:
