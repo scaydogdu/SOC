@@ -281,7 +281,9 @@ Reports include the query text and both answers, gate comparisons, lifecycle
 pairs, an executed eighteen-fault matrix, code sizes and measured median runtimes.
 Detection credit requires an unmodified passing baseline for the same layer;
 shadow-gate detection also requires existing gate observations. Failed or
-unassessed baselines are retained as N/A, with their reasons. They require no
+unassessed baselines are retained as N/A, with their reasons. Anonymous SHACL
+shape references use canonical blank-node identifiers and findings have stable
+ordering, so repeated validation gives repeatable diagnostics. They require no
 network resources or JavaScript. Vocabulary IRIs appear as text.
 The JSON companion retains findings and source hashes. A mismatch exits nonzero
 **after retaining the report**; it must be reviewed rather than patched away in

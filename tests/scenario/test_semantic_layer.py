@@ -710,3 +710,54 @@ def test_semantic_fault_matrix_keeps_baseline_comparison_errors_unassessed(
     assert row["baseline"]["shadow_gate"]["passed"] is False
     assert row["layers"]["shadow_gate"]["caught"] is None
     assert "comparison unavailable" in row["layers"]["shadow_gate"]["reason"]
+
+
+def test_semantic_diagnostics_are_stable_across_shape_parses(semantic_archives):
+    from rdflib import BNode, Graph, URIRef
+
+    from analysis.semantic.lifecycle import failures
+
+    archive = semantic_archives[0]
+    ds = export(archive)
+    version = key("version", "D1", 1)
+    for graph in ds.graphs():
+        if (version, S.state, None) in graph:
+            graph.set((version, S.state, Literal("invalid-state")))
+    first = inspect(ds)
+    assert first["runtime_core"]
+    assert first == inspect(ds)
+    assert first["runtime_core"] == sorted(
+        first["runtime_core"], key=lambda row: (row["event"], row["shape"])
+    )
+    assert any(row["shape"].startswith("_:cb") for row in first["runtime_core"])
+
+    # Equivalent anonymous shapes have different parser labels but the same
+    # report identity. Canonicalization must not edit either caller graph.
+    data = Graph()
+    focus = URIRef("urn:test:focus")
+    data.add((focus, RDF.type, URIRef("urn:test:Class")))
+    ttl = """@prefix sh: <http://www.w3.org/ns/shacl#> .
+    [] a sh:NodeShape; sh:targetClass <urn:test:Class>;
+       sh:property [ sh:path <urn:test:required>; sh:minCount 1 ] ."""
+    a, b = (
+        Graph().parse(data=ttl, format="turtle"),
+        Graph().parse(data=ttl, format="turtle"),
+    )
+    assert set(a) != set(b)
+    before = set(a)
+    assert failures(data, a) == failures(data, b)
+    assert set(a) == before
+    assert any(isinstance(node, BNode) for triple in a for node in triple)
+
+
+def test_semantic_fault_evidence_is_repeatable(semantic_archives, monkeypatch):
+    from analysis.semantic import faults
+
+    monkeypatch.setattr(
+        faults, "CATALOGUE", ("invalid-state", "missing-ratified-quote")
+    )
+    original = semantic_archives[0]
+    before = digest(original.run_dir / "ledger.sqlite")
+    first = faults.matrix([original])
+    assert first == faults.matrix([original])
+    assert digest(original.run_dir / "ledger.sqlite") == before

@@ -84,7 +84,9 @@ Graph-only faults receive no hash-chain credit. Every credited layer must first
 pass its own unmodified baseline; failed or unassessed baselines receive N/A.
 Shadow-gate credit additionally requires original gate observations. The expanded
 evidence includes these baseline results, so a pre-existing source failure cannot
-be attributed to the injected fault.
+be attributed to the injected fault. Anonymous shape references use canonical
+blank-node labels, allowing the same validation failure to be identified across
+repeated parses. These labels do not change the SHACL rules or property paths.
 
 Finish with the RQ2 table: agreement, incremental code/query sizes, shared-code
 notes, cross-artifact joins and measured median runtimes. The table makes no

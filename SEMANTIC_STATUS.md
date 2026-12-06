@@ -282,3 +282,58 @@ All other branch floors passed. Static parsing of the regenerated example and
 full-corpus HTML also passed the no-script/resource-load checks. Source and
 corpus hashes were guarded during regeneration. The unrelated cooperation-plan
 draft was not modified or included.
+
+## Reproducible SHACL diagnostics — 6 December 2026
+
+Review reproduced different `sh:sourceShape` strings when validating the same
+faulty dataset twice: anonymous property shapes received fresh Turtle-parser
+blank-node identifiers. Runtime-core findings also followed dataset graph
+iteration order. Neither variation changed validity, but both made repeated
+fault evidence differ on unchanged inputs.
+
+Analysis validation now works on a separate mutable canonical copy of the shapes
+with namespace bindings preserved. Blank nodes remain blank nodes: changing a
+SHACL sequence-path list into a skolem IRI would change path semantics. pySHACL's
+bookkeeping triples are confined to the copy, and the runtime shape files are
+unchanged. Anonymous shape references use canonical `_:cb...` labels; named
+shape IRIs retain their existing form. Event graphs and shape findings are
+reported in stable order. Runtime-core shapes are prepared once per inspection.
+
+New scenarios:
+
+- `test_semantic_diagnostics_are_stable_across_shape_parses`: repeat validation,
+  stable sorted findings, equivalent shapes with different parser labels,
+  unchanged caller triples and preserved blank nodes.
+- `test_semantic_fault_evidence_is_repeatable`: complete fault-evidence equality
+  on repeated runs, with unchanged source database SHA-256.
+
+Both tests failed against the previous implementation. The fix passed those
+scenarios plus the golden export and seven existing scripted histories:
+`10 passed, 20 deselected in 11.92s`. Fresh-process checks also produced identical
+validation JSON under `PYTHONHASHSEED=1,17,91` (five runtime-core findings).
+
+Regenerated each eighteen-fault matrix twice for both the seven-run example and
+99-source corpus. Each full matrix repeated identically; detection cells and
+source hashes were unchanged. The example and corpus evidence now carry stable
+shape references and finding order. The original query results and query timing
+observations were retained because that query path is unchanged.
+
+Refreshed all 42 example and 594 corpus lifecycle-pair timings with three
+repetitions per side, including canonicalization through the same helper used by
+the audit command. Rule answers were asserted unchanged. These are measured
+observations, not a controlled performance comparison or evidence of a winner.
+
+`ruff format` ran. The final `./scripts/check` exited 0:
+
+```text
+All checks passed!
+163 files already formatted
+Success: no issues found in 69 source files
+Contracts: 1 kept, 0 broken.
+527 passed, 3 deselected in 176.01s (0:02:56)
+semantic_analysis: 546/578 branches (94.5%)
+```
+
+All other branch floors passed. No runtime, ontology, experiment, provider,
+spending or registered-measure change was made. The previously recorded browser
+inspection restriction remains; no visual-rendering claim is added.

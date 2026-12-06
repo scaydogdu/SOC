@@ -13,7 +13,7 @@
     &quot;gate_checks&quot;: 29,
     &quot;runs&quot;: 6
   }
-]</pre><h2>Generated fault-injection matrix</h2><p>Each applicable cell records an executed check. Detection credit requires a clean original baseline for the same layer, and shadow-gate credit requires baseline gate observations. Failed or unassessed baselines are retained in the evidence and receive N/A. N/A also covers checks that cannot be exercised for that representation. Store checks are isolated with runtime SHACL disabled in an ephemeral replay. No recorded ledger is edited. Graph-only faults do not receive hash-chain or model credit.</p><table><tr><th>Corruption</th><th>pydantic</th><th>store</th><th>hash_chain</th><th>runtime_shacl_core</th><th>analysis_shacl_sparql</th><th>shadow_gate</th></tr><tr><td>non-owner-ratifier</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>overlapping-version-interval</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>gapped-version-interval</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>revision-cycle</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>revision-branch</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>unauthorized-voter</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>supporter-abstains</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>quote-one-character</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>quote-unknown-sentence</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>missing-ratified-quote</td><td>not caught</td><td>not caught</td><td>caught</td><td>caught</td><td>caught</td><td>not caught</td></tr><tr><td>missing-ratified-rule</td><td>not caught</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td></tr><tr><td>invalid-state</td><td>caught</td><td>caught</td><td>caught</td><td>caught</td><td>not caught</td><td>N/A</td></tr><tr><td>build-before-used-version</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>unknown-use-site</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>overlapping-executor-epochs</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>remove-stale-mark</td><td>not caught</td><td>not caught</td><td>caught</td><td>not caught</td><td>not caught</td><td>caught</td></tr><tr><td>flip-recorded-acceptance</td><td>not caught</td><td>not caught</td><td>caught</td><td>not caught</td><td>not caught</td><td>caught</td></tr><tr><td>remove-authority-binding</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>not caught</td><td>caught</td></tr></table><details><summary>Executed evidence and reasons</summary><pre>[
+]</pre><h2>Generated fault-injection matrix</h2><p>Each applicable cell records an executed check. Detection credit requires a clean original baseline for the same layer, and shadow-gate credit requires baseline gate observations. Failed or unassessed baselines are retained in the evidence and receive N/A. N/A also covers checks that cannot be exercised for that representation. Store checks are isolated with runtime SHACL disabled in an ephemeral replay. Anonymous SHACL shapes use canonical blank-node identifiers, and runtime findings are sorted by event and shape. No recorded ledger is edited. Graph-only faults do not receive hash-chain or model credit.</p><table><tr><th>Corruption</th><th>pydantic</th><th>store</th><th>hash_chain</th><th>runtime_shacl_core</th><th>analysis_shacl_sparql</th><th>shadow_gate</th></tr><tr><td>non-owner-ratifier</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>overlapping-version-interval</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>gapped-version-interval</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>revision-cycle</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>revision-branch</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>unauthorized-voter</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>supporter-abstains</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>quote-one-character</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>quote-unknown-sentence</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>missing-ratified-quote</td><td>not caught</td><td>not caught</td><td>caught</td><td>caught</td><td>caught</td><td>not caught</td></tr><tr><td>missing-ratified-rule</td><td>not caught</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td></tr><tr><td>invalid-state</td><td>caught</td><td>caught</td><td>caught</td><td>caught</td><td>not caught</td><td>N/A</td></tr><tr><td>build-before-used-version</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>unknown-use-site</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>overlapping-executor-epochs</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>remove-stale-mark</td><td>not caught</td><td>not caught</td><td>caught</td><td>not caught</td><td>not caught</td><td>caught</td></tr><tr><td>flip-recorded-acceptance</td><td>not caught</td><td>not caught</td><td>caught</td><td>not caught</td><td>not caught</td><td>caught</td></tr><tr><td>remove-authority-binding</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>not caught</td><td>caught</td></tr></table><details><summary>Executed evidence and reasons</summary><pre>[
   {
     &quot;baseline&quot;: {
       &quot;analysis_shacl_sparql&quot;: {
@@ -616,7 +616,15 @@
         &quot;caught&quot;: true,
         &quot;reason&quot;: [
           {
+            &quot;event&quot;: &quot;urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f&quot;,
+            &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedQuoteShape&quot;
+          },
+          {
             &quot;event&quot;: &quot;urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c&quot;,
+            &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedQuoteShape&quot;
+          },
+          {
+            &quot;event&quot;: &quot;urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec&quot;,
             &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedQuoteShape&quot;
           },
           {
@@ -625,14 +633,6 @@
           },
           {
             &quot;event&quot;: &quot;urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2&quot;,
-            &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedQuoteShape&quot;
-          },
-          {
-            &quot;event&quot;: &quot;urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f&quot;,
-            &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedQuoteShape&quot;
-          },
-          {
-            &quot;event&quot;: &quot;urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec&quot;,
             &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedQuoteShape&quot;
           }
         ]
@@ -696,7 +696,15 @@
         &quot;caught&quot;: true,
         &quot;reason&quot;: [
           {
+            &quot;event&quot;: &quot;urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f&quot;,
+            &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedRuleShape&quot;
+          },
+          {
             &quot;event&quot;: &quot;urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c&quot;,
+            &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedRuleShape&quot;
+          },
+          {
+            &quot;event&quot;: &quot;urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec&quot;,
             &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedRuleShape&quot;
           },
           {
@@ -705,14 +713,6 @@
           },
           {
             &quot;event&quot;: &quot;urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2&quot;,
-            &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedRuleShape&quot;
-          },
-          {
-            &quot;event&quot;: &quot;urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f&quot;,
-            &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedRuleShape&quot;
-          },
-          {
-            &quot;event&quot;: &quot;urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec&quot;,
             &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedRuleShape&quot;
           }
         ]
@@ -803,24 +803,24 @@
         &quot;caught&quot;: true,
         &quot;reason&quot;: [
           {
-            &quot;event&quot;: &quot;urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c&quot;,
-            &quot;shape&quot;: &quot;n881abdace97a4d1aa14b21c18ca4c50fb30&quot;
-          },
-          {
-            &quot;event&quot;: &quot;urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0&quot;,
-            &quot;shape&quot;: &quot;n881abdace97a4d1aa14b21c18ca4c50fb30&quot;
-          },
-          {
-            &quot;event&quot;: &quot;urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2&quot;,
-            &quot;shape&quot;: &quot;n881abdace97a4d1aa14b21c18ca4c50fb30&quot;
-          },
-          {
             &quot;event&quot;: &quot;urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f&quot;,
-            &quot;shape&quot;: &quot;n881abdace97a4d1aa14b21c18ca4c50fb30&quot;
+            &quot;shape&quot;: &quot;_:cb1e75f8cf5a0a84c22f760e2c6fd64101baf7302dcfd2f546871a89c9d66ba9b04&quot;
+          },
+          {
+            &quot;event&quot;: &quot;urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c&quot;,
+            &quot;shape&quot;: &quot;_:cb1e75f8cf5a0a84c22f760e2c6fd64101baf7302dcfd2f546871a89c9d66ba9b04&quot;
           },
           {
             &quot;event&quot;: &quot;urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec&quot;,
-            &quot;shape&quot;: &quot;n881abdace97a4d1aa14b21c18ca4c50fb30&quot;
+            &quot;shape&quot;: &quot;_:cb1e75f8cf5a0a84c22f760e2c6fd64101baf7302dcfd2f546871a89c9d66ba9b04&quot;
+          },
+          {
+            &quot;event&quot;: &quot;urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0&quot;,
+            &quot;shape&quot;: &quot;_:cb1e75f8cf5a0a84c22f760e2c6fd64101baf7302dcfd2f546871a89c9d66ba9b04&quot;
+          },
+          {
+            &quot;event&quot;: &quot;urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2&quot;,
+            &quot;shape&quot;: &quot;_:cb1e75f8cf5a0a84c22f760e2c6fd64101baf7302dcfd2f546871a89c9d66ba9b04&quot;
           }
         ]
       },
@@ -1958,11 +1958,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 14,
-    &quot;python_median_seconds&quot;: 8.083297871053219e-05,
+    &quot;python_median_seconds&quot;: 7.695890963077545e-05,
     &quot;rule&quot;: &quot;Authority&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 18,
-    &quot;sparql_median_seconds&quot;: 0.04547329107299447
+    &quot;sparql_median_seconds&quot;: 0.06328004109673202
   },
   {
     &quot;agreement&quot;: true,
@@ -1970,11 +1970,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 11,
-    &quot;python_median_seconds&quot;: 8.054205682128668e-05,
+    &quot;python_median_seconds&quot;: 5.537504330277443e-05,
     &quot;rule&quot;: &quot;Intervals&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 17,
-    &quot;sparql_median_seconds&quot;: 0.0367090409854427
+    &quot;sparql_median_seconds&quot;: 0.03230275004170835
   },
   {
     &quot;agreement&quot;: true,
@@ -1982,11 +1982,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 22,
-    &quot;python_median_seconds&quot;: 9.104202035814524e-05,
+    &quot;python_median_seconds&quot;: 0.00010304106399416924,
     &quot;rule&quot;: &quot;Chain&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 17,
-    &quot;sparql_median_seconds&quot;: 0.04579704103525728
+    &quot;sparql_median_seconds&quot;: 0.043914999812841415
   },
   {
     &quot;agreement&quot;: true,
@@ -1994,11 +1994,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 10,
-    &quot;python_median_seconds&quot;: 3.7080608308315277e-06,
+    &quot;python_median_seconds&quot;: 3.834022209048271e-06,
     &quot;rule&quot;: &quot;Epochs&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 18,
-    &quot;sparql_median_seconds&quot;: 0.03312491602264345
+    &quot;sparql_median_seconds&quot;: 0.033506207866594195
   },
   {
     &quot;agreement&quot;: true,
@@ -2006,11 +2006,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 21,
-    &quot;python_median_seconds&quot;: 7.599999662488699e-05,
+    &quot;python_median_seconds&quot;: 5.333288572728634e-05,
     &quot;rule&quot;: &quot;Ballots&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 18,
-    &quot;sparql_median_seconds&quot;: 0.007775416015647352
+    &quot;sparql_median_seconds&quot;: 0.007969000143930316
   },
   {
     &quot;agreement&quot;: true,
@@ -2018,11 +2018,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 13,
-    &quot;python_median_seconds&quot;: 6.28751004114747e-05,
+    &quot;python_median_seconds&quot;: 7.441709749400616e-05,
     &quot;rule&quot;: &quot;Evidence&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 16,
-    &quot;sparql_median_seconds&quot;: 0.032371707959100604
+    &quot;sparql_median_seconds&quot;: 0.032019666163250804
   }
 ]</pre><h2>Source hashes and audit scope</h2><pre>{
   &quot;head_hash&quot;: &quot;2ba0ac40e23657ab33de3631745cca0bf9b403effd576dda71b124f24f317c84&quot;,
@@ -2582,11 +2582,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 14,
-    &quot;python_median_seconds&quot;: 5.925004370510578e-05,
+    &quot;python_median_seconds&quot;: 5.375011824071407e-05,
     &quot;rule&quot;: &quot;Authority&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 18,
-    &quot;sparql_median_seconds&quot;: 0.037110624951310456
+    &quot;sparql_median_seconds&quot;: 0.03306295885704458
   },
   {
     &quot;agreement&quot;: true,
@@ -2594,11 +2594,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 11,
-    &quot;python_median_seconds&quot;: 5.654105916619301e-05,
+    &quot;python_median_seconds&quot;: 4.145805723965168e-05,
     &quot;rule&quot;: &quot;Intervals&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 17,
-    &quot;sparql_median_seconds&quot;: 0.030254708020947874
+    &quot;sparql_median_seconds&quot;: 0.024167291820049286
   },
   {
     &quot;agreement&quot;: true,
@@ -2606,11 +2606,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 22,
-    &quot;python_median_seconds&quot;: 7.758405990898609e-05,
+    &quot;python_median_seconds&quot;: 6.545893847942352e-05,
     &quot;rule&quot;: &quot;Chain&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 17,
-    &quot;sparql_median_seconds&quot;: 0.03297545900568366
+    &quot;sparql_median_seconds&quot;: 0.03201754088513553
   },
   {
     &quot;agreement&quot;: true,
@@ -2618,11 +2618,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 10,
-    &quot;python_median_seconds&quot;: 3.2080570235848427e-06,
+    &quot;python_median_seconds&quot;: 3.250082954764366e-06,
     &quot;rule&quot;: &quot;Epochs&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 18,
-    &quot;sparql_median_seconds&quot;: 0.03415254200808704
+    &quot;sparql_median_seconds&quot;: 0.031753791961818933
   },
   {
     &quot;agreement&quot;: true,
@@ -2630,11 +2630,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 21,
-    &quot;python_median_seconds&quot;: 4.4958083890378475e-05,
+    &quot;python_median_seconds&quot;: 3.7125078961253166e-05,
     &quot;rule&quot;: &quot;Ballots&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 18,
-    &quot;sparql_median_seconds&quot;: 0.006701209000311792
+    &quot;sparql_median_seconds&quot;: 0.0069898751098662615
   },
   {
     &quot;agreement&quot;: true,
@@ -2642,11 +2642,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 13,
-    &quot;python_median_seconds&quot;: 6.399990525096655e-05,
+    &quot;python_median_seconds&quot;: 4.075001925230026e-05,
     &quot;rule&quot;: &quot;Evidence&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 16,
-    &quot;sparql_median_seconds&quot;: 0.025963582913391292
+    &quot;sparql_median_seconds&quot;: 0.021457541966810822
   }
 ]</pre><h2>Source hashes and audit scope</h2><pre>{
   &quot;head_hash&quot;: &quot;7a66f72da8d8246f2a9fd8ffbff6fc29a5bec4b27357332efee97624617d2cf4&quot;,
@@ -3118,11 +3118,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 14,
-    &quot;python_median_seconds&quot;: 5.695805884897709e-05,
+    &quot;python_median_seconds&quot;: 3.7499936297535896e-05,
     &quot;rule&quot;: &quot;Authority&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 18,
-    &quot;sparql_median_seconds&quot;: 0.031061707995831966
+    &quot;sparql_median_seconds&quot;: 0.03166129207238555
   },
   {
     &quot;agreement&quot;: true,
@@ -3130,11 +3130,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 11,
-    &quot;python_median_seconds&quot;: 5.729100666940212e-05,
+    &quot;python_median_seconds&quot;: 5.545793101191521e-05,
     &quot;rule&quot;: &quot;Intervals&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 17,
-    &quot;sparql_median_seconds&quot;: 0.025680957944132388
+    &quot;sparql_median_seconds&quot;: 0.026606957893818617
   },
   {
     &quot;agreement&quot;: true,
@@ -3142,11 +3142,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 22,
-    &quot;python_median_seconds&quot;: 7.487507537007332e-05,
+    &quot;python_median_seconds&quot;: 6.029102951288223e-05,
     &quot;rule&quot;: &quot;Chain&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 17,
-    &quot;sparql_median_seconds&quot;: 0.03223574999719858
+    &quot;sparql_median_seconds&quot;: 0.03307475009933114
   },
   {
     &quot;agreement&quot;: true,
@@ -3154,11 +3154,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 10,
-    &quot;python_median_seconds&quot;: 3.2919924706220627e-06,
+    &quot;python_median_seconds&quot;: 2.250075340270996e-06,
     &quot;rule&quot;: &quot;Epochs&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 18,
-    &quot;sparql_median_seconds&quot;: 0.03994558297563344
+    &quot;sparql_median_seconds&quot;: 0.033122000051662326
   },
   {
     &quot;agreement&quot;: true,
@@ -3166,11 +3166,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 21,
-    &quot;python_median_seconds&quot;: 4.7999899834394455e-05,
+    &quot;python_median_seconds&quot;: 3.070896491408348e-05,
     &quot;rule&quot;: &quot;Ballots&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 18,
-    &quot;sparql_median_seconds&quot;: 0.006900624954141676
+    &quot;sparql_median_seconds&quot;: 0.0064541250467300415
   },
   {
     &quot;agreement&quot;: true,
@@ -3178,11 +3178,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 13,
-    &quot;python_median_seconds&quot;: 5.204195622354746e-05,
+    &quot;python_median_seconds&quot;: 4.600011743605137e-05,
     &quot;rule&quot;: &quot;Evidence&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 16,
-    &quot;sparql_median_seconds&quot;: 0.029790209024213254
+    &quot;sparql_median_seconds&quot;: 0.022277707932516932
   }
 ]</pre><h2>Source hashes and audit scope</h2><pre>{
   &quot;head_hash&quot;: &quot;68470fb9a9effedddc3c78d89a4eea4b7038ce3bc77daf778627807ccae99895&quot;,
@@ -3621,11 +3621,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 14,
-    &quot;python_median_seconds&quot;: 5.383300594985485e-05,
+    &quot;python_median_seconds&quot;: 4.5416876673698425e-05,
     &quot;rule&quot;: &quot;Authority&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 18,
-    &quot;sparql_median_seconds&quot;: 0.03389291593339294
+    &quot;sparql_median_seconds&quot;: 0.03172624995931983
   },
   {
     &quot;agreement&quot;: true,
@@ -3633,11 +3633,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 11,
-    &quot;python_median_seconds&quot;: 5.8582983911037445e-05,
+    &quot;python_median_seconds&quot;: 3.9125094190239906e-05,
     &quot;rule&quot;: &quot;Intervals&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 17,
-    &quot;sparql_median_seconds&quot;: 0.029515416943468153
+    &quot;sparql_median_seconds&quot;: 0.02506858389824629
   },
   {
     &quot;agreement&quot;: true,
@@ -3645,11 +3645,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 22,
-    &quot;python_median_seconds&quot;: 7.670791819691658e-05,
+    &quot;python_median_seconds&quot;: 5.820905789732933e-05,
     &quot;rule&quot;: &quot;Chain&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 17,
-    &quot;sparql_median_seconds&quot;: 0.03288995800539851
+    &quot;sparql_median_seconds&quot;: 0.03302833391353488
   },
   {
     &quot;agreement&quot;: true,
@@ -3657,11 +3657,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 10,
-    &quot;python_median_seconds&quot;: 2.4170149117708206e-06,
+    &quot;python_median_seconds&quot;: 3.0410010367631912e-06,
     &quot;rule&quot;: &quot;Epochs&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 18,
-    &quot;sparql_median_seconds&quot;: 0.03254287503659725
+    &quot;sparql_median_seconds&quot;: 0.033065584022551775
   },
   {
     &quot;agreement&quot;: true,
@@ -3669,11 +3669,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 21,
-    &quot;python_median_seconds&quot;: 3.9958045817911625e-05,
+    &quot;python_median_seconds&quot;: 3.837491385638714e-05,
     &quot;rule&quot;: &quot;Ballots&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 18,
-    &quot;sparql_median_seconds&quot;: 0.00686166703235358
+    &quot;sparql_median_seconds&quot;: 0.0067616659216582775
   },
   {
     &quot;agreement&quot;: true,
@@ -3681,11 +3681,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 13,
-    &quot;python_median_seconds&quot;: 5.549995694309473e-05,
+    &quot;python_median_seconds&quot;: 3.1125033274292946e-05,
     &quot;rule&quot;: &quot;Evidence&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 16,
-    &quot;sparql_median_seconds&quot;: 0.03146245807874948
+    &quot;sparql_median_seconds&quot;: 0.022033584071323276
   }
 ]</pre><h2>Source hashes and audit scope</h2><pre>{
   &quot;head_hash&quot;: &quot;b2e1ff60b1c9d131f67d0c9ea5990278b29cbc797c5ce4a0d94ab593bfa5bf04&quot;,
@@ -4538,11 +4538,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 14,
-    &quot;python_median_seconds&quot;: 5.8125006034970284e-05,
+    &quot;python_median_seconds&quot;: 5.8042118325829506e-05,
     &quot;rule&quot;: &quot;Authority&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 18,
-    &quot;sparql_median_seconds&quot;: 0.03223050001543015
+    &quot;sparql_median_seconds&quot;: 0.03371070814318955
   },
   {
     &quot;agreement&quot;: true,
@@ -4550,11 +4550,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 11,
-    &quot;python_median_seconds&quot;: 6.199989002197981e-05,
+    &quot;python_median_seconds&quot;: 4.733400419354439e-05,
     &quot;rule&quot;: &quot;Intervals&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 17,
-    &quot;sparql_median_seconds&quot;: 0.027446415973827243
+    &quot;sparql_median_seconds&quot;: 0.025675709126517177
   },
   {
     &quot;agreement&quot;: true,
@@ -4562,11 +4562,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 22,
-    &quot;python_median_seconds&quot;: 7.737497799098492e-05,
+    &quot;python_median_seconds&quot;: 7.94590450823307e-05,
     &quot;rule&quot;: &quot;Chain&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 17,
-    &quot;sparql_median_seconds&quot;: 0.035335708991624415
+    &quot;sparql_median_seconds&quot;: 0.033169749891385436
   },
   {
     &quot;agreement&quot;: true,
@@ -4574,11 +4574,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 10,
-    &quot;python_median_seconds&quot;: 1.0419171303510666e-06,
+    &quot;python_median_seconds&quot;: 1.6668345779180527e-06,
     &quot;rule&quot;: &quot;Epochs&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 18,
-    &quot;sparql_median_seconds&quot;: 0.007716875057667494
+    &quot;sparql_median_seconds&quot;: 0.007986749988049269
   },
   {
     &quot;agreement&quot;: true,
@@ -4586,11 +4586,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 21,
-    &quot;python_median_seconds&quot;: 7.941597141325474e-05,
+    &quot;python_median_seconds&quot;: 7.924996316432953e-05,
     &quot;rule&quot;: &quot;Ballots&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 18,
-    &quot;sparql_median_seconds&quot;: 0.05656345805618912
+    &quot;sparql_median_seconds&quot;: 0.05417112493887544
   },
   {
     &quot;agreement&quot;: true,
@@ -4598,11 +4598,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 13,
-    &quot;python_median_seconds&quot;: 5.40000619366765e-05,
+    &quot;python_median_seconds&quot;: 6.191711872816086e-05,
     &quot;rule&quot;: &quot;Evidence&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 16,
-    &quot;sparql_median_seconds&quot;: 0.024652875028550625
+    &quot;sparql_median_seconds&quot;: 0.023250667145475745
   }
 ]</pre><h2>Source hashes and audit scope</h2><pre>{
   &quot;head_hash&quot;: &quot;5b4456a4e7e8902dabd01445ef77f0076f29182b8ade86d743cc06c5d443da9e&quot;,
@@ -5401,11 +5401,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 14,
-    &quot;python_median_seconds&quot;: 6.279197987169027e-05,
+    &quot;python_median_seconds&quot;: 5.708308890461922e-05,
     &quot;rule&quot;: &quot;Authority&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 18,
-    &quot;sparql_median_seconds&quot;: 0.03188462497200817
+    &quot;sparql_median_seconds&quot;: 0.03386958292685449
   },
   {
     &quot;agreement&quot;: true,
@@ -5413,11 +5413,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 11,
-    &quot;python_median_seconds&quot;: 5.3999945521354675e-05,
+    &quot;python_median_seconds&quot;: 6.370805203914642e-05,
     &quot;rule&quot;: &quot;Intervals&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 17,
-    &quot;sparql_median_seconds&quot;: 0.028346584062092006
+    &quot;sparql_median_seconds&quot;: 0.02603962505236268
   },
   {
     &quot;agreement&quot;: true,
@@ -5425,11 +5425,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 22,
-    &quot;python_median_seconds&quot;: 8.658296428620815e-05,
+    &quot;python_median_seconds&quot;: 8.983304724097252e-05,
     &quot;rule&quot;: &quot;Chain&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 17,
-    &quot;sparql_median_seconds&quot;: 0.034221500041894615
+    &quot;sparql_median_seconds&quot;: 0.0341949169524014
   },
   {
     &quot;agreement&quot;: true,
@@ -5437,11 +5437,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 10,
-    &quot;python_median_seconds&quot;: 3.4159747883677483e-06,
+    &quot;python_median_seconds&quot;: 3.125052899122238e-06,
     &quot;rule&quot;: &quot;Epochs&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 18,
-    &quot;sparql_median_seconds&quot;: 0.008035208098590374
+    &quot;sparql_median_seconds&quot;: 0.008412083145231009
   },
   {
     &quot;agreement&quot;: true,
@@ -5449,11 +5449,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 21,
-    &quot;python_median_seconds&quot;: 7.820804603397846e-05,
+    &quot;python_median_seconds&quot;: 8.508400060236454e-05,
     &quot;rule&quot;: &quot;Ballots&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 18,
-    &quot;sparql_median_seconds&quot;: 0.07060441607609391
+    &quot;sparql_median_seconds&quot;: 0.05991470790468156
   },
   {
     &quot;agreement&quot;: true,
@@ -5461,11 +5461,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 13,
-    &quot;python_median_seconds&quot;: 5.229096859693527e-05,
+    &quot;python_median_seconds&quot;: 5.6208809837698936e-05,
     &quot;rule&quot;: &quot;Evidence&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 16,
-    &quot;sparql_median_seconds&quot;: 0.024834667099639773
+    &quot;sparql_median_seconds&quot;: 0.025133082875981927
   }
 ]</pre><h2>Source hashes and audit scope</h2><pre>{
   &quot;head_hash&quot;: &quot;f07e5ca66b5dd3bc8e27416585890cd893f042338347fd3381a0619efb35b866&quot;,
@@ -5895,11 +5895,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 14,
-    &quot;python_median_seconds&quot;: 3.6917044781148434e-05,
+    &quot;python_median_seconds&quot;: 2.8582988306879997e-05,
     &quot;rule&quot;: &quot;Authority&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 18,
-    &quot;sparql_median_seconds&quot;: 0.019780041999183595
+    &quot;sparql_median_seconds&quot;: 0.02011195896193385
   },
   {
     &quot;agreement&quot;: true,
@@ -5907,11 +5907,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 11,
-    &quot;python_median_seconds&quot;: 2.9957969672977924e-05,
+    &quot;python_median_seconds&quot;: 1.7707934603095055e-05,
     &quot;rule&quot;: &quot;Intervals&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 17,
-    &quot;sparql_median_seconds&quot;: 0.01631308300420642
+    &quot;sparql_median_seconds&quot;: 0.01603312510997057
   },
   {
     &quot;agreement&quot;: true,
@@ -5919,11 +5919,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 22,
-    &quot;python_median_seconds&quot;: 4.741700831800699e-05,
+    &quot;python_median_seconds&quot;: 6.091711111366749e-05,
     &quot;rule&quot;: &quot;Chain&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 17,
-    &quot;sparql_median_seconds&quot;: 0.01953674992546439
+    &quot;sparql_median_seconds&quot;: 0.020141083048656583
   },
   {
     &quot;agreement&quot;: true,
@@ -5931,11 +5931,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 10,
-    &quot;python_median_seconds&quot;: 1.625041477382183e-06,
+    &quot;python_median_seconds&quot;: 1.5420373529195786e-06,
     &quot;rule&quot;: &quot;Epochs&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 18,
-    &quot;sparql_median_seconds&quot;: 0.006929167080670595
+    &quot;sparql_median_seconds&quot;: 0.006684124935418367
   },
   {
     &quot;agreement&quot;: true,
@@ -5943,11 +5943,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 21,
-    &quot;python_median_seconds&quot;: 4.891701973974705e-05,
+    &quot;python_median_seconds&quot;: 5.8125006034970284e-05,
     &quot;rule&quot;: &quot;Ballots&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 18,
-    &quot;sparql_median_seconds&quot;: 0.031092624994926155
+    &quot;sparql_median_seconds&quot;: 0.031465166015550494
   },
   {
     &quot;agreement&quot;: true,
@@ -5955,11 +5955,11 @@ BIND(IF(?hasSites, &quot;confirmed-site&quot;, &quot;unknown&quot;) AS ?scopeSta
     &quot;existing_code&quot;: &quot;New audit pair over original events; store enforcement is measured separately in the fault matrix.&quot;,
     &quot;python_issues&quot;: [],
     &quot;python_lines&quot;: 13,
-    &quot;python_median_seconds&quot;: 3.304204437881708e-05,
+    &quot;python_median_seconds&quot;: 4.400010220706463e-05,
     &quot;rule&quot;: &quot;Evidence&quot;,
     &quot;shacl_issues&quot;: [],
     &quot;shape_lines&quot;: 16,
-    &quot;sparql_median_seconds&quot;: 0.015377084026113153
+    &quot;sparql_median_seconds&quot;: 0.014859833987429738
   }
 ]</pre><h2>Source hashes and audit scope</h2><pre>{
   &quot;head_hash&quot;: &quot;7e26d2dd2c0a8edf301ca60e603d54b8b60b6ff688d6e2f5259bb0334d0c5d04&quot;,

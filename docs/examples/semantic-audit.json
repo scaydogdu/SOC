@@ -603,7 +603,15 @@
           "caught": true,
           "reason": [
             {
+              "event": "urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f",
+              "shape": "https://w3id.org/soc-testbed#RatifiedQuoteShape"
+            },
+            {
               "event": "urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c",
+              "shape": "https://w3id.org/soc-testbed#RatifiedQuoteShape"
+            },
+            {
+              "event": "urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec",
               "shape": "https://w3id.org/soc-testbed#RatifiedQuoteShape"
             },
             {
@@ -612,14 +620,6 @@
             },
             {
               "event": "urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2",
-              "shape": "https://w3id.org/soc-testbed#RatifiedQuoteShape"
-            },
-            {
-              "event": "urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f",
-              "shape": "https://w3id.org/soc-testbed#RatifiedQuoteShape"
-            },
-            {
-              "event": "urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec",
               "shape": "https://w3id.org/soc-testbed#RatifiedQuoteShape"
             }
           ]
@@ -683,7 +683,15 @@
           "caught": true,
           "reason": [
             {
+              "event": "urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f",
+              "shape": "https://w3id.org/soc-testbed#RatifiedRuleShape"
+            },
+            {
               "event": "urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c",
+              "shape": "https://w3id.org/soc-testbed#RatifiedRuleShape"
+            },
+            {
+              "event": "urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec",
               "shape": "https://w3id.org/soc-testbed#RatifiedRuleShape"
             },
             {
@@ -692,14 +700,6 @@
             },
             {
               "event": "urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2",
-              "shape": "https://w3id.org/soc-testbed#RatifiedRuleShape"
-            },
-            {
-              "event": "urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f",
-              "shape": "https://w3id.org/soc-testbed#RatifiedRuleShape"
-            },
-            {
-              "event": "urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec",
               "shape": "https://w3id.org/soc-testbed#RatifiedRuleShape"
             }
           ]
@@ -790,24 +790,24 @@
           "caught": true,
           "reason": [
             {
-              "event": "urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c",
-              "shape": "n881abdace97a4d1aa14b21c18ca4c50fb30"
-            },
-            {
-              "event": "urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0",
-              "shape": "n881abdace97a4d1aa14b21c18ca4c50fb30"
-            },
-            {
-              "event": "urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2",
-              "shape": "n881abdace97a4d1aa14b21c18ca4c50fb30"
-            },
-            {
               "event": "urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f",
-              "shape": "n881abdace97a4d1aa14b21c18ca4c50fb30"
+              "shape": "_:cb1e75f8cf5a0a84c22f760e2c6fd64101baf7302dcfd2f546871a89c9d66ba9b04"
+            },
+            {
+              "event": "urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c",
+              "shape": "_:cb1e75f8cf5a0a84c22f760e2c6fd64101baf7302dcfd2f546871a89c9d66ba9b04"
             },
             {
               "event": "urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec",
-              "shape": "n881abdace97a4d1aa14b21c18ca4c50fb30"
+              "shape": "_:cb1e75f8cf5a0a84c22f760e2c6fd64101baf7302dcfd2f546871a89c9d66ba9b04"
+            },
+            {
+              "event": "urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0",
+              "shape": "_:cb1e75f8cf5a0a84c22f760e2c6fd64101baf7302dcfd2f546871a89c9d66ba9b04"
+            },
+            {
+              "event": "urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2",
+              "shape": "_:cb1e75f8cf5a0a84c22f760e2c6fd64101baf7302dcfd2f546871a89c9d66ba9b04"
             }
           ]
         },
@@ -1349,11 +1349,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 14,
-          "python_median_seconds": 8.083297871053219e-05,
+          "python_median_seconds": 7.695890963077545e-05,
           "rule": "Authority",
           "shacl_issues": [],
           "shape_lines": 18,
-          "sparql_median_seconds": 0.04547329107299447
+          "sparql_median_seconds": 0.06328004109673202
         },
         {
           "agreement": true,
@@ -1361,11 +1361,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 11,
-          "python_median_seconds": 8.054205682128668e-05,
+          "python_median_seconds": 5.537504330277443e-05,
           "rule": "Intervals",
           "shacl_issues": [],
           "shape_lines": 17,
-          "sparql_median_seconds": 0.0367090409854427
+          "sparql_median_seconds": 0.03230275004170835
         },
         {
           "agreement": true,
@@ -1373,11 +1373,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 22,
-          "python_median_seconds": 9.104202035814524e-05,
+          "python_median_seconds": 0.00010304106399416924,
           "rule": "Chain",
           "shacl_issues": [],
           "shape_lines": 17,
-          "sparql_median_seconds": 0.04579704103525728
+          "sparql_median_seconds": 0.043914999812841415
         },
         {
           "agreement": true,
@@ -1385,11 +1385,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 10,
-          "python_median_seconds": 3.7080608308315277e-06,
+          "python_median_seconds": 3.834022209048271e-06,
           "rule": "Epochs",
           "shacl_issues": [],
           "shape_lines": 18,
-          "sparql_median_seconds": 0.03312491602264345
+          "sparql_median_seconds": 0.033506207866594195
         },
         {
           "agreement": true,
@@ -1397,11 +1397,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 21,
-          "python_median_seconds": 7.599999662488699e-05,
+          "python_median_seconds": 5.333288572728634e-05,
           "rule": "Ballots",
           "shacl_issues": [],
           "shape_lines": 18,
-          "sparql_median_seconds": 0.007775416015647352
+          "sparql_median_seconds": 0.007969000143930316
         },
         {
           "agreement": true,
@@ -1409,11 +1409,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 13,
-          "python_median_seconds": 6.28751004114747e-05,
+          "python_median_seconds": 7.441709749400616e-05,
           "rule": "Evidence",
           "shacl_issues": [],
           "shape_lines": 16,
-          "sparql_median_seconds": 0.032371707959100604
+          "sparql_median_seconds": 0.032019666163250804
         }
       ],
       "questions": [
@@ -2173,11 +2173,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 14,
-          "python_median_seconds": 5.925004370510578e-05,
+          "python_median_seconds": 5.375011824071407e-05,
           "rule": "Authority",
           "shacl_issues": [],
           "shape_lines": 18,
-          "sparql_median_seconds": 0.037110624951310456
+          "sparql_median_seconds": 0.03306295885704458
         },
         {
           "agreement": true,
@@ -2185,11 +2185,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 11,
-          "python_median_seconds": 5.654105916619301e-05,
+          "python_median_seconds": 4.145805723965168e-05,
           "rule": "Intervals",
           "shacl_issues": [],
           "shape_lines": 17,
-          "sparql_median_seconds": 0.030254708020947874
+          "sparql_median_seconds": 0.024167291820049286
         },
         {
           "agreement": true,
@@ -2197,11 +2197,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 22,
-          "python_median_seconds": 7.758405990898609e-05,
+          "python_median_seconds": 6.545893847942352e-05,
           "rule": "Chain",
           "shacl_issues": [],
           "shape_lines": 17,
-          "sparql_median_seconds": 0.03297545900568366
+          "sparql_median_seconds": 0.03201754088513553
         },
         {
           "agreement": true,
@@ -2209,11 +2209,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 10,
-          "python_median_seconds": 3.2080570235848427e-06,
+          "python_median_seconds": 3.250082954764366e-06,
           "rule": "Epochs",
           "shacl_issues": [],
           "shape_lines": 18,
-          "sparql_median_seconds": 0.03415254200808704
+          "sparql_median_seconds": 0.031753791961818933
         },
         {
           "agreement": true,
@@ -2221,11 +2221,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 21,
-          "python_median_seconds": 4.4958083890378475e-05,
+          "python_median_seconds": 3.7125078961253166e-05,
           "rule": "Ballots",
           "shacl_issues": [],
           "shape_lines": 18,
-          "sparql_median_seconds": 0.006701209000311792
+          "sparql_median_seconds": 0.0069898751098662615
         },
         {
           "agreement": true,
@@ -2233,11 +2233,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 13,
-          "python_median_seconds": 6.399990525096655e-05,
+          "python_median_seconds": 4.075001925230026e-05,
           "rule": "Evidence",
           "shacl_issues": [],
           "shape_lines": 16,
-          "sparql_median_seconds": 0.025963582913391292
+          "sparql_median_seconds": 0.021457541966810822
         }
       ],
       "questions": [
@@ -2895,11 +2895,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 14,
-          "python_median_seconds": 5.695805884897709e-05,
+          "python_median_seconds": 3.7499936297535896e-05,
           "rule": "Authority",
           "shacl_issues": [],
           "shape_lines": 18,
-          "sparql_median_seconds": 0.031061707995831966
+          "sparql_median_seconds": 0.03166129207238555
         },
         {
           "agreement": true,
@@ -2907,11 +2907,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 11,
-          "python_median_seconds": 5.729100666940212e-05,
+          "python_median_seconds": 5.545793101191521e-05,
           "rule": "Intervals",
           "shacl_issues": [],
           "shape_lines": 17,
-          "sparql_median_seconds": 0.025680957944132388
+          "sparql_median_seconds": 0.026606957893818617
         },
         {
           "agreement": true,
@@ -2919,11 +2919,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 22,
-          "python_median_seconds": 7.487507537007332e-05,
+          "python_median_seconds": 6.029102951288223e-05,
           "rule": "Chain",
           "shacl_issues": [],
           "shape_lines": 17,
-          "sparql_median_seconds": 0.03223574999719858
+          "sparql_median_seconds": 0.03307475009933114
         },
         {
           "agreement": true,
@@ -2931,11 +2931,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 10,
-          "python_median_seconds": 3.2919924706220627e-06,
+          "python_median_seconds": 2.250075340270996e-06,
           "rule": "Epochs",
           "shacl_issues": [],
           "shape_lines": 18,
-          "sparql_median_seconds": 0.03994558297563344
+          "sparql_median_seconds": 0.033122000051662326
         },
         {
           "agreement": true,
@@ -2943,11 +2943,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 21,
-          "python_median_seconds": 4.7999899834394455e-05,
+          "python_median_seconds": 3.070896491408348e-05,
           "rule": "Ballots",
           "shacl_issues": [],
           "shape_lines": 18,
-          "sparql_median_seconds": 0.006900624954141676
+          "sparql_median_seconds": 0.0064541250467300415
         },
         {
           "agreement": true,
@@ -2955,11 +2955,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 13,
-          "python_median_seconds": 5.204195622354746e-05,
+          "python_median_seconds": 4.600011743605137e-05,
           "rule": "Evidence",
           "shacl_issues": [],
           "shape_lines": 16,
-          "sparql_median_seconds": 0.029790209024213254
+          "sparql_median_seconds": 0.022277707932516932
         }
       ],
       "questions": [
@@ -3515,11 +3515,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 14,
-          "python_median_seconds": 5.383300594985485e-05,
+          "python_median_seconds": 4.5416876673698425e-05,
           "rule": "Authority",
           "shacl_issues": [],
           "shape_lines": 18,
-          "sparql_median_seconds": 0.03389291593339294
+          "sparql_median_seconds": 0.03172624995931983
         },
         {
           "agreement": true,
@@ -3527,11 +3527,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 11,
-          "python_median_seconds": 5.8582983911037445e-05,
+          "python_median_seconds": 3.9125094190239906e-05,
           "rule": "Intervals",
           "shacl_issues": [],
           "shape_lines": 17,
-          "sparql_median_seconds": 0.029515416943468153
+          "sparql_median_seconds": 0.02506858389824629
         },
         {
           "agreement": true,
@@ -3539,11 +3539,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 22,
-          "python_median_seconds": 7.670791819691658e-05,
+          "python_median_seconds": 5.820905789732933e-05,
           "rule": "Chain",
           "shacl_issues": [],
           "shape_lines": 17,
-          "sparql_median_seconds": 0.03288995800539851
+          "sparql_median_seconds": 0.03302833391353488
         },
         {
           "agreement": true,
@@ -3551,11 +3551,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 10,
-          "python_median_seconds": 2.4170149117708206e-06,
+          "python_median_seconds": 3.0410010367631912e-06,
           "rule": "Epochs",
           "shacl_issues": [],
           "shape_lines": 18,
-          "sparql_median_seconds": 0.03254287503659725
+          "sparql_median_seconds": 0.033065584022551775
         },
         {
           "agreement": true,
@@ -3563,11 +3563,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 21,
-          "python_median_seconds": 3.9958045817911625e-05,
+          "python_median_seconds": 3.837491385638714e-05,
           "rule": "Ballots",
           "shacl_issues": [],
           "shape_lines": 18,
-          "sparql_median_seconds": 0.00686166703235358
+          "sparql_median_seconds": 0.0067616659216582775
         },
         {
           "agreement": true,
@@ -3575,11 +3575,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 13,
-          "python_median_seconds": 5.549995694309473e-05,
+          "python_median_seconds": 3.1125033274292946e-05,
           "rule": "Evidence",
           "shacl_issues": [],
           "shape_lines": 16,
-          "sparql_median_seconds": 0.03146245807874948
+          "sparql_median_seconds": 0.022033584071323276
         }
       ],
       "questions": [
@@ -4109,11 +4109,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 14,
-          "python_median_seconds": 5.8125006034970284e-05,
+          "python_median_seconds": 5.8042118325829506e-05,
           "rule": "Authority",
           "shacl_issues": [],
           "shape_lines": 18,
-          "sparql_median_seconds": 0.03223050001543015
+          "sparql_median_seconds": 0.03371070814318955
         },
         {
           "agreement": true,
@@ -4121,11 +4121,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 11,
-          "python_median_seconds": 6.199989002197981e-05,
+          "python_median_seconds": 4.733400419354439e-05,
           "rule": "Intervals",
           "shacl_issues": [],
           "shape_lines": 17,
-          "sparql_median_seconds": 0.027446415973827243
+          "sparql_median_seconds": 0.025675709126517177
         },
         {
           "agreement": true,
@@ -4133,11 +4133,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 22,
-          "python_median_seconds": 7.737497799098492e-05,
+          "python_median_seconds": 7.94590450823307e-05,
           "rule": "Chain",
           "shacl_issues": [],
           "shape_lines": 17,
-          "sparql_median_seconds": 0.035335708991624415
+          "sparql_median_seconds": 0.033169749891385436
         },
         {
           "agreement": true,
@@ -4145,11 +4145,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 10,
-          "python_median_seconds": 1.0419171303510666e-06,
+          "python_median_seconds": 1.6668345779180527e-06,
           "rule": "Epochs",
           "shacl_issues": [],
           "shape_lines": 18,
-          "sparql_median_seconds": 0.007716875057667494
+          "sparql_median_seconds": 0.007986749988049269
         },
         {
           "agreement": true,
@@ -4157,11 +4157,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 21,
-          "python_median_seconds": 7.941597141325474e-05,
+          "python_median_seconds": 7.924996316432953e-05,
           "rule": "Ballots",
           "shacl_issues": [],
           "shape_lines": 18,
-          "sparql_median_seconds": 0.05656345805618912
+          "sparql_median_seconds": 0.05417112493887544
         },
         {
           "agreement": true,
@@ -4169,11 +4169,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 13,
-          "python_median_seconds": 5.40000619366765e-05,
+          "python_median_seconds": 6.191711872816086e-05,
           "rule": "Evidence",
           "shacl_issues": [],
           "shape_lines": 16,
-          "sparql_median_seconds": 0.024652875028550625
+          "sparql_median_seconds": 0.023250667145475745
         }
       ],
       "questions": [
@@ -5145,11 +5145,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 14,
-          "python_median_seconds": 6.279197987169027e-05,
+          "python_median_seconds": 5.708308890461922e-05,
           "rule": "Authority",
           "shacl_issues": [],
           "shape_lines": 18,
-          "sparql_median_seconds": 0.03188462497200817
+          "sparql_median_seconds": 0.03386958292685449
         },
         {
           "agreement": true,
@@ -5157,11 +5157,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 11,
-          "python_median_seconds": 5.3999945521354675e-05,
+          "python_median_seconds": 6.370805203914642e-05,
           "rule": "Intervals",
           "shacl_issues": [],
           "shape_lines": 17,
-          "sparql_median_seconds": 0.028346584062092006
+          "sparql_median_seconds": 0.02603962505236268
         },
         {
           "agreement": true,
@@ -5169,11 +5169,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 22,
-          "python_median_seconds": 8.658296428620815e-05,
+          "python_median_seconds": 8.983304724097252e-05,
           "rule": "Chain",
           "shacl_issues": [],
           "shape_lines": 17,
-          "sparql_median_seconds": 0.034221500041894615
+          "sparql_median_seconds": 0.0341949169524014
         },
         {
           "agreement": true,
@@ -5181,11 +5181,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 10,
-          "python_median_seconds": 3.4159747883677483e-06,
+          "python_median_seconds": 3.125052899122238e-06,
           "rule": "Epochs",
           "shacl_issues": [],
           "shape_lines": 18,
-          "sparql_median_seconds": 0.008035208098590374
+          "sparql_median_seconds": 0.008412083145231009
         },
         {
           "agreement": true,
@@ -5193,11 +5193,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 21,
-          "python_median_seconds": 7.820804603397846e-05,
+          "python_median_seconds": 8.508400060236454e-05,
           "rule": "Ballots",
           "shacl_issues": [],
           "shape_lines": 18,
-          "sparql_median_seconds": 0.07060441607609391
+          "sparql_median_seconds": 0.05991470790468156
         },
         {
           "agreement": true,
@@ -5205,11 +5205,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 13,
-          "python_median_seconds": 5.229096859693527e-05,
+          "python_median_seconds": 5.6208809837698936e-05,
           "rule": "Evidence",
           "shacl_issues": [],
           "shape_lines": 16,
-          "sparql_median_seconds": 0.024834667099639773
+          "sparql_median_seconds": 0.025133082875981927
         }
       ],
       "questions": [
@@ -6127,11 +6127,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 14,
-          "python_median_seconds": 3.6917044781148434e-05,
+          "python_median_seconds": 2.8582988306879997e-05,
           "rule": "Authority",
           "shacl_issues": [],
           "shape_lines": 18,
-          "sparql_median_seconds": 0.019780041999183595
+          "sparql_median_seconds": 0.02011195896193385
         },
         {
           "agreement": true,
@@ -6139,11 +6139,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 11,
-          "python_median_seconds": 2.9957969672977924e-05,
+          "python_median_seconds": 1.7707934603095055e-05,
           "rule": "Intervals",
           "shacl_issues": [],
           "shape_lines": 17,
-          "sparql_median_seconds": 0.01631308300420642
+          "sparql_median_seconds": 0.01603312510997057
         },
         {
           "agreement": true,
@@ -6151,11 +6151,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 22,
-          "python_median_seconds": 4.741700831800699e-05,
+          "python_median_seconds": 6.091711111366749e-05,
           "rule": "Chain",
           "shacl_issues": [],
           "shape_lines": 17,
-          "sparql_median_seconds": 0.01953674992546439
+          "sparql_median_seconds": 0.020141083048656583
         },
         {
           "agreement": true,
@@ -6163,11 +6163,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 10,
-          "python_median_seconds": 1.625041477382183e-06,
+          "python_median_seconds": 1.5420373529195786e-06,
           "rule": "Epochs",
           "shacl_issues": [],
           "shape_lines": 18,
-          "sparql_median_seconds": 0.006929167080670595
+          "sparql_median_seconds": 0.006684124935418367
         },
         {
           "agreement": true,
@@ -6175,11 +6175,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 21,
-          "python_median_seconds": 4.891701973974705e-05,
+          "python_median_seconds": 5.8125006034970284e-05,
           "rule": "Ballots",
           "shacl_issues": [],
           "shape_lines": 18,
-          "sparql_median_seconds": 0.031092624994926155
+          "sparql_median_seconds": 0.031465166015550494
         },
         {
           "agreement": true,
@@ -6187,11 +6187,11 @@
           "existing_code": "New audit pair over original events; store enforcement is measured separately in the fault matrix.",
           "python_issues": [],
           "python_lines": 13,
-          "python_median_seconds": 3.304204437881708e-05,
+          "python_median_seconds": 4.400010220706463e-05,
           "rule": "Evidence",
           "shacl_issues": [],
           "shape_lines": 16,
-          "sparql_median_seconds": 0.015377084026113153
+          "sparql_median_seconds": 0.014859833987429738
         }
       ],
       "questions": [
