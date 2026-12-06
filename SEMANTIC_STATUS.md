@@ -337,3 +337,52 @@ semantic_analysis: 546/578 branches (94.5%)
 All other branch floors passed. No runtime, ontology, experiment, provider,
 spending or registered-measure change was made. The previously recorded browser
 inspection restriction remains; no visual-rendering claim is added.
+
+## SPARQL query result forms — 6 December 2026
+
+Review reproduced `TypeError: 'NoneType' object is not iterable` for ASK and
+CONSTRUCT files: the CLI treated every result as SELECT and iterated `vars`.
+Custom queries now dispatch by result form. SELECT keeps its JSON row contract,
+ASK returns a JSON boolean, and CONSTRUCT/DESCRIBE return deterministic Turtle.
+Graph output canonicalizes blank-node labels while retaining RDF terms and
+literal language/datatype/multiline content; empty graphs remain valid empty
+Turtle. The reconciled/default versus explicit `--raw` views are unchanged.
+The SERVICE/FROM network restrictions apply to all
+forms; DESCRIBE uses local RDFLib descriptions and does not dereference absent
+resource IRIs. Named CQ output and the report/query pipeline remain unchanged.
+
+The review also exposed pinned-engine limitations. Raw bindings preserve wholly
+unbound SELECT rows but also expose empty aggregate placeholders, creating a
+false CQ7 row. The public iterator is retained to protect the verified questions.
+Bare literal filters can be optimized incorrectly (`ASK { FILTER(false) }`
+returned true); the CLI now rejects literal-only filters and suggests an explicit
+comparison. `FILTER(1=0)` returns false. The limitations and a bound-marker demo
+workaround are recorded in `OPEN_QUESTIONS.md`; no runtime dependency upgrade or
+engine patch was made. This is not a claim of complete SPARQL edge-case conformance.
+
+`test_semantic_cli_supports_query_forms_and_preserves_select_contract` exercises
+all four forms in both views: true/false ASK, empty results, stable graph output,
+blank nodes and literal round-tripping, local/absent DESCRIBE, duplicate SELECT
+rows with unbound fields, blocked network clauses and literal filters, and an
+unchanged dataset SHA-256. The named/file equivalence and existing CLI scenarios
+also passed (`4 passed, 28 deselected in 5.34s`). The reusable ASK and CONSTRUCT
+queries are committed beside the demo dataset and documented in the demo guide.
+
+Final verification: `ruff format` ran and `./scripts/check` exited 0:
+
+```text
+All checks passed!
+163 files already formatted
+Success: no issues found in 69 source files
+Contracts: 1 kept, 0 broken.
+529 passed, 3 deselected in 176.43s (0:02:56)
+semantic_analysis: 560/596 branches (94.0%)
+```
+
+All other branch floors passed. Subprocess checks over the committed history
+confirmed the ASK demo returns true and the CONSTRUCT demo returns two identical
+Turtle triples on repeat execution. Existing corpus and report data require no
+regeneration: the named-query path, recorded RDF and audit rule evaluation did
+not change. No runtime, ontology, experiment, dependency, provider, spending or
+registered-measure change was made. The unrelated cooperation-plan draft remains
+untouched; the previously recorded visual-inspection limit still applies.

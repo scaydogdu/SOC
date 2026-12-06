@@ -326,7 +326,7 @@ For an external SPARQL 1.1 store, create an empty dataset/database and upload th
 `.trig` file using the store's RDF import UI with format **TriG** (named graphs
 preserved). Run the fixed `.rq` files against the union of the metadata, derived
 and input graphs; recorded event graphs preserve historical snapshots, so they
-must not be unioned into an as-of-version query. Both CQ names and custom SELECT `.rq` files use this reconciled view by
+must not be unioned into an as-of-version query. Both CQ names and custom `.rq` files use this reconciled view by
 default. Use `query RUN.trig QUERY.rq --raw` to inspect the complete dataset,
 including the original named event graphs. In raw mode, constrain named graphs
 explicitly for interval/epoch queries. Named competency questions reject `--raw`
@@ -347,3 +347,22 @@ Open the HTML files locally; they have no external resources. Visual inspection
 was blocked in the builder's browser tooling and remains a review step.
 
 A short, fully offline walkthrough is in [the semantic demo guide](docs/semantic-demo.md).
+
+
+Custom query output follows the SPARQL result form:
+
+| Form | Standard output |
+|---|---|
+| SELECT | JSON rows, with duplicate returned rows retained and missing bindings shown as empty strings |
+| ASK | JSON `true` or `false` |
+| CONSTRUCT / DESCRIBE | Deterministic Turtle with canonical blank-node labels |
+
+DESCRIBE uses RDFLib's local description of the requested resources. Empty graph
+results are empty Turtle documents. The offline SERVICE/FROM restrictions apply
+to all forms in both dataset views. Bare literal filters (including
+`FILTER(false)` and `FILTER(true)`) require an explicit comparison; use
+`FILTER(1=0)` for a false filter. The pinned engine has known optimizer and
+wholly-unbound SELECT limitations, recorded in `OPEN_QUESTIONS.md`. Its validated
+SELECT iteration remains in use; a raw-binding workaround creates false empty
+aggregate rows. Project a bound marker if a non-aggregate demo intentionally
+needs unbound variables. The runtime dependency is unchanged.

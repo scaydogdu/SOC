@@ -761,3 +761,93 @@ def test_semantic_fault_evidence_is_repeatable(semantic_archives, monkeypatch):
     first = faults.matrix([original])
     assert first == faults.matrix([original])
     assert digest(original.run_dir / "ledger.sqlite") == before
+
+
+@pytest.mark.parametrize("raw", [False, True])
+def test_semantic_cli_supports_query_forms_and_preserves_select_contract(
+    semantic_archives, tmp_path, monkeypatch, capsys, raw
+):
+    import sys
+
+    from rdflib import Graph, URIRef
+    from rdflib.compare import isomorphic
+
+    from analysis.semantic.__main__ import main
+
+    dataset = tmp_path / "history.trig"
+    dataset.write_text(serialize(export(semantic_archives[0])))
+    before = digest(dataset)
+    query_file = tmp_path / "query.rq"
+
+    def run(query):
+        query_file.write_text(query)
+        args = ["semantic", "query", str(dataset), str(query_file)]
+        if raw:
+            args.append("--raw")
+        monkeypatch.setattr(sys, "argv", args)
+        main()
+        return capsys.readouterr().out
+
+    assert json.loads(run("SELECT ?missing (true AS ?present) WHERE {}")) == [
+        {"missing": "", "present": "true"}
+    ]
+    assert (
+        json.loads(
+            run("SELECT ?missing (true AS ?present) WHERE { VALUES ?value { 1 1 } }")
+        )
+        == [{"missing": "", "present": "true"}] * 2
+    )
+    assert json.loads(run("SELECT ?missing WHERE { FILTER(1=0) }")) == []
+    assert json.loads(run("ASK { ?s a <https://w3id.org/soc-testbed#Run> }")) is True
+    assert json.loads(run("ASK { ?s a <urn:test:AbsentClass> }")) is False
+    construct = '''CONSTRUCT { _:node <urn:test:label> "hello"@en ;
+        <urn:test:value> 7 ; <urn:test:note> """line one
+line two""" } WHERE {}'''
+    first = run(construct)
+    assert first == run(construct)
+    graph = Graph().parse(data=first, format="turtle")
+    expected = Graph().parse(
+        data='''[] <urn:test:label> "hello"@en ;
+        <urn:test:value> 7 ; <urn:test:note> """line one
+line two""" .''',
+        format="turtle",
+    )
+    assert isomorphic(graph, expected)
+    assert (
+        len(
+            Graph().parse(
+                data=run("CONSTRUCT { ?s ?p ?o } WHERE { FILTER(1=0) }"),
+                format="turtle",
+            )
+        )
+        == 0
+    )
+    description = run("DESCRIBE <urn:soc:commitment:D1>")
+    assert description == run("DESCRIBE <urn:soc:commitment:D1>")
+    described = Graph().parse(data=description, format="turtle")
+    assert (URIRef("urn:soc:commitment:D1"), RDF.type, S.Commitment) in described
+    assert (
+        len(
+            Graph().parse(
+                data=run("DESCRIBE <https://example.invalid/absent>"), format="turtle"
+            )
+        )
+        == 0
+    )
+    for forbidden in (
+        "ASK FROM <https://example.invalid/data> WHERE { ?s ?p ?o }",
+        "CONSTRUCT { ?s ?p ?o } WHERE { SERVICE <https://example.invalid/query> { ?s ?p ?o } }",
+        "DESCRIBE ?s FROM NAMED <https://example.invalid/data> WHERE { GRAPH ?g { ?s ?p ?o } }",
+    ):
+        with pytest.raises(ValueError, match="offline queries"):
+            run(forbidden)
+    for literal_filter in (
+        "ASK { FILTER(false) }",
+        'SELECT ?s WHERE { FILTER("") }',
+        'CONSTRUCT { <urn:test:s> <urn:test:p> "value" } WHERE { FILTER("false"^^<http://www.w3.org/2001/XMLSchema#boolean>) }',
+        "DESCRIBE ?s WHERE { FILTER(0) }",
+        "ASK { FILTER(true) }",
+    ):
+        with pytest.raises(ValueError, match="Bare literal FILTER"):
+            run(literal_filter)
+    assert digest(dataset) == before

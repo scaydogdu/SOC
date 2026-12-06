@@ -98,3 +98,38 @@ The report is self-contained and contains no scripts or external resource loads.
 Automated static checks passed, but the builder's browser tool blocked local-file
 preview. Actual visual inspection remains a human review step. No independent
 Claude review or live-campaign validation is claimed.
+
+## Boolean and RDF graph answers
+
+The committed ASK example returns JSON `true` for the history dataset:
+
+```sh
+uv run --locked --offline python -m analysis.semantic query docs/examples/semantic-history.trig docs/examples/semantic-has-revisions.rq
+```
+
+The CONSTRUCT example prints the two revision edges as deterministic Turtle:
+
+```sh
+uv run --locked --offline python -m analysis.semantic query docs/examples/semantic-history.trig docs/examples/semantic-revision-graph.rq
+```
+
+The Turtle can be loaded as a standalone graph. Blank nodes, language tags,
+datatypes and multiline literals are retained in graph results. DESCRIBE files
+also produce Turtle, using RDFLib's local resource-description behavior. Empty
+graphs produce empty Turtle; SELECT output remains JSON rows and ASK output is a
+JSON boolean. `--raw` works with each custom query form, and the same offline
+network restrictions apply.
+
+The pinned engine mishandles bare literal filters and entirely unbound SELECT
+solutions. Literal-only filters are explicitly rejected by the CLI; use a
+comparison such as `FILTER(1=0)` for a false filter. If a non-aggregate example
+needs unbound variables, project a bound marker, for example:
+
+```sparql
+SELECT ?missing (true AS ?present) WHERE {}
+```
+
+That returns one row with `missing` empty and `present` equal to `"true"`.
+Underlying engine limitations and the rejected raw-binding workaround are
+recorded in `OPEN_QUESTIONS.md`; these examples do not claim full SPARQL edge-case
+conformance or change the registered audit queries.

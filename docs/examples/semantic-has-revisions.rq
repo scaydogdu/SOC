@@ -1,0 +1,6 @@
+# Does this dataset contain any commitment revision?
+PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+ASK WHERE {
+  ?version a soc:CommitmentVersion ; prov:wasRevisionOf ?previous .
+}

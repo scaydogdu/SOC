@@ -4,7 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
-from rdflib import Dataset
+from rdflib import Dataset, Literal
+from rdflib.compare import to_canonical_graph
 
 from analysis.semantic.data import export, load, serialize, unchanged
 from analysis.semantic.fixtures import generate
@@ -21,6 +22,42 @@ def write(path, content, archives=()):
         raise ValueError("output would overwrite a recorded input")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
+
+
+def query_output(result):
+    """Render query forms without deduplicating returned SELECT rows."""
+    if result.type == "SELECT":
+        if result.vars is None:
+            raise ValueError("SELECT result is missing its variable list")
+        variables = tuple(result.vars)
+        # Keep the public iterator used by paired CQs. Raw empty bindings can
+        # also be placeholders from empty aggregate groups in the pinned engine.
+        rows = [
+            {
+                str(variable): ""
+                if row[str(variable)] is None
+                else str(row[str(variable)])
+                for variable in variables
+            }
+            for row in result
+        ]
+        rows.sort(key=lambda row: tuple(row[str(variable)] for variable in variables))
+        return json.dumps(rows, ensure_ascii=False, indent=2, sort_keys=True)
+    if result.type == "ASK":
+        if type(result.askAnswer) is not bool:
+            raise ValueError("ASK result is missing its boolean answer")
+        return json.dumps(result.askAnswer)
+    if result.type in {"CONSTRUCT", "DESCRIBE"}:
+        if result.graph is None:
+            raise ValueError("Graph query result is missing its RDF graph")
+        graph = to_canonical_graph(result.graph)
+        return "\n".join(
+            " ".join(node.n3() for node in triple) + " ."
+            for triple in sorted(
+                graph, key=lambda triple: tuple(node.n3() for node in triple)
+            )
+        )
+    raise ValueError("Unsupported SPARQL result form: " + str(result.type))
 
 
 def main():
@@ -41,7 +78,7 @@ def main():
     p.add_argument("--repeats", type=int, default=3)
     p = commands.add_parser("query")
     p.add_argument("dataset", type=Path)
-    p.add_argument("question")
+    p.add_argument("question", help="CQ ID or SELECT/ASK/CONSTRUCT/DESCRIBE .rq file")
     p.add_argument(
         "--raw",
         action="store_true",
@@ -66,22 +103,19 @@ def main():
                     parser.error(
                         "--raw requires a custom .rq file; named competency questions use the reconciled view"
                     )
-                result = sparql_answers(ds, args.question)
+                output = json.dumps(
+                    sparql_answers(ds, args.question),
+                    ensure_ascii=False,
+                    indent=2,
+                    sort_keys=True,
+                )
             else:
                 query_path = Path(args.question)
                 query = query_path.read_text()
-                forbid_network(query)
+                validate_query(query)
                 query_result = (ds if args.raw else view(ds)).query(query)
-                columns = tuple(str(variable) for variable in query_result.vars)
-                result = [
-                    {
-                        column: "" if row[column] is None else str(row[column])
-                        for column in columns
-                    }
-                    for row in query_result
-                ]
-                result.sort(key=lambda row: tuple(row[column] for column in columns))
-            print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
+                output = query_output(query_result)
+            print(output)
             return
     if args.command in {"export", "report"}:
         archives = [load(args.run, args.episode)]
@@ -120,7 +154,7 @@ def main():
                 )
 
 
-def forbid_network(query):
+def validate_query(query):
     from pyparsing import ParseResults
     from rdflib.plugins.sparql.parser import parseQuery
     from rdflib.plugins.sparql.parserutils import CompValue
@@ -129,6 +163,27 @@ def forbid_network(query):
         if isinstance(node, CompValue):
             if node.name in {"ServiceGraphPattern", "DatasetClause"}:
                 raise ValueError("offline queries cannot use SERVICE or FROM")
+            if node.name == "Filter":
+                expression = node.expr
+                wrappers = {
+                    "ConditionalOrExpression",
+                    "ConditionalAndExpression",
+                    "RelationalExpression",
+                    "AdditiveExpression",
+                    "MultiplicativeExpression",
+                }
+                while (
+                    isinstance(expression, CompValue)
+                    and expression.name in wrappers
+                    and set(expression) == {"expr"}
+                ):
+                    expression = expression.expr
+                if isinstance(expression, Literal) or (
+                    isinstance(expression, CompValue) and expression.name == "literal"
+                ):
+                    raise ValueError(
+                        "Bare literal FILTER expressions require an explicit comparison in this CLI; use FILTER(1=0) for an empty result"
+                    )
             for value in node.values():
                 walk(value)
         elif isinstance(node, (list, tuple, ParseResults)):
@@ -136,6 +191,10 @@ def forbid_network(query):
                 walk(value)
 
     walk(parseQuery(query))
+
+
+# Retain the original helper name for existing analysis callers.
+forbid_network = validate_query
 
 
 if __name__ == "__main__":

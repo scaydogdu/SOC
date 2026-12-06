@@ -1,0 +1,5 @@
+# Extract the revision ancestry as a standalone RDF graph.
+PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+CONSTRUCT { ?version prov:wasRevisionOf ?previous . }
+WHERE { ?version a soc:CommitmentVersion ; prov:wasRevisionOf ?previous . }

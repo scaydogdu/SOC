@@ -54,3 +54,27 @@ Implementation authorized by Can's request to implement
   arbitrary textual reuse is not claimed.
 - A human author is exported only when present in recorded public provenance;
   no author identity is invented from private preferences or filesystem names.
+
+## Pinned SPARQL engine edge cases — 6 December 2026
+
+Local reproduction with the locked RDFLib engine found:
+
+- `SELECT ?missing WHERE {}` has one unbound solution in SPARQL, but the public
+  result iterator drops empty binding maps. Raw `.bindings` retains them.
+- Raw bindings also contain an empty placeholder for an empty grouped aggregate
+  such as CQ7 on a dataset with no current provisional ruling. Treating every
+  raw map as a solution creates a false row and breaks the verified CQ7 pairing.
+- `ASK { FILTER(false) }` returns true in the pinned engine. Explicit
+  `FILTER(1=0)` returns false. This is a parser/algebra optimization issue, not
+  acceptance logic in the ledger. None of the fixed `.rq` queries uses a bare
+  `FILTER(false)`.
+
+The CLI preserves the audited SELECT iterator, rejects bare literal FILTER
+expressions (typed literals included), and recommends an explicit comparison.
+A non-aggregate SELECT that intentionally needs unbound variables can project a
+bound marker. The query result-form extension makes no shared dependency change.
+
+Before claiming complete edge-case conformance, decide whether to use an isolated
+analysis compatibility strategy or review a future dependency upgrade together
+with the runtime/freeze implications. No upgrade or vendor patch is approved by
+this finding; existing runtime behavior and registered query answers are retained.
