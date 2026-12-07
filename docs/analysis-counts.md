@@ -37,10 +37,30 @@ approved primary Form contrast. Counted input does not relax those checks.
 The output includes a `normalization` record with all supplied counts,
 normalized scores and a fingerprint of the parsed count input. These records
 include rows excluded by an explicitly selected Form mode; the analysis reports
-the excluded-row count. Artifact references are retained as data and are not
-opened. `source_artifacts_verified: false` makes clear that source hashes and
-assessor statements are supplied provenance, not independently verified evidence.
-`registration_verified` remains false. Count preparation, source verification,
-reviewed labels, calibrated rubrics and freeze approval remain separate work.
+the excluded-row count. By default, artifact references are retained as data and
+are not opened. `source_artifacts_verified: false` makes clear that source hashes
+and assessor statements are supplied provenance.
+
+To verify local source bytes before analysis, add an explicit source directory:
+
+```sh
+uv run --locked --offline python -m analysis.pipeline COUNTS.json --spec ANALYSIS_SPEC.json --counts --source-root SOURCES
+```
+
+Every `source_ref` must then be a relative file path under `SOURCES`. Absolute
+paths, parent traversal, remote URLs, missing files, directories and symlinks
+escaping that root are rejected. Internal symlinks may refer to another file
+inside the root. SHA-256 is calculated over exact file bytes, including whitespace;
+a mismatch stops the command before any analysis report is printed. Referenced
+files are opened read-only. Repeated references are checked against the same
+calculated hash during that invocation.
+
+Successful verification sets `source_artifacts_verified: true` and lists distinct
+references and hashes in `verified_source_artifacts`. This verifies artifact
+identity only. It does not establish that counts were extracted correctly, labels
+are independently correct, or assessors are authenticated. The report records
+that limit in `source_verification_scope`. `registration_verified` remains false.
+Count preparation, reviewed labels, calibrated rubrics and freeze approval remain
+separate work. `--source-root` requires `--counts`.
 
 Omit `--counts` to retain the existing normalized-score input format.

@@ -211,3 +211,109 @@ def test_count_normalization_cli_retains_provenance_without_claiming_verificatio
     ):
         with pytest.raises(ValueError):
             MetricCount.model_validate(raw[0] | updates)
+
+
+def test_count_sources_verify_exact_bytes_and_refuse_unsafe_or_missing_artifacts(
+    tmp_path,
+):
+    import hashlib
+
+    from analysis.pipeline import verify_count_sources
+
+    root = tmp_path / "sources"
+    root.mkdir()
+    source = root / "labels.json"
+    content = '{"label": "doğru"}\n'.encode()
+    source.write_bytes(content)
+    row = counted_scores()[0].model_copy(
+        update={
+            "source_ref": source.name,
+            "source_sha256": hashlib.sha256(content).hexdigest(),
+        }
+    )
+    assert verify_count_sources([row, row], root) == [
+        {"source_ref": source.name, "source_sha256": row.source_sha256}
+    ]
+    assert source.read_bytes() == content
+    alias = root / "alias.json"
+    alias.symlink_to(source)
+    assert (
+        verify_count_sources([row.model_copy(update={"source_ref": alias.name})], root)[
+            0
+        ]["source_sha256"]
+        == row.source_sha256
+    )
+    outside = tmp_path / "outside.json"
+    outside.write_bytes(content)
+    (root / "escape.json").symlink_to(outside)
+    for ref in (
+        str(outside),
+        "../outside.json",
+        "https://example.com/labels.json",
+        "escape.json",
+        "missing.json",
+        ".",
+    ):
+        with pytest.raises(ValueError):
+            verify_count_sources([row.model_copy(update={"source_ref": ref})], root)
+    with pytest.raises(ValueError, match="existing directory"):
+        verify_count_sources([row], source)
+    with pytest.raises(ValueError, match="SHA-256"):
+        verify_count_sources(
+            [row, row.model_copy(update={"source_sha256": "b" * 64})], root
+        )
+    source.write_bytes(content + b" ")
+    with pytest.raises(ValueError, match="SHA-256"):
+        verify_count_sources([row], root)
+
+
+def test_count_source_cli_verifies_before_analysis_and_keeps_correctness_unclaimed(
+    tmp_path, monkeypatch, capsys
+):
+    import hashlib
+    import json
+
+    from analysis.pipeline import main
+
+    source = tmp_path / "labels.json"
+    source.write_bytes(b"synthetic evidence only\n")
+    raw = [
+        row.model_dump(mode="json")
+        | {
+            "source_ref": source.name,
+            "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+        }
+        for row in counted_scores()
+    ]
+    data = tmp_path / "counts.json"
+    config = tmp_path / "spec.json"
+    data.write_text(json.dumps(raw))
+    config.write_text(spec().model_dump_json())
+    command = [
+        "pipeline",
+        str(data),
+        "--spec",
+        str(config),
+        "--counts",
+        "--source-root",
+        str(tmp_path),
+    ]
+    monkeypatch.setattr("sys.argv", command)
+    main()
+    result = json.loads(capsys.readouterr().out)
+    provenance = result["normalization"]
+    assert provenance["source_artifacts_verified"]
+    assert provenance["verified_source_artifacts"] == [
+        {"source_ref": source.name, "source_sha256": raw[0]["source_sha256"]}
+    ]
+    assert "correctness" in provenance["source_verification_scope"]
+    assert not result["registration_verified"]
+    source.write_bytes(b"changed after assessment\n")
+    with pytest.raises(ValueError, match="SHA-256"):
+        main()
+    assert capsys.readouterr().out == ""
+    monkeypatch.setattr("sys.argv", [arg for arg in command if arg != "--counts"])
+    with pytest.raises(SystemExit) as error:
+        main()
+    assert error.value.code == 2
+    assert "requires --counts" in capsys.readouterr().err

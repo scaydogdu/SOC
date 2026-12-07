@@ -5,6 +5,7 @@ labels to primary metrics or certify registration. Those are required upstream.
 """
 
 import argparse
+import hashlib
 import json
 from collections.abc import Sequence
 from pathlib import Path
@@ -85,6 +86,38 @@ def normalize_counts(rows: Sequence[MetricCount]) -> list[MetricScore]:
             )
         )
     return scores
+
+
+def verify_count_sources(
+    rows: Sequence[MetricCount], root: Path
+) -> list[dict[str, str]]:
+    """Verify referenced bytes under an explicit root, not assessment validity."""
+    root = root.resolve()
+    if not root.is_dir():
+        raise ValueError("source root must be an existing directory")
+    hashes: dict[Path, str] = {}
+    verified: dict[str, str] = {}
+    for row in rows:
+        ref = Path(row.source_ref)
+        if ref.is_absolute() or ".." in ref.parts or "://" in row.source_ref:
+            raise ValueError(
+                "source reference must be a relative path under source root"
+            )
+        source = (root / ref).resolve()
+        if not source.is_relative_to(root):
+            raise ValueError("source reference escapes source root")
+        if not source.is_file():
+            raise ValueError("source reference must identify an existing regular file")
+        if source not in hashes:
+            with source.open("rb") as stream:
+                hashes[source] = hashlib.file_digest(stream, "sha256").hexdigest()
+        if hashes[source] != row.source_sha256:
+            raise ValueError("source artifact differs from its declared SHA-256")
+        verified[row.source_ref] = hashes[source]
+    return [
+        {"source_ref": ref, "source_sha256": sha}
+        for ref, sha in sorted(verified.items())
+    ]
 
 
 class Contrast(Record):
@@ -206,7 +239,14 @@ def main() -> None:
     parser.add_argument(
         "--counts", action="store_true", help="Normalize explicit assessed counts"
     )
+    parser.add_argument(
+        "--source-root",
+        type=Path,
+        help="Verify count source hashes under this directory",
+    )
     args = parser.parse_args()
+    if args.source_root is not None and not args.counts:
+        parser.error("--source-root requires --counts")
     raw = json.loads(args.scores.read_text())
     counts = [MetricCount.model_validate(row) for row in raw] if args.counts else None
     rows = (
@@ -215,13 +255,20 @@ def main() -> None:
         else [MetricScore.model_validate(row) for row in raw]
     )
     spec = AnalysisSpec.model_validate_json(args.spec.read_text())
+    sources = (
+        verify_count_sources(counts, args.source_root)
+        if counts is not None and args.source_root is not None
+        else None
+    )
     report = analyze(rows, spec)
     if counts is not None:
         report["normalization"] = {
             "counts_sha256": digest(json.dumps(raw, sort_keys=True)),
             "counts": [row.model_dump(mode="json") for row in counts],
             "scores": [row.model_dump(mode="json") for row in rows],
-            "source_artifacts_verified": False,
+            "source_artifacts_verified": sources is not None,
+            "verified_source_artifacts": sources,
+            "source_verification_scope": "byte hashes only; assessment correctness and count extraction are not verified",
             "policy": "numerator / denominator; no unknowns, imputation or dropped rows",
         }
     print(json.dumps(report, indent=2))

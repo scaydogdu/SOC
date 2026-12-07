@@ -1,5 +1,43 @@
 # M3 — cooperation layer and evaluation
 
+## Source verification continuation — 7 December 2026
+
+`analysis.pipeline --counts --source-root SOURCES` now checks every referenced
+source artifact's exact bytes against its declared SHA-256 before analysis.
+References must name regular files under that explicit directory. Absolute paths,
+parent traversal, remote URLs, missing files, directories and escaping symlinks
+are rejected. Files are opened read-only and repeated references share a computed
+hash within the invocation. Changed sources fail before a report is printed.
+
+Reports list verified references and hashes and distinguish byte verification
+from count extraction, assessor authentication and judgment correctness. None of
+those semantic claims is inferred from matching bytes. Verification is opt-in;
+the existing count and normalized-score paths remain available. No outcome
+definition, policy, runtime behavior, paid call or campaign state changed.
+
+New tests:
+
+- `test_count_sources_verify_exact_bytes_and_refuse_unsafe_or_missing_artifacts`
+- `test_count_source_cli_verifies_before_analysis_and_keeps_correctness_unclaimed`
+
+The targeted analysis suite passed 10 tests. `ruff format` ran and
+`UV_CACHE_DIR=/private/tmp/soc-uv-cache ./scripts/check` exited 0:
+
+```text
+All checks passed!
+167 files already formatted
+Success: no issues found in 70 source files
+Contracts: 1 kept, 0 broken.
+545 passed, 3 deselected in 186.21s (0:03:06)
+paired_analysis: 78/82 branches (95.1%)
+```
+
+All configured branch floors and `git diff --check` passed. The changed analysis
+module also passed its separate type check with the previously documented
+`--disable-error-code import-untyped` option for missing SciPy stubs. The three
+deselected live tests were not run. Usage and limitations are in
+`docs/analysis-counts.md`.
+
 ## Current continuation — 7 December 2026
 
 The later sections supersede the initial implementation's remaining-work list.
