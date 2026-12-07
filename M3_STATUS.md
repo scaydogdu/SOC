@@ -1,5 +1,53 @@
 # M3 — cooperation layer and evaluation
 
+## Repair-precision integrity continuation — 7 December 2026
+
+The paired repair-selection report previously queried SOC SQLite rows directly,
+without checking their hash chain or actual episode/run binding. It now uses
+`soc.ledger.read_only.read_events` and verifies the ledger run ID and pinned chunk
+convention against the manifest. Only that verified event snapshot supplies SOC
+revision and adjacent impact-marker selections. Duplicate scheduled SOC revisions
+and invalid retrospective selections are rejected. The decision/chunk unit,
+expected annotation sets and precision formula are unchanged.
+
+The report records the SOC ledger head and completed hash-chain check. It explicitly
+states `rag_events_authenticated: false`: verification of the SOC source does not
+authenticate the RAG log or replace reviewed episode annotations. This is source
+integrity checking, not full authority replay or study-readiness certification.
+Usage and limits are in `docs/repair-precision.md`.
+
+The repair-precision suite now has 18 scenario cases. New test names:
+
+- `test_repair_precision_rejects_metadata_that_disagrees_with_ledger_binding`
+  (run ID and chunk base).
+- `test_repair_precision_rejects_damaged_hash_chain_before_scoring`.
+- `test_repair_precision_checks_actual_episode_binding_not_only_run_metadata`.
+- `test_repair_precision_preserves_durable_source_bytes`.
+- `test_repair_precision_rejects_unpaired_or_unfinished_inputs` (four cases).
+- `test_repair_precision_rejects_incomplete_or_invalid_rag_revision_selections`
+  (five cases).
+- `test_repair_precision_requires_annotations_and_preserves_empty_selection_denominators`.
+- `test_repair_precision_cli_reports_identical_scores_to_stdout_or_file`.
+- `test_repair_target_projection_retains_zero_impact_and_rejects_future_chunks`.
+
+The targeted suite passed all 18 tests, and the module passed its strict type check.
+It is now included in coverage reporting with its own 90% branch floor.
+`ruff format` ran and
+`UV_CACHE_DIR=/private/tmp/soc-uv-cache ./scripts/check` exited 0:
+
+```text
+All checks passed!
+171 files already formatted
+Success: no issues found in 71 source files
+Contracts: 1 kept, 0 broken.
+572 passed, 3 deselected in 188.78s (0:03:08)
+repair_precision: 37/40 branches (92.5%)
+```
+
+All configured branch floors and `git diff --check` passed. The three deselected
+live tests were not run. A8 recovery policy and live acceptance remain open.
+No provider call, spend change, freeze or registration occurred.
+
 ## Completion reporting continuation — 7 December 2026
 
 `python -m eval.completion PUBLIC_EPISODE STOPPED_RUN` reports the recorded run

@@ -2,15 +2,14 @@
 
 import argparse
 import json
-import sqlite3
 from collections.abc import Iterable
-from contextlib import closing
 from pathlib import Path
 
 from pydantic import BaseModel
 
 from eval.episode import FullEpisode, validate
-from soc.ledger.models import StaleMarked, VersionRef
+from soc.ledger.models import Event, StaleMarked, VersionChange, VersionRef
+from soc.ledger.read_only import RecordedLedger, read_events
 from soc.orchestrator.prompts import digest
 
 type Targets = dict[str, set[int]]
@@ -75,37 +74,40 @@ def _rag_targets(run: Path, boundary: int, ids: set[str]) -> Targets:
     return found
 
 
-def _soc_targets(run: Path, base: int, boundary: int, ids: set[str]) -> Targets:
+def _soc_targets(ledger: RecordedLedger, boundary: int, ids: set[str]) -> Targets:
     found: Targets = {}
-    uri = (run / "ledger.sqlite").resolve().as_uri() + "?mode=ro"
     positions = {
-        f"chunk-{number + base - 1}": number for number in range(1, boundary + 1)
+        f"chunk-{number + ledger.chunk_id_base - 1}": number
+        for number in range(1, boundary + 1)
     }
-    with closing(sqlite3.connect(uri, uri=True)) as db:
-        for key in ids:
-            row = db.execute(
-                "SELECT seq FROM events WHERE commitment_id = ? AND type = 'Revised' "
-                "AND new_version = 2 AND json_extract(payload, '$.data.commitment.authority') = 'principal'",
-                (key,),
-            ).fetchone()
-            if row is None:
-                continue
-            found[key] = set()
-            # A scheduled principal revision emits its impacted builds before the
-            # tombstone, any later builds, or any later decision.
-            marked = db.execute(
-                "SELECT payload FROM events WHERE seq = ? AND type = 'StaleMarked' "
-                "AND commitment_id = ?",
-                (row[0] + 1, key),
-            ).fetchone()
-            if marked is None:
-                continue
-            data = StaleMarked.model_validate(json.loads(marked[0])["data"])
-            if data.replaced_by != VersionRef(commitment_id=key, version=2) or any(
-                chunk_id not in positions for chunk_id in data.chunk_ids
-            ):
-                raise ValueError("invalid SOC repair selection")
-            found[key] = {positions[chunk_id] for chunk_id in data.chunk_ids}
+    events = [Event.model_validate(row) for row in ledger.events]
+    by_sequence = {event.seq: event for event in events}
+    for event in events:
+        key = event.commitment_id
+        if event.type != "Revised" or event.new_version != 2 or key not in ids:
+            continue
+        change = VersionChange.model_validate(event.payload["data"])
+        if change.commitment.authority != "principal":
+            continue
+        assert key is not None
+        if key in found:
+            raise ValueError("duplicate SOC scheduled revision")
+        found[key] = set()
+        # A scheduled principal revision emits its impacted builds before the
+        # tombstone, any later builds, or any later decision.
+        marked = by_sequence.get(event.seq + 1)
+        if (
+            marked is None
+            or marked.type != "StaleMarked"
+            or marked.commitment_id != key
+        ):
+            continue
+        data = StaleMarked.model_validate(marked.payload["data"])
+        if data.replaced_by != VersionRef(commitment_id=key, version=2) or any(
+            chunk_id not in positions for chunk_id in data.chunk_ids
+        ):
+            raise ValueError("invalid SOC repair selection")
+        found[key] = {positions[chunk_id] for chunk_id in data.chunk_ids}
     return found
 
 
@@ -149,13 +151,24 @@ def paired_repair_precision(
     base = manifest[1]["chunk_id_base"]
     if type(base) is not int or base not in (0, 1):
         raise ValueError("unknown SOC chunk ID convention")
+    ledger = read_events(soc / "ledger.sqlite", episode.runtime)
+    if ledger.run_id != manifest[1].get("run_id"):
+        raise ValueError("SOC repair ledger belongs to another run")
+    if ledger.chunk_id_base != base:
+        raise ValueError("SOC chunk ID convention differs from ledger binding")
     rag_targets = _rag_targets(rag, change.chunk, ids)
-    soc_targets = _soc_targets(soc, base, change.chunk, ids)
+    soc_targets = _soc_targets(ledger, change.chunk, ids)
     if rag_targets.keys() != ids or soc_targets.keys() != ids:
         raise ValueError("both runs must have recorded every scheduled revision")
     return {
         "unit": "decision_chunk",
         "after_chunk": change.chunk,
+        "provenance": {
+            "soc_run_id": ledger.run_id,
+            "soc_head_hash": ledger.events[-1]["hash"] if ledger.events else None,
+            "soc_hash_chain_verified": True,
+            "rag_events_authenticated": False,
+        },
         "rag": _scores(rag_targets, expected),
         "soc": _scores(soc_targets, expected),
     }

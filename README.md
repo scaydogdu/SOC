@@ -22,6 +22,8 @@ Use `--counts` to normalize explicitly assessed numerators and denominators whil
 
 `python -m eval.completion PUBLIC_EPISODE STOPPED_RUN` reports recorded completion and retained output coverage, including missing and blank work from stopped runs. See [completion reporting](docs/completion-report.md) for the read-only checks and interpretation.
 
+Brief-change [repair precision](docs/repair-precision.md) compares the SOC and RAG selections against the annotated episode. SOC inputs require a verified ledger hash chain and matching episode, run and chunk-convention bindings; the report records the RAG log's weaker provenance separately.
+
 `python -m analysis.standing PUBLIC_EPISODE LEDGER.sqlite COOPERATION.sqlite`
 prints a read-only descriptive report linking runtime checks to frozen pre-attempt
 standing. It verifies the complete journal against the episode-bound ledger,
