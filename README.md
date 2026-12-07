@@ -20,6 +20,8 @@ Set `experiment.meaning_model` to a configured, probed roster model to enable re
 
 Use `--counts` to normalize explicitly assessed numerators and denominators while retaining their provenance in the analysis report. See [the counted-score handoff](docs/analysis-counts.md) for the input contract and limits.
 
+`python -m eval.completion PUBLIC_EPISODE STOPPED_RUN` reports recorded completion and retained output coverage, including missing and blank work from stopped runs. See [completion reporting](docs/completion-report.md) for the read-only checks and interpretation.
+
 `python -m analysis.standing PUBLIC_EPISODE LEDGER.sqlite COOPERATION.sqlite`
 prints a read-only descriptive report linking runtime checks to frozen pre-attempt
 standing. It verifies the complete journal against the episode-bound ledger,

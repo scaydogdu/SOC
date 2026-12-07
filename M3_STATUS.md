@@ -1,5 +1,50 @@
 # M3 — cooperation layer and evaluation
 
+## Completion reporting continuation — 7 December 2026
+
+`python -m eval.completion PUBLIC_EPISODE STOPPED_RUN` reports the recorded run
+status alongside retained output coverage. Every scheduled chunk and sentence
+remains visible, including partial work from blocked, failed, budget-exhausted,
+unverified and interrupted runs. Missing records and blank/whitespace-only output
+are counted separately. A completed-status claim with incomplete output is flagged
+as inconsistent; full output never changes a blocked run into a completed run.
+
+The command reuses evaluation's read-only snapshot reader: public episode binding,
+SOC ledger/output verification, RAG checkpoint recovery and active-writer locks.
+It requires no private principal key, seeds or independent correctness labels.
+The report fingerprints its metadata/source/output snapshot and identifies the
+source's provenance. Nonblank output is not treated as correct or gate-accepted;
+no primary outcome or Pilot B readiness is inferred. It opens no runtime writer;
+SQLite's transient WAL/shared-memory sidecars are excluded from byte-preservation
+assertions, while durable databases and retained artifacts remain unchanged.
+
+Ten scenario cases in `test_completion.py` cover:
+
+- `test_completion_keeps_recorded_status_separate_from_full_output_coverage`
+  (all six supported statuses).
+- `test_completion_hand_counts_blank_missing_and_absent_chunks_without_dropping_work`.
+- `test_completion_recovers_rag_checkpoint_and_respects_active_run_lock`.
+- `test_completion_recovers_soc_checkpoint_and_refuses_changed_output`.
+- `test_completion_cli_keeps_empty_stopped_runs_and_checks_episode_binding`.
+
+The targeted suite passed 10 tests. The module is included in the metrics coverage
+floor. `ruff format` ran and
+`UV_CACHE_DIR=/private/tmp/soc-uv-cache ./scripts/check` exited 0:
+
+```text
+All checks passed!
+170 files already formatted
+Success: no issues found in 71 source files
+Contracts: 1 kept, 0 broken.
+555 passed, 3 deselected in 190.75s (0:03:10)
+metrics: 82/84 branches (97.6%)
+```
+
+All configured branch floors and `git diff --check` passed. The three deselected
+live tests were not run. Usage and limits are in `docs/completion-report.md`.
+A8 recovery policy, reviewed episodes/labels, live acceptance and calibration
+remain open. No paid call or campaign change occurred.
+
 ## Source verification continuation — 7 December 2026
 
 `analysis.pipeline --counts --source-root SOURCES` now checks every referenced
