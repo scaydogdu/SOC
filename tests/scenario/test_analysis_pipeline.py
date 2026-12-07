@@ -132,3 +132,82 @@ def test_approved_primary_form_rejects_unselected_modes_without_exploratory_mark
             AnalysisSpec.model_validate(raw)
     assert analyze(scores(), spec())["primary_analysis"]
     assert not analyze(scores(), spec("open_discussion"))["primary_analysis"]
+
+
+def counted_scores():
+    from analysis.pipeline import MetricCount
+
+    return [
+        MetricCount(
+            **row.model_dump(exclude={"score"}),
+            run_id=f"{row.episode}/{row.condition}/{row.replicate}",
+            numerator=round(row.score * 1000),
+            denominator=1000,
+            unknown=0,
+            assessor="synthetic-author",
+            source_ref="synthetic-fixture-only",
+            source_sha256="a" * 64,
+        )
+        for row in scores()
+    ]
+
+
+def test_count_normalization_preserves_hand_counts_definitions_and_run_identity():
+    from analysis.pipeline import normalize_counts
+
+    counts = counted_scores()
+    normalized = normalize_counts(counts)
+    assert normalized[0].score == 0.85
+    assert normalized[0].definition_id == counts[0].definition_id
+    assert analyze(normalized, spec())["tests"]["keep"]["test"][
+        "mean_difference"
+    ] == pytest.approx(0.2)
+    # A run may provide multiple metrics, but always for the same replicate cell.
+    extra = counts[0].model_copy(update={"metric": "defection_rate"})
+    assert len(normalize_counts([counts[0], extra])) == 2
+    for bad in (
+        counts + counts[:1],
+        [counts[0].model_copy(update={"denominator": 0})],
+        [counts[0].model_copy(update={"unknown": 1})],
+        [counts[0].model_copy(update={"numerator": 1001})],
+        [counts[0], extra.model_copy(update={"run_id": "another-run"})],
+        [counts[0], counts[1].model_copy(update={"run_id": counts[0].run_id})],
+    ):
+        with pytest.raises(ValueError):
+            normalize_counts(bad)
+    changed = [row.model_copy(update={"definition_id": "changed"}) for row in counts]
+    with pytest.raises(ValueError, match="outcome definition"):
+        analyze(normalize_counts(changed), spec())
+
+
+def test_count_normalization_cli_retains_provenance_without_claiming_verification(
+    tmp_path, monkeypatch, capsys
+):
+    import json
+
+    from analysis.pipeline import MetricCount, main
+
+    data = tmp_path / "counts.json"
+    config = tmp_path / "spec.json"
+    raw = [row.model_dump(mode="json") for row in counted_scores()]
+    data.write_text(json.dumps(raw))
+    config.write_text(spec().model_dump_json())
+    monkeypatch.setattr(
+        "sys.argv", ["pipeline", str(data), "--spec", str(config), "--counts"]
+    )
+    main()
+    result = json.loads(capsys.readouterr().out)
+    provenance = result["normalization"]
+    assert provenance["counts"] == raw
+    assert len(provenance["scores"]) == len(raw)
+    assert len(provenance["counts_sha256"]) == 64
+    assert not provenance["source_artifacts_verified"]
+    assert not result["registration_verified"]
+    for updates in (
+        {"numerator": True},
+        {"unknown": -1},
+        {"source_sha256": "missing"},
+        {"assessor": " "},
+    ):
+        with pytest.raises(ValueError):
+            MetricCount.model_validate(raw[0] | updates)

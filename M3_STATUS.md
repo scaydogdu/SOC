@@ -1,5 +1,49 @@
 # M3 — cooperation layer and evaluation
 
+## Current continuation — 7 December 2026
+
+The later sections supersede the initial implementation's remaining-work list.
+Automatic same-family replacement and descriptive runtime metrics are delivered;
+the inherited-sanction review-recovery policy remains open. Section A decisions
+are approved, while sections B–E in `OPEN_QUESTIONS_ANSWERS.md` remain proposals.
+Offline implementation checks do not close M2 live acceptance or certify Pilot B.
+
+The count-to-score handoff now accepts explicit assessed metric counts through
+`analysis.pipeline --counts`. It computes numerator/denominator, rejects empty or
+unresolved opportunities, duplicate metric cells and conflicting run identities,
+and retains all source references, declared hashes, assessor IDs, definition IDs,
+counts and normalized scores in the report. Existing complete-matrix, definition
+and primary-contrast checks remain in force. Sources are not opened or verified;
+the report explicitly states this. No registered metric definition, calibration
+threshold, unknown-handling scoring policy or quality scale is selected here.
+See `docs/analysis-counts.md` for the contract. Automated extraction from raw logs
+and reviewed correctness labels remain separate work.
+
+New tests:
+
+- `test_count_normalization_preserves_hand_counts_definitions_and_run_identity`
+- `test_count_normalization_cli_retains_provenance_without_claiming_verification`
+
+The targeted analysis suite passed 8 tests. `ruff format` ran, and
+`UV_CACHE_DIR=/private/tmp/soc-uv-cache ./scripts/check` exited 0:
+
+```text
+All checks passed!
+167 files already formatted
+Success: no issues found in 70 source files
+Contracts: 1 kept, 0 broken.
+543 passed, 3 deselected in 184.13s (0:03:04)
+paired_analysis: 62/66 branches (93.9%)
+```
+
+All branch floors and `git diff --check` passed. A separate type check of
+`analysis/pipeline.py` passed with `--disable-error-code import-untyped`; without
+that option it reports missing SciPy stubs in the existing `analysis/paired.py`.
+The standard project type check passed unchanged. No provider call, spend change,
+registration or freeze occurred; the three deselected live tests were not run.
+
+## Initial scope — 24 November 2026
+
 Started on 24 November 2026 at Can's explicit request. M2 remains unaccepted: its live episode checks, provider re-probes and operator reconciliation are outstanding. Starting this work does not close M2 or authorize settlement, release or a cap change. The initial standing implementation followed `PROJECT_PLAN.md` section 8. During the runtime continuation, `CODEX_BRIEF_HELD_UNKNOWN.md` and a corresponding Pilot B plan update appeared in the working tree and were read; their held-finding requirements are implemented and verified in the later held-check section below.
 
 ## First implementation: runtime standing policy

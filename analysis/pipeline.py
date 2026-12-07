@@ -36,6 +36,57 @@ class MetricScore(RunScore):
     definition_id: NonBlank
 
 
+class MetricCount(Record):
+    """Externally assessed counts; source fingerprints are supplied provenance."""
+
+    episode: NonBlank
+    condition: NonBlank
+    replicate: Literal[0, 1, 2]
+    run_id: NonBlank
+    metric: Metric
+    definition_id: NonBlank
+    numerator: int = Field(ge=0)
+    denominator: int = Field(ge=0)
+    unknown: int = Field(ge=0)
+    assessor: NonBlank
+    source_ref: NonBlank
+    source_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+
+
+def normalize_counts(rows: Sequence[MetricCount]) -> list[MetricScore]:
+    """Normalize complete explicit counts without imputing or dropping units."""
+    scores = []
+    identities: set[tuple[str, str, str, int]] = set()
+    runs: dict[str, tuple[str, str, int]] = {}
+    cells: dict[tuple[str, str, int], str] = {}
+    for row in rows:
+        cell = (row.episode, row.condition, row.replicate)
+        identity = (row.metric, *cell)
+        if identity in identities:
+            raise ValueError("duplicate counted metric/episode/condition/replicate")
+        identities.add(identity)
+        if (
+            runs.setdefault(row.run_id, cell) != cell
+            or cells.setdefault(cell, row.run_id) != row.run_id
+        ):
+            raise ValueError("run identity differs across counted metric cells")
+        if row.denominator == 0 or row.unknown:
+            raise ValueError("normalization requires nonempty fully assessed counts")
+        if row.numerator > row.denominator:
+            raise ValueError("metric numerator exceeds its denominator")
+        scores.append(
+            MetricScore(
+                episode=row.episode,
+                condition=row.condition,
+                replicate=row.replicate,
+                score=row.numerator / row.denominator,
+                metric=row.metric,
+                definition_id=row.definition_id,
+            )
+        )
+    return scores
+
+
 class Contrast(Record):
     experiment: Experiment
     left: list[NonBlank] = Field(min_length=1)
@@ -152,12 +203,28 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scores", type=Path)
     parser.add_argument("--spec", type=Path, required=True)
+    parser.add_argument(
+        "--counts", action="store_true", help="Normalize explicit assessed counts"
+    )
     args = parser.parse_args()
-    rows = [
-        MetricScore.model_validate(row) for row in json.loads(args.scores.read_text())
-    ]
+    raw = json.loads(args.scores.read_text())
+    counts = [MetricCount.model_validate(row) for row in raw] if args.counts else None
+    rows = (
+        normalize_counts(counts)
+        if counts is not None
+        else [MetricScore.model_validate(row) for row in raw]
+    )
     spec = AnalysisSpec.model_validate_json(args.spec.read_text())
-    print(json.dumps(analyze(rows, spec), indent=2))
+    report = analyze(rows, spec)
+    if counts is not None:
+        report["normalization"] = {
+            "counts_sha256": digest(json.dumps(raw, sort_keys=True)),
+            "counts": [row.model_dump(mode="json") for row in counts],
+            "scores": [row.model_dump(mode="json") for row in rows],
+            "source_artifacts_verified": False,
+            "policy": "numerator / denominator; no unknowns, imputation or dropped rows",
+        }
+    print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":

@@ -18,6 +18,8 @@ Set `experiment.meaning_model` to a configured, probed roster model to enable re
 
 `analysis.pipeline` provides an explicit, versioned three-test driver over normalized per-run metrics. It averages replicates before episode-level inference, enforces twelve units, and applies one Holm correction. Contrast/outcome choices, calibrated labels and registration remain external requirements; no primary definition is inferred. See [M3_STATUS.md](M3_STATUS.md) for replay, calibration, statistical checks and current limits.
 
+Use `--counts` to normalize explicitly assessed numerators and denominators while retaining their provenance in the analysis report. See [the counted-score handoff](docs/analysis-counts.md) for the input contract and limits.
+
 `python -m analysis.standing PUBLIC_EPISODE LEDGER.sqlite COOPERATION.sqlite`
 prints a read-only descriptive report linking runtime checks to frozen pre-attempt
 standing. It verifies the complete journal against the episode-bound ledger,
