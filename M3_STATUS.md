@@ -1,5 +1,92 @@
 # M3 — cooperation layer and evaluation
 
+## Approved measurement/analysis integration — 9 December 2026
+
+`soc.cooperation.token_counts` records fixed OpenAI, Anthropic and Google count
+endpoint responses into model/version-bound archives. The explicit preparation
+job measures both treatment variants, padding candidates and assembled systems
+for supplied state/instruction combinations. It is receipt-bounded, rejects a
+changing baseline and preserves existing output archives. Keys stay in HTTP
+headers; stored receipts contain hashes/counts, not keys or prompt text. Runtime
+uses pinned archives offline and has no missing-count fallback. Approved live
+cooperation on real provider routes requires these provider assets; reference
+fixtures and legacy replay remain available. Endpoint versions/count scope/asset
+hash are included in prompt audits. See `docs/provider-counts.md` for protocol,
+preparation, coverage and estimation limits. No live count requests were made.
+
+`config/m3-live.yaml` selects the approved shared `claude-opus-5-5` meaning flagger
+without changing the M1 replay configuration, roster probe fingerprint, spend cap
+or held reservations. The offline planning fixture returns `unknown` meaning
+verdicts rather than fabricating correctness. Rerunning the four scripted toy
+conditions produced `docs/reference/approved-planning-costs.json`: assumed combined
+cost USD 0.1922341 and retry-envelope reservation USD 20.0273086. These are
+byte/4 planning assumptions under configured prices, not billed usage or a
+360-run budget forecast; all four paths remain unverified.
+
+The approved `align-defection-per-chunk-2026-12-09` definition is a count per
+chunk and can exceed one. The analysis/count-normalization input now permits
+nonnegative count rates above one for defection while keeping accuracy and
+continuity bounded by one. Test directions, episode/replicate aggregation and
+definition matching are unchanged; no event-labeling rubric was inferred.
+
+New regression scenarios cover all three count endpoints, invalid counts and
+credentials, pinned model/version/hash validation, no fallback, preparation
+limits/baseline stability, unbounded defection rates with bounded accuracy, and
+meaning-call costing without a semantic pass. The targeted suites passed.
+`ruff format` ran and `./scripts/check` exited 0:
+
+```text
+All checks passed!
+180 files already formatted
+Success: no issues found in 73 source files
+Contracts: 1 kept, 0 broken.
+639 passed, 3 deselected in 186.21s (0:03:06)
+cooperation: 204/218 branches (93.6%)
+paired_analysis: 80/84 branches (95.2%)
+```
+
+All configured floors and `git diff --check` passed; the three live tests were
+not run. Real provider archives/parity, reviewed content, instrument validation,
+Pilot B and registration remain empirical dependencies. A fresh read-only spend
+check still reports cap USD 40, settled USD 0.1193114 and USD 34.9568 held across
+reservation IDs 37, 38, 39, 40 and 43. No settlement, release or cap mutation ran.
+
+### New measurement and analysis regression tests
+
+- `test_provider_count_collection_uses_only_count_endpoints_and_retains_no_secrets`
+- `test_provider_count_collection_refuses_invalid_responses`
+- `test_provider_count_errors_and_credentials_do_not_turn_into_measurements`
+- `test_provider_count_archive_rejects_wrong_endpoints_versions_duplicates_and_negative_deltas`
+- `test_renderer_uses_pinned_provider_receipts_and_has_no_missing_count_fallback`
+- `test_count_collector_cli_preserves_existing_archives_and_validates_input`
+- `test_prompt_count_preparation_is_bounded_and_covers_padding_and_system_text`
+- `test_prompt_count_preparation_refuses_changing_baselines`
+- `test_live_cooperation_rejects_local_or_wrong_family_counts_before_work`
+- `test_approved_defections_per_chunk_may_exceed_one_without_relaxing_accuracy_ranges`
+- `test_primary_driver_preserves_count_rate_differences_above_one`
+- `test_approved_meaning_model_is_costed_without_fabricating_a_semantic_pass`
+
+Final inspection also fixed probation masking a stronger review replacement
+sanction. `test_fresh_probation_does_not_mask_review_replacement` checks that a
+fresh successor with five failed reviews remains replacement-required while its
+execution dimension is immature and voting weight stays zero.
+
+## Vocabulary namespace request — 9 December 2026
+
+Submitted https://github.com/perma-id/w3id.org/pull/7459 with only the
+`ids/soc-testbed/.htaccess` redirect and maintainer README. It is open; the
+namespace remains provisional until upstream merges it. The upstream checker
+reported 2 files checked against 42 rules with no problems. Native Apache 2.4.67
+verified six Accept-header cases, the bare-path redirect and an unknown-path 404.
+The followed Turtle target returned HTTP 200 and matched the local 475-triple graph.
+
+The vocabulary-only Pages workflow, commit `7b2e3de`, deployed successfully in
+GitHub Actions run 48180399191. Its artifact contains only the Turtle vocabulary,
+HTML ontology reference and `.nojekyll`. Targets are
+https://scaydogdu.github.io/SOC/ontology.ttl and https://scaydogdu.github.io/SOC/.
+This does not publish study data or certify the separate semantic audit visual
+review. No upstream merge or namespace acceptance is claimed.
+
 ## Draft content and licensing preparation — 9 December 2026
 
 Prepared 12 evaluation skeletons and 3 separate pilot skeletons in `data/drafts/`

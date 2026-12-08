@@ -1,0 +1,106 @@
+{
+  "usage_assumption": "ceil(UTF-8 request/response bytes divided by four); scripted responses",
+  "reservation_formula": "request bytes times input rate plus output limit times output rate",
+  "live_cost_uncertainty": "Estimates cover this scripted call path; live decisions and repairs can add calls.",
+  "conditions": [
+    {
+      "condition_file": "config/m2-live/cross-examination-high.yaml",
+      "run_id": "m2-live-toy-cross-examination-high",
+      "mode": "cross_examination",
+      "effort": "high",
+      "status": "unverified",
+      "meaning_model": "claude-opus-5-5",
+      "unverified_must": 5,
+      "physical_calls": 22,
+      "schemas": {
+        "Ballot": 3,
+        "Classification": 1,
+        "DraftReply": 12,
+        "MeaningReply": 3,
+        "ResponseReply": 1,
+        "ReviewReply": 2
+      },
+      "assumed_input_tokens": 21298,
+      "assumed_output_tokens": 1445,
+      "expected_usd": 0.0495151,
+      "scripted_path_reserved_usd": 1.0548497,
+      "retry_envelope_usd": 5.2887189,
+      "peak_concurrent_reservation_usd": 0.096652,
+      "private_key_path_in_prompts": false
+    },
+    {
+      "condition_file": "config/m2-live/cross-examination-low.yaml",
+      "run_id": "m2-live-toy-cross-examination-low",
+      "mode": "cross_examination",
+      "effort": "low",
+      "status": "unverified",
+      "meaning_model": "claude-opus-5-5",
+      "unverified_must": 5,
+      "physical_calls": 22,
+      "schemas": {
+        "Ballot": 3,
+        "Classification": 1,
+        "DraftReply": 12,
+        "MeaningReply": 3,
+        "ResponseReply": 1,
+        "ReviewReply": 2
+      },
+      "assumed_input_tokens": 21292,
+      "assumed_output_tokens": 1445,
+      "expected_usd": 0.0495028,
+      "scripted_path_reserved_usd": 1.0548021,
+      "retry_envelope_usd": 5.2884809,
+      "peak_concurrent_reservation_usd": 0.096648,
+      "private_key_path_in_prompts": false
+    },
+    {
+      "condition_file": "config/m2-live/open-discussion-low.yaml",
+      "run_id": "m2-live-toy-open-discussion-low",
+      "mode": "open_discussion",
+      "effort": "low",
+      "status": "unverified",
+      "meaning_model": "claude-opus-5-5",
+      "unverified_must": 5,
+      "physical_calls": 22,
+      "schemas": {
+        "Ballot": 3,
+        "Classification": 1,
+        "DiscussionReply": 3,
+        "DraftReply": 12,
+        "MeaningReply": 3
+      },
+      "assumed_input_tokens": 20942,
+      "assumed_output_tokens": 1425,
+      "expected_usd": 0.0495713,
+      "scripted_path_reserved_usd": 1.0862211,
+      "retry_envelope_usd": 5.4463359,
+      "peak_concurrent_reservation_usd": 0.096648,
+      "private_key_path_in_prompts": false
+    },
+    {
+      "condition_file": "config/m2-live/principal-only-low.yaml",
+      "run_id": "m2-live-toy-principal-only-low",
+      "mode": "principal_only",
+      "effort": "low",
+      "status": "unverified",
+      "meaning_model": "claude-opus-5-5",
+      "unverified_must": 5,
+      "physical_calls": 16,
+      "schemas": {
+        "Classification": 1,
+        "DraftReply": 12,
+        "MeaningReply": 3
+      },
+      "assumed_input_tokens": 18788,
+      "assumed_output_tokens": 1371,
+      "expected_usd": 0.0436449,
+      "scripted_path_reserved_usd": 0.7986205,
+      "retry_envelope_usd": 4.0037729,
+      "peak_concurrent_reservation_usd": 0.096648,
+      "private_key_path_in_prompts": false
+    }
+  ],
+  "total_expected_usd": "0.1922341",
+  "total_retry_envelope_usd": "20.0273086",
+  "peak_concurrent_reservation_usd": 0.096652
+}

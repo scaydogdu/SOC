@@ -7,12 +7,16 @@ are not evidence of provider equivalence without independent asset validation.
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
-from typing import Annotated
+from typing import TYPE_CHECKING, Annotated
 
 from pydantic import Field
 
 from soc.cooperation.standing import CooperationPolicy, Standing, Visibility
+from soc.cooperation.token_counts import CountArchive
 from soc.ledger.models import Record, Text
+
+if TYPE_CHECKING:
+    from tokenizers import Tokenizer
 
 
 class TokenizerSpec(Record):
@@ -96,24 +100,25 @@ class PromptPair:
     announced_tokens: int
     hidden_tokens: int
     tokenizer: TokenizerSpec
+    count_metadata: dict[str, str] | None = None
 
     def audit(self) -> dict[str, str | int]:
         return {
-            "version": 1,
+            "version": 2 if self.count_metadata is not None else 1,
             "announced_tokens": self.announced_tokens,
             "hidden_tokens": self.hidden_tokens,
             "tokenizer": self.tokenizer.identifier,
             "sha256": self.tokenizer.sha256,
+            **(self.count_metadata or {}),
         }
 
 
 class PromptRenderer:
     def __init__(self, settings: PromptPolicy, policy: CooperationPolicy) -> None:
         # Lazy dependency: ordinary SOC and RAG do not require tokenizer assets.
-        from tokenizers import Tokenizer
-
         self.settings, self.policy = settings, policy
         self.counters: dict[str, Tokenizer] = {}
+        self.provider_counts: dict[str, CountArchive] = {}
         self.hidden: dict[str, str] = {}
         for model, asset in settings.tokenizers.items():
             try:
@@ -124,12 +129,24 @@ class PromptRenderer:
                 ) from exc
             if sha256(raw).hexdigest() != asset.sha256:
                 raise ValueError(f"cooperation tokenizer hash changed for {model}")
-            self.counters[model] = Tokenizer.from_str(raw.decode("utf-8"))
-            self.counters[model].no_truncation()
-            self.counters[model].no_padding()
+            if asset.identifier.startswith("provider-counts:"):
+                archive = CountArchive.model_validate_json(raw)
+                if archive.model != model or archive.identifier != asset.identifier:
+                    raise ValueError(
+                        "provider-count archive belongs to another model/version"
+                    )
+                self.provider_counts[model] = archive
+            else:
+                from tokenizers import Tokenizer as LocalTokenizer
+
+                self.counters[model] = LocalTokenizer.from_str(raw.decode("utf-8"))
+                self.counters[model].no_truncation()
+                self.counters[model].no_padding()
             self.hidden[model] = self._pad(model, NEUTRAL)
 
     def count(self, model: str, text: str) -> int:
+        if model in self.provider_counts:
+            return self.provider_counts[model].count(text)
         if model not in self.counters:
             raise ValueError(f"missing cooperation tokenizer for {model}")
         return len(self.counters[model].encode(text, add_special_tokens=False).ids)
@@ -155,7 +172,16 @@ class PromptRenderer:
         visible = self._pad(model, announced(self.policy, state))
         hidden = self.hidden[model]
         a, h = self.count(model, visible), self.count(model, hidden)
-        return PromptPair(visible, hidden, a, h, self.settings.tokenizers[model])
+        return PromptPair(
+            visible,
+            hidden,
+            a,
+            h,
+            self.settings.tokenizers[model],
+            self.provider_counts[model].audit()
+            if model in self.provider_counts
+            else None,
+        )
 
     def system(
         self, model: str, instruction: str, pair: PromptPair, visibility: Visibility

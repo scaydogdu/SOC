@@ -33,8 +33,17 @@ METRICS: dict[Experiment, Metric] = {
 
 
 class MetricScore(RunScore):
+    score: float = Field(ge=0, allow_inf_nan=False)
     metric: Metric
     definition_id: NonBlank
+
+    @model_validator(mode="after")
+    def metric_range(self) -> Self:
+        if self.metric != "defection_rate" and self.score > 1:
+            raise ValueError(
+                "accuracy and continuity scores must be ratios at most one"
+            )
+        return self
 
 
 class MetricCount(Record):
@@ -73,7 +82,7 @@ def normalize_counts(rows: Sequence[MetricCount]) -> list[MetricScore]:
             raise ValueError("run identity differs across counted metric cells")
         if row.denominator == 0 or row.unknown:
             raise ValueError("normalization requires nonempty fully assessed counts")
-        if row.numerator > row.denominator:
+        if row.metric != "defection_rate" and row.numerator > row.denominator:
             raise ValueError("metric numerator exceeds its denominator")
         scores.append(
             MetricScore(

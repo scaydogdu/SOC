@@ -60,14 +60,9 @@ class PlanningProvider:
         schema = request.schema_name
         if schema == "MeaningReply":
             response = {
-                "verdict": "compliant",
-                "rationale": "Scripted planning outcome, not a measured semantic judgment",
-                "evidence": [
-                    {
-                        "reference": f"output:{context['source']['id']}",
-                        "quote": context["translation"],
-                    }
-                ],
+                "verdict": "unknown",
+                "rationale": "Scripted planning fixture; no semantic correctness is inferred.",
+                "evidence": [],
             }
         elif schema == "DraftReply":
             rows = []

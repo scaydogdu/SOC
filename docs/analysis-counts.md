@@ -7,7 +7,10 @@ uv run --locked --offline python -m analysis.pipeline COUNTS.json --spec ANALYSI
 `COUNTS.json` is an array of explicit, independently assessed per-run metric
 counts. This path converts counts to the existing analysis input; it does not
 extract judgments from runtime logs or select outcome definitions. Use it only
-when the selected definition is a ratio of counted opportunities. A quality
+when the selected definition is a ratio of counted opportunities or an explicit
+event count per chunk. The approved `align-defection-per-chunk-2026-12-09`
+definition can exceed one (several defections in a chunk); accuracy and continuity
+remain ratios bounded by one. A quality
 scale or another aggregation needs its own approved scoring procedure.
 
 Each row has these fields:
@@ -24,7 +27,7 @@ Each row has these fields:
 | `source_ref`, `source_sha256` | Source artifact reference and its declared lowercase SHA-256 |
 
 Normalization computes `numerator / denominator`. A zero denominator, any
-unknown opportunities, a numerator above its denominator, duplicate metric cells
+unknown opportunities, an accuracy/continuity numerator above its denominator, duplicate metric cells
 or conflicting run identities stop the operation. Unknowns are never silently
 dropped, scored as zero or imputed. This conservative input requirement is not
 a newly selected unknown-rate or calibration policy. Report unresolved counts

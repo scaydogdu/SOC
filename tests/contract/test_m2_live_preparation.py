@@ -88,6 +88,35 @@ def test_live_condition_matrix_has_three_modes_and_both_keep_efforts():
     assert {c.team.peer_model for c in conditions} == {"claude-sonnet-5-5"}
 
 
+def test_approved_meaning_model_is_costed_without_fabricating_a_semantic_pass(tmp_path):
+    config = LiveConfig.model_validate(
+        yaml.safe_load((ROOT / "config/m3-live.yaml").read_text())
+    )
+    legacy = LiveConfig.model_validate(
+        yaml.safe_load((ROOT / "config/m1-live.yaml").read_text())
+    )
+    assert config.experiment.meaning_model == "claude-opus-5-5"
+    assert config.spend_cap_usd == legacy.spend_cap_usd
+    assert config.probe_fingerprint() == legacy.probe_fingerprint()
+    condition = SOCCondition.model_validate(yaml.safe_load(FILES[0].read_text()))
+    key = tmp_path / "key.yaml"
+    key.write_text("answers: {}\n")
+    result = asyncio.run(
+        estimate_condition(
+            config,
+            condition,
+            ROOT / "data/episodes/toy",
+            key,
+            tmp_path / "trial",
+            read_yaml(ROOT / "config/m2-agreement.yaml", AgreementRules),
+        )
+    )
+    assert result["meaning_model"] == "claude-opus-5-5"
+    assert result["schemas"]["MeaningReply"] > 0
+    assert result["status"] == "unverified" and result["unverified_must"] > 0
+    assert result["expected_usd"] > 0
+
+
 def test_live_condition_uses_explicit_code_revision_for_record_and_replay(
     tmp_path, monkeypatch
 ):

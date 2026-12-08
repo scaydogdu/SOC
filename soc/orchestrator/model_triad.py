@@ -222,6 +222,18 @@ async def run_model_ledger_episode(
             *team.replacements.values(),
         ):
             worker.prompt_renderer.count(model, "")
+            if (
+                client.mode is not Mode.REPLAY
+                and spec.cooperation.policy.version == "execution_review_v1"
+                and client.route_family(model) in {"openai", "anthropic", "google"}
+            ):
+                archive = worker.prompt_renderer.provider_counts.get(model)
+                if archive is None:
+                    raise ValueError(
+                        "approved live cooperation requires provider count receipts"
+                    )
+                if archive.family != client.route_family(model):
+                    raise ValueError("count receipts belong to another provider family")
         worker.cooperation = CooperationJournal(
             run_dir / "cooperation.sqlite",
             spec.run_id,
