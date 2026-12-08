@@ -1,0 +1,317 @@
+[
+  {
+    "scope_key": "MAY",
+    "kind": "non_lexical",
+    "chunks": [
+      1,
+      4
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "MUST",
+    "kind": "non_lexical",
+    "chunks": [
+      1,
+      4,
+      5
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "MUST NOT",
+    "kind": "non_lexical",
+    "chunks": [
+      2,
+      4
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "RECOMMENDED",
+    "kind": "non_lexical",
+    "chunks": [
+      3,
+      4
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "SHOULD",
+    "kind": "non_lexical",
+    "chunks": [
+      1,
+      3
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "SHOULD NOT",
+    "kind": "non_lexical",
+    "chunks": [
+      4
+    ],
+    "sentence_uses": 1
+  },
+  {
+    "scope_key": "access token",
+    "kind": "term",
+    "chunks": [
+      1,
+      5,
+      7
+    ],
+    "sentence_uses": 12
+  },
+  {
+    "scope_key": "allow clients",
+    "kind": "term",
+    "chunks": [
+      4,
+      7
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "allow redirection",
+    "kind": "term",
+    "chunks": [
+      4,
+      8
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "allow redirection uris",
+    "kind": "term",
+    "chunks": [
+      4,
+      8
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "authorization code",
+    "kind": "term",
+    "chunks": [
+      5,
+      7,
+      8
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "authorization endpoint",
+    "kind": "term",
+    "chunks": [
+      4,
+      7,
+      8
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "authorization request",
+    "kind": "term",
+    "chunks": [
+      5,
+      8
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "authorization response",
+    "kind": "term",
+    "chunks": [
+      4,
+      5
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "authorization server",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8
+    ],
+    "sentence_uses": 25
+  },
+  {
+    "scope_key": "authorization server metadata",
+    "kind": "term",
+    "chunks": [
+      4,
+      5
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "authorization servers",
+    "kind": "term",
+    "chunks": [
+      1,
+      3,
+      4,
+      7
+    ],
+    "sentence_uses": 9
+  },
+  {
+    "scope_key": "grant type",
+    "kind": "term",
+    "chunks": [
+      2,
+      8
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "listed here",
+    "kind": "term",
+    "chunks": [
+      5,
+      6
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "oauth deployments",
+    "kind": "term",
+    "chunks": [
+      4,
+      5
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "oauth implementations",
+    "kind": "term",
+    "chunks": [
+      5,
+      6
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "open redirector",
+    "kind": "term",
+    "chunks": [
+      5,
+      7
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "redirection uri",
+    "kind": "term",
+    "chunks": [
+      4,
+      5,
+      7,
+      8
+    ],
+    "sentence_uses": 13
+  },
+  {
+    "scope_key": "redirection uris",
+    "kind": "term",
+    "chunks": [
+      4,
+      7,
+      8
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "resource owner",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "sentence_uses": 10
+  },
+  {
+    "scope_key": "resource server",
+    "kind": "term",
+    "chunks": [
+      1,
+      4,
+      5
+    ],
+    "sentence_uses": 12
+  },
+  {
+    "scope_key": "resource servers",
+    "kind": "term",
+    "chunks": [
+      1,
+      5
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "see section",
+    "kind": "term",
+    "chunks": [
+      5,
+      8
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "server metadata",
+    "kind": "term",
+    "chunks": [
+      4,
+      5
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "token endpoint",
+    "kind": "term",
+    "chunks": [
+      4,
+      5,
+      8
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "user agent",
+    "kind": "term",
+    "chunks": [
+      4,
+      5,
+      7
+    ],
+    "sentence_uses": 5
+  },
+  {
+    "scope_key": "user agents",
+    "kind": "term",
+    "chunks": [
+      5,
+      7
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "user interaction",
+    "kind": "term",
+    "chunks": [
+      2,
+      8
+    ],
+    "sentence_uses": 2
+  }
+]

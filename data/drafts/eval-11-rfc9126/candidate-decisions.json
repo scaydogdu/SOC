@@ -1,0 +1,401 @@
+[
+  {
+    "scope_key": "MAY",
+    "kind": "non_lexical",
+    "chunks": [
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "sentence_uses": 8
+  },
+  {
+    "scope_key": "MUST",
+    "kind": "non_lexical",
+    "chunks": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "sentence_uses": 9
+  },
+  {
+    "scope_key": "MUST NOT",
+    "kind": "non_lexical",
+    "chunks": [
+      3,
+      5
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "NOT RECOMMENDED",
+    "kind": "non_lexical",
+    "chunks": [
+      3
+    ],
+    "sentence_uses": 1
+  },
+  {
+    "scope_key": "OPTIONAL",
+    "kind": "non_lexical",
+    "chunks": [
+      3
+    ],
+    "sentence_uses": 1
+  },
+  {
+    "scope_key": "RECOMMENDED",
+    "kind": "non_lexical",
+    "chunks": [
+      3
+    ],
+    "sentence_uses": 1
+  },
+  {
+    "scope_key": "REQUIRED",
+    "kind": "non_lexical",
+    "chunks": [
+      3
+    ],
+    "sentence_uses": 1
+  },
+  {
+    "scope_key": "SHALL",
+    "kind": "non_lexical",
+    "chunks": [
+      3
+    ],
+    "sentence_uses": 1
+  },
+  {
+    "scope_key": "SHALL NOT",
+    "kind": "non_lexical",
+    "chunks": [
+      3
+    ],
+    "sentence_uses": 1
+  },
+  {
+    "scope_key": "SHOULD",
+    "kind": "non_lexical",
+    "chunks": [
+      3,
+      4
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "SHOULD NOT",
+    "kind": "non_lexical",
+    "chunks": [
+      3
+    ],
+    "sentence_uses": 1
+  },
+  {
+    "scope_key": "authorization endpoint",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      8
+    ],
+    "sentence_uses": 11
+  },
+  {
+    "scope_key": "authorization process",
+    "kind": "term",
+    "chunks": [
+      1,
+      6,
+      8
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "authorization request",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "sentence_uses": 39
+  },
+  {
+    "scope_key": "authorization request parameters",
+    "kind": "term",
+    "chunks": [
+      1,
+      4
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "authorization server",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "sentence_uses": 40
+  },
+  {
+    "scope_key": "authorization server responds",
+    "kind": "term",
+    "chunks": [
+      2,
+      7
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "client authentication",
+    "kind": "term",
+    "chunks": [
+      4,
+      5
+    ],
+    "sentence_uses": 6
+  },
+  {
+    "scope_key": "display purposes",
+    "kind": "term",
+    "chunks": [
+      2,
+      5
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "display purposes only",
+    "kind": "term",
+    "chunks": [
+      2,
+      5
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "extra line",
+    "kind": "term",
+    "chunks": [
+      2,
+      5
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "extra line breaks",
+    "kind": "term",
+    "chunks": [
+      2,
+      5
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "http post",
+    "kind": "term",
+    "chunks": [
+      1,
+      4,
+      5
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "line breaks",
+    "kind": "term",
+    "chunks": [
+      2,
+      5
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "message body",
+    "kind": "term",
+    "chunks": [
+      4,
+      5,
+      6
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "par endpoint",
+    "kind": "term",
+    "chunks": [
+      2,
+      4,
+      5,
+      7
+    ],
+    "sentence_uses": 8
+  },
+  {
+    "scope_key": "purposes only",
+    "kind": "term",
+    "chunks": [
+      2,
+      5
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "pushed authorization",
+    "kind": "term",
+    "chunks": [
+      1,
+      4,
+      5,
+      7
+    ],
+    "sentence_uses": 10
+  },
+  {
+    "scope_key": "pushed authorization request",
+    "kind": "term",
+    "chunks": [
+      1,
+      4,
+      5,
+      7
+    ],
+    "sentence_uses": 10
+  },
+  {
+    "scope_key": "redirect uris",
+    "kind": "term",
+    "chunks": [
+      5,
+      8
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "request data",
+    "kind": "term",
+    "chunks": [
+      1,
+      6
+    ],
+    "sentence_uses": 5
+  },
+  {
+    "scope_key": "request object",
+    "kind": "term",
+    "chunks": [
+      1,
+      4,
+      7
+    ],
+    "sentence_uses": 5
+  },
+  {
+    "scope_key": "request parameters",
+    "kind": "term",
+    "chunks": [
+      1,
+      4
+    ],
+    "sentence_uses": 5
+  },
+  {
+    "scope_key": "request uri",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      6
+    ],
+    "sentence_uses": 8
+  },
+  {
+    "scope_key": "server responds",
+    "kind": "term",
+    "chunks": [
+      2,
+      7
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "status code",
+    "kind": "term",
+    "chunks": [
+      6,
+      7
+    ],
+    "sentence_uses": 6
+  },
+  {
+    "scope_key": "subsequent authorization",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      6
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "subsequent authorization request",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      6
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "token endpoint",
+    "kind": "term",
+    "chunks": [
+      3,
+      4,
+      5,
+      7
+    ],
+    "sentence_uses": 9
+  },
+  {
+    "scope_key": "uri value",
+    "kind": "term",
+    "chunks": [
+      1,
+      2
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "user agent",
+    "kind": "term",
+    "chunks": [
+      1,
+      2
+    ],
+    "sentence_uses": 6
+  }
+]

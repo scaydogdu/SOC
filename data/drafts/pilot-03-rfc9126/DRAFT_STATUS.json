@@ -1,0 +1,33 @@
+{
+  "id": "pilot-03-rfc9126",
+  "role": "pilot",
+  "rfc": 9126,
+  "source": "data/sources/rfc9126.xml",
+  "source_url": "https://www.rfc-editor.org/rfc/rfc9126.xml",
+  "source_sha256": "7fe995d41795392f5d5c9a84852dc3baa1d5bf6157c2bd9b94cd3f2ee4c233fe",
+  "first_section": "3",
+  "last_section": "7.3",
+  "sections": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "7.1",
+    "7.2",
+    "7.3"
+  ],
+  "sentences": 57,
+  "candidate_decisions": 32,
+  "status": "unreviewed_draft",
+  "coverage_gaps": [
+    "executor_position",
+    "brief_position",
+    "event_order",
+    "executor_span",
+    "brief_span",
+    "revision_kinds"
+  ],
+  "author_review_complete": false,
+  "launchable": false
+}

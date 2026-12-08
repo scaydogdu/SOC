@@ -1,0 +1,305 @@
+[
+  {
+    "scope_key": "MAY",
+    "kind": "non_lexical",
+    "chunks": [
+      1,
+      2
+    ],
+    "sentence_uses": 5
+  },
+  {
+    "scope_key": "MUST",
+    "kind": "non_lexical",
+    "chunks": [
+      1,
+      2,
+      6,
+      7
+    ],
+    "sentence_uses": 7
+  },
+  {
+    "scope_key": "SHOULD",
+    "kind": "non_lexical",
+    "chunks": [
+      2,
+      8
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "authorization endpoint",
+    "kind": "term",
+    "chunks": [
+      2,
+      3
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "authorization request",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      8
+    ],
+    "sentence_uses": 12
+  },
+  {
+    "scope_key": "authorization request data",
+    "kind": "term",
+    "chunks": [
+      2,
+      3
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "authorization requests",
+    "kind": "term",
+    "chunks": [
+      2,
+      4
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "authorization server",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8
+    ],
+    "sentence_uses": 20
+  },
+  {
+    "scope_key": "authorization servers",
+    "kind": "term",
+    "chunks": [
+      2,
+      4
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "boolean parameter",
+    "kind": "term",
+    "chunks": [
+      3,
+      4
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "boolean parameter indicating",
+    "kind": "term",
+    "chunks": [
+      3,
+      4
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "default value",
+    "kind": "term",
+    "chunks": [
+      3,
+      4
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "display purposes",
+    "kind": "term",
+    "chunks": [
+      1,
+      2
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "display purposes only",
+    "kind": "term",
+    "chunks": [
+      1,
+      2
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "extra line",
+    "kind": "term",
+    "chunks": [
+      1,
+      2
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "extra line breaks",
+    "kind": "term",
+    "chunks": [
+      1,
+      2
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "given client",
+    "kind": "term",
+    "chunks": [
+      1,
+      4
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "http request",
+    "kind": "term",
+    "chunks": [
+      1,
+      2
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "indicating whether",
+    "kind": "term",
+    "chunks": [
+      3,
+      4
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "jar section",
+    "kind": "term",
+    "chunks": [
+      1,
+      6
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "line breaks",
+    "kind": "term",
+    "chunks": [
+      1,
+      2
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "only means",
+    "kind": "term",
+    "chunks": [
+      2,
+      4
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "other authorization",
+    "kind": "term",
+    "chunks": [
+      2,
+      3
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "par endpoint",
+    "kind": "term",
+    "chunks": [
+      2,
+      3
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "parameter indicating",
+    "kind": "term",
+    "chunks": [
+      3,
+      4
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "parameter indicating whether",
+    "kind": "term",
+    "chunks": [
+      3,
+      4
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "purposes only",
+    "kind": "term",
+    "chunks": [
+      1,
+      2
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "pushed authorization",
+    "kind": "term",
+    "chunks": [
+      1,
+      3,
+      4,
+      7
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "pushed authorization request",
+    "kind": "term",
+    "chunks": [
+      1,
+      3,
+      4,
+      7
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "request data",
+    "kind": "term",
+    "chunks": [
+      2,
+      3
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "request uri",
+    "kind": "term",
+    "chunks": [
+      6,
+      8
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "value obtained",
+    "kind": "term",
+    "chunks": [
+      2,
+      3
+    ],
+    "sentence_uses": 2
+  }
+]

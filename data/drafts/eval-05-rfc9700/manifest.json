@@ -1,0 +1,10 @@
+{
+  "sha256": {
+    "affected.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "brief.yaml": "fd4d221d1d8b72ff614d84c5ec70c4151a327d3c75dbca3199fec8b5fb0f6b12",
+    "events.yaml": "e5f4c9923031e184addc9aa99f8be3f4b71de1410bcb506ea3a42c33e074d9f0",
+    "hidden.yaml": "fccc93186b58eb157469f9f6c44fa1a25c938ec814c32018c41ba461c7843aaf",
+    "seeds.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source.jsonl": "a92ba4d40e0541e82c87401910084368f6881599cd9d30f9c9d14a8bc4663e63"
+  }
+}

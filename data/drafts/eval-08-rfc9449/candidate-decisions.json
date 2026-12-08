@@ -1,0 +1,340 @@
+[
+  {
+    "scope_key": "MAY",
+    "kind": "non_lexical",
+    "chunks": [
+      1,
+      8
+    ],
+    "sentence_uses": 6
+  },
+  {
+    "scope_key": "MUST",
+    "kind": "non_lexical",
+    "chunks": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "sentence_uses": 16
+  },
+  {
+    "scope_key": "MUST NOT",
+    "kind": "non_lexical",
+    "chunks": [
+      8
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "SHOULD",
+    "kind": "non_lexical",
+    "chunks": [
+      8
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "access token",
+    "kind": "term",
+    "chunks": [
+      1,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "sentence_uses": 35
+  },
+  {
+    "scope_key": "access tokens",
+    "kind": "term",
+    "chunks": [
+      1,
+      5,
+      7
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "authorization server",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "sentence_uses": 20
+  },
+  {
+    "scope_key": "confirmation method",
+    "kind": "term",
+    "chunks": [
+      5,
+      6
+    ],
+    "sentence_uses": 5
+  },
+  {
+    "scope_key": "document introduces",
+    "kind": "term",
+    "chunks": [
+      2,
+      3
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "dpop binding",
+    "kind": "term",
+    "chunks": [
+      6,
+      8
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "dpop header",
+    "kind": "term",
+    "chunks": [
+      1,
+      3,
+      8
+    ],
+    "sentence_uses": 5
+  },
+  {
+    "scope_key": "dpop proof",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "sentence_uses": 25
+  },
+  {
+    "scope_key": "dpop proof jwt",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      8
+    ],
+    "sentence_uses": 6
+  },
+  {
+    "scope_key": "dpop proof matches",
+    "kind": "term",
+    "chunks": [
+      4,
+      8
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "dpop-bound access",
+    "kind": "term",
+    "chunks": [
+      6,
+      8
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "dpop-bound access token",
+    "kind": "term",
+    "chunks": [
+      6,
+      8
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "error parameter",
+    "kind": "term",
+    "chunks": [
+      1,
+      8
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "example uses",
+    "kind": "term",
+    "chunks": [
+      5,
+      8
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "header field",
+    "kind": "term",
+    "chunks": [
+      1,
+      8
+    ],
+    "sentence_uses": 7
+  },
+  {
+    "scope_key": "http request",
+    "kind": "term",
+    "chunks": [
+      1,
+      8
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "issued access",
+    "kind": "term",
+    "chunks": [
+      1,
+      4
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "jws alg",
+    "kind": "term",
+    "chunks": [
+      2,
+      8
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "line wrapping",
+    "kind": "term",
+    "chunks": [
+      1,
+      5,
+      8
+    ],
+    "sentence_uses": 5
+  },
+  {
+    "scope_key": "line wrapping per",
+    "kind": "term",
+    "chunks": [
+      1,
+      5,
+      8
+    ],
+    "sentence_uses": 5
+  },
+  {
+    "scope_key": "per section",
+    "kind": "term",
+    "chunks": [
+      1,
+      7,
+      8
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "proof jwt",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      8
+    ],
+    "sentence_uses": 6
+  },
+  {
+    "scope_key": "protected resource",
+    "kind": "term",
+    "chunks": [
+      1,
+      4,
+      6,
+      7,
+      8
+    ],
+    "sentence_uses": 11
+  },
+  {
+    "scope_key": "public key",
+    "kind": "term",
+    "chunks": [
+      1,
+      4,
+      5,
+      6,
+      8
+    ],
+    "sentence_uses": 15
+  },
+  {
+    "scope_key": "resource server",
+    "kind": "term",
+    "chunks": [
+      4,
+      6,
+      7,
+      8
+    ],
+    "sentence_uses": 7
+  },
+  {
+    "scope_key": "thumbprint confirmation",
+    "kind": "term",
+    "chunks": [
+      5,
+      6
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "thumbprint confirmation method",
+    "kind": "term",
+    "chunks": [
+      5,
+      6
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "token introspection",
+    "kind": "term",
+    "chunks": [
+      4,
+      6
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "token requests",
+    "kind": "term",
+    "chunks": [
+      1,
+      3
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "wrapping per",
+    "kind": "term",
+    "chunks": [
+      1,
+      5,
+      8
+    ],
+    "sentence_uses": 5
+  }
+]

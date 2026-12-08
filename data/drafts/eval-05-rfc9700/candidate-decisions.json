@@ -1,0 +1,294 @@
+[
+  {
+    "scope_key": "MAY",
+    "kind": "non_lexical",
+    "chunks": [
+      9
+    ],
+    "sentence_uses": 1
+  },
+  {
+    "scope_key": "MUST",
+    "kind": "non_lexical",
+    "chunks": [
+      3,
+      9
+    ],
+    "sentence_uses": 6
+  },
+  {
+    "scope_key": "RECOMMENDED",
+    "kind": "non_lexical",
+    "chunks": [
+      9
+    ],
+    "sentence_uses": 1
+  },
+  {
+    "scope_key": "access token",
+    "kind": "term",
+    "chunks": [
+      3,
+      6,
+      7
+    ],
+    "sentence_uses": 8
+  },
+  {
+    "scope_key": "agent session",
+    "kind": "term",
+    "chunks": [
+      3,
+      9
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "attacker attempts",
+    "kind": "term",
+    "chunks": [
+      2,
+      6
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "attacker cannot",
+    "kind": "term",
+    "chunks": [
+      2,
+      3,
+      7
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "authorization code",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "sentence_uses": 9
+  },
+  {
+    "scope_key": "authorization code injection",
+    "kind": "term",
+    "chunks": [
+      2,
+      3
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "authorization codes",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      3
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "authorization response",
+    "kind": "term",
+    "chunks": [
+      3,
+      5,
+      6,
+      7,
+      9
+    ],
+    "sentence_uses": 8
+  },
+  {
+    "scope_key": "authorization server",
+    "kind": "term",
+    "chunks": [
+      2,
+      6,
+      9
+    ],
+    "sentence_uses": 7
+  },
+  {
+    "scope_key": "code injection",
+    "kind": "term",
+    "chunks": [
+      2,
+      3
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "code injection attack",
+    "kind": "term",
+    "chunks": [
+      2,
+      3
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "csrf attack",
+    "kind": "term",
+    "chunks": [
+      6,
+      9
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "id token",
+    "kind": "term",
+    "chunks": [
+      3,
+      7,
+      9
+    ],
+    "sentence_uses": 11
+  },
+  {
+    "scope_key": "injection attack",
+    "kind": "term",
+    "chunks": [
+      2,
+      3,
+      6,
+      7
+    ],
+    "sentence_uses": 5
+  },
+  {
+    "scope_key": "legitimate client",
+    "kind": "term",
+    "chunks": [
+      6,
+      8
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "nonce value",
+    "kind": "term",
+    "chunks": [
+      3,
+      9
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "openid connect",
+    "kind": "term",
+    "chunks": [
+      3,
+      4,
+      7,
+      9
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "prevent attackers",
+    "kind": "term",
+    "chunks": [
+      5,
+      7
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "public clients",
+    "kind": "term",
+    "chunks": [
+      2,
+      3
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "redirection uri",
+    "kind": "term",
+    "chunks": [
+      8,
+      9
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "state value",
+    "kind": "term",
+    "chunks": [
+      6,
+      9
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "stolen access",
+    "kind": "term",
+    "chunks": [
+      6,
+      7
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "stolen access token",
+    "kind": "term",
+    "chunks": [
+      6,
+      7
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "stolen authorization",
+    "kind": "term",
+    "chunks": [
+      2,
+      3
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "stolen authorization code",
+    "kind": "term",
+    "chunks": [
+      2,
+      3
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "token endpoint",
+    "kind": "term",
+    "chunks": [
+      2,
+      3
+    ],
+    "sentence_uses": 6
+  },
+  {
+    "scope_key": "user agent",
+    "kind": "term",
+    "chunks": [
+      3,
+      7,
+      9
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "user agent session",
+    "kind": "term",
+    "chunks": [
+      3,
+      9
+    ],
+    "sentence_uses": 2
+  }
+]

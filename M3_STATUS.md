@@ -1,5 +1,31 @@
 # M3 — cooperation layer and evaluation
 
+## Draft content and licensing preparation — 9 December 2026
+
+Prepared 12 evaluation skeletons and 3 separate pilot skeletons in `data/drafts/`
+using existing authoring tooling and archived RFC Editor XML for RFCs 9700, 9449,
+9126 and 9207. Each contains 8–11 source sections; all 1,449 selected sentence IDs
+are disjoint across all drafts. Catalogue entries record source URLs/hashes,
+section ranges, recurring-decision proposals and explicit unreviewed/unlaunchable
+status. Author judgments, preferences, seeds and affected annotations were not
+fabricated. The skeletons correctly fail coverage and cannot be launched as valid
+episodes. Source provenance is in `data/sources/`; original copyright notices are
+retained in every source and copied into every draft.
+
+Manual catalogue verification checked all 15 six-file manifests, source hashes,
+section counts, disjoint IDs, retained notices and unready status. Output:
+
+```text
+15 manifests verified; 1449 disjoint sentence IDs; 15 notices retained; 15 drafts correctly remain unready.
+```
+
+Added the approved MIT code license and `NOTICE.md` defining CC BY 4.0 for original
+authored documents/data while excluding RFCs and other third-party material from
+relicensing. Standard MIT text came from the SPDX license-list repository. No
+software code changed in this content/licensing step; the preceding full check
+passed 620 tests. No provider generation call, study run, paid pre-check or billing
+mutation occurred. These drafts do not fulfill Can's author-review obligations.
+
 ## Approved completion work — 9 December 2026
 
 Can approved sections B–E of `OPEN_QUESTIONS_ANSWERS.md` and one bounded

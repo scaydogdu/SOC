@@ -1,0 +1,114 @@
+[
+  {
+    "scope_key": "access token",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      6
+    ],
+    "sentence_uses": 5
+  },
+  {
+    "scope_key": "authorization request",
+    "kind": "term",
+    "chunks": [
+      3,
+      8
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "authorization request parameter",
+    "kind": "term",
+    "chunks": [
+      3,
+      8
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "change controller",
+    "kind": "term",
+    "chunks": [
+      6,
+      7,
+      8
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "cryptographic binding",
+    "kind": "term",
+    "chunks": [
+      2,
+      4
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "dpop proof",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      4,
+      7
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "dpop public",
+    "kind": "term",
+    "chunks": [
+      1,
+      2
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "dpop public key",
+    "kind": "term",
+    "chunks": [
+      1,
+      2
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "hash function",
+    "kind": "term",
+    "chunks": [
+      1,
+      3
+    ],
+    "sentence_uses": 6
+  },
+  {
+    "scope_key": "public key",
+    "kind": "term",
+    "chunks": [
+      1,
+      2
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "request parameter",
+    "kind": "term",
+    "chunks": [
+      3,
+      8
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "usage location",
+    "kind": "term",
+    "chunks": [
+      7,
+      8
+    ],
+    "sentence_uses": 3
+  }
+]

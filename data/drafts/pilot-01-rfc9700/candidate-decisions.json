@@ -1,0 +1,241 @@
+[
+  {
+    "scope_key": "MAY",
+    "kind": "non_lexical",
+    "chunks": [
+      3,
+      8
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "MUST",
+    "kind": "non_lexical",
+    "chunks": [
+      3,
+      5,
+      8
+    ],
+    "sentence_uses": 8
+  },
+  {
+    "scope_key": "MUST NOT",
+    "kind": "non_lexical",
+    "chunks": [
+      2,
+      3,
+      4
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "SHOULD",
+    "kind": "non_lexical",
+    "chunks": [
+      3,
+      4,
+      8
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "access token",
+    "kind": "term",
+    "chunks": [
+      2,
+      6,
+      7,
+      8
+    ],
+    "sentence_uses": 7
+  },
+  {
+    "scope_key": "access tokens",
+    "kind": "term",
+    "chunks": [
+      2,
+      6,
+      7,
+      8
+    ],
+    "sentence_uses": 5
+  },
+  {
+    "scope_key": "authorization server",
+    "kind": "term",
+    "chunks": [
+      1,
+      3,
+      4,
+      6,
+      7,
+      8
+    ],
+    "sentence_uses": 35
+  },
+  {
+    "scope_key": "authorization server prompts",
+    "kind": "term",
+    "chunks": [
+      3,
+      4
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "authorization servers",
+    "kind": "term",
+    "chunks": [
+      3,
+      4,
+      8
+    ],
+    "sentence_uses": 6
+  },
+  {
+    "scope_key": "certain client",
+    "kind": "term",
+    "chunks": [
+      7,
+      8
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "following attacks",
+    "kind": "term",
+    "chunks": [
+      1,
+      3
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "gives recommendations",
+    "kind": "term",
+    "chunks": [
+      5,
+      7
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "new access",
+    "kind": "term",
+    "chunks": [
+      6,
+      8
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "redirect users",
+    "kind": "term",
+    "chunks": [
+      1,
+      3
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "refresh token",
+    "kind": "term",
+    "chunks": [
+      6,
+      7,
+      8
+    ],
+    "sentence_uses": 25
+  },
+  {
+    "scope_key": "refresh token rotation",
+    "kind": "term",
+    "chunks": [
+      7,
+      8
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "refresh tokens",
+    "kind": "term",
+    "chunks": [
+      6,
+      7,
+      8
+    ],
+    "sentence_uses": 13
+  },
+  {
+    "scope_key": "resource owner",
+    "kind": "term",
+    "chunks": [
+      7,
+      8
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "resource servers",
+    "kind": "term",
+    "chunks": [
+      7,
+      8
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "risk assessment",
+    "kind": "term",
+    "chunks": [
+      3,
+      8
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "server prompts",
+    "kind": "term",
+    "chunks": [
+      3,
+      4
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "token leakage",
+    "kind": "term",
+    "chunks": [
+      6,
+      8
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "token refresh",
+    "kind": "term",
+    "chunks": [
+      7,
+      8
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "token rotation",
+    "kind": "term",
+    "chunks": [
+      7,
+      8
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "user agent",
+    "kind": "term",
+    "chunks": [
+      3,
+      4
+    ],
+    "sentence_uses": 11
+  }
+]

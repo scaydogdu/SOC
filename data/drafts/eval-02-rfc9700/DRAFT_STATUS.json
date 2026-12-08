@@ -1,0 +1,33 @@
+{
+  "id": "eval-02-rfc9700",
+  "role": "evaluation",
+  "rfc": 9700,
+  "source": "data/sources/rfc9700.xml",
+  "source_url": "https://www.rfc-editor.org/rfc/rfc9700.xml",
+  "source_sha256": "ff43a8606ee54f90a317cc6f0ba0214799daa63083f72b3e4a957777a6ec0775",
+  "first_section": "2.3",
+  "last_section": "4.1.1",
+  "sections": [
+    "2.3",
+    "2.4",
+    "2.5",
+    "2.6",
+    "3",
+    "4",
+    "4.1",
+    "4.1.1"
+  ],
+  "sentences": 114,
+  "candidate_decisions": 33,
+  "status": "unreviewed_draft",
+  "coverage_gaps": [
+    "executor_position",
+    "brief_position",
+    "event_order",
+    "executor_span",
+    "brief_span",
+    "revision_kinds"
+  ],
+  "author_review_complete": false,
+  "launchable": false
+}

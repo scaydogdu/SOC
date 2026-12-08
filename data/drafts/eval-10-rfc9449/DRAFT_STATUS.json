@@ -1,0 +1,33 @@
+{
+  "id": "eval-10-rfc9449",
+  "role": "evaluation",
+  "rfc": 9449,
+  "source": "data/sources/rfc9449.xml",
+  "source_url": "https://www.rfc-editor.org/rfc/rfc9449.xml",
+  "source_sha256": "58877de3e8c7a42f0dc373505c895f5c2cf228f2f1c402571a5b5603675903f1",
+  "first_section": "11",
+  "last_section": "11.7",
+  "sections": [
+    "11",
+    "11.1",
+    "11.2",
+    "11.3",
+    "11.4",
+    "11.5",
+    "11.6",
+    "11.7"
+  ],
+  "sentences": 56,
+  "candidate_decisions": 15,
+  "status": "unreviewed_draft",
+  "coverage_gaps": [
+    "executor_position",
+    "brief_position",
+    "event_order",
+    "executor_span",
+    "brief_span",
+    "revision_kinds"
+  ],
+  "author_review_complete": false,
+  "launchable": false
+}

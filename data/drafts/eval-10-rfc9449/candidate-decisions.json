@@ -1,0 +1,146 @@
+[
+  {
+    "scope_key": "MAY",
+    "kind": "non_lexical",
+    "chunks": [
+      2
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "MUST",
+    "kind": "non_lexical",
+    "chunks": [
+      2,
+      6,
+      7
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "MUST NOT",
+    "kind": "non_lexical",
+    "chunks": [
+      4,
+      7
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "SHOULD NOT",
+    "kind": "non_lexical",
+    "chunks": [
+      3
+    ],
+    "sentence_uses": 1
+  },
+  {
+    "scope_key": "dpop proof",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "sentence_uses": 25
+  },
+  {
+    "scope_key": "dpop proof jwts",
+    "kind": "term",
+    "chunks": [
+      2,
+      6
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "dpop proofs",
+    "kind": "term",
+    "chunks": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8
+    ],
+    "sentence_uses": 15
+  },
+  {
+    "scope_key": "message integrity",
+    "kind": "term",
+    "chunks": [
+      1,
+      8
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "nonce values",
+    "kind": "term",
+    "chunks": [
+      2,
+      3
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "proof jwts",
+    "kind": "term",
+    "chunks": [
+      2,
+      6
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "refresh token",
+    "kind": "term",
+    "chunks": [
+      3,
+      5
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "server-provided nonce",
+    "kind": "term",
+    "chunks": [
+      2,
+      3
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "server-provided nonce values",
+    "kind": "term",
+    "chunks": [
+      2,
+      3
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "server-provided nonces",
+    "kind": "term",
+    "chunks": [
+      2,
+      3
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "token replay",
+    "kind": "term",
+    "chunks": [
+      1,
+      2
+    ],
+    "sentence_uses": 2
+  }
+]

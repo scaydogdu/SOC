@@ -1,0 +1,313 @@
+[
+  {
+    "scope_key": "MUST",
+    "kind": "non_lexical",
+    "chunks": [
+      3,
+      7
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "SHOULD",
+    "kind": "non_lexical",
+    "chunks": [
+      7,
+      8
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "access other",
+    "kind": "term",
+    "chunks": [
+      5,
+      6
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "access token",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sentence_uses": 40
+  },
+  {
+    "scope_key": "access tokens",
+    "kind": "term",
+    "chunks": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sentence_uses": 22
+  },
+  {
+    "scope_key": "also prevent",
+    "kind": "term",
+    "chunks": [
+      7,
+      10
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "attack described",
+    "kind": "term",
+    "chunks": [
+      1,
+      3
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "audience restriction",
+    "kind": "term",
+    "chunks": [
+      7,
+      10
+    ],
+    "sentence_uses": 5
+  },
+  {
+    "scope_key": "authorization code",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      3
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "authorization request",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      3
+    ],
+    "sentence_uses": 8
+  },
+  {
+    "scope_key": "authorization server",
+    "kind": "term",
+    "chunks": [
+      1,
+      2,
+      3,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sentence_uses": 26
+  },
+  {
+    "scope_key": "authorization server associates",
+    "kind": "term",
+    "chunks": [
+      9,
+      10
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "authorization servers",
+    "kind": "term",
+    "chunks": [
+      3,
+      8
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "captured access",
+    "kind": "term",
+    "chunks": [
+      6,
+      7
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "captured access tokens",
+    "kind": "term",
+    "chunks": [
+      6,
+      7
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "code challenge",
+    "kind": "term",
+    "chunks": [
+      2,
+      3
+    ],
+    "sentence_uses": 5
+  },
+  {
+    "scope_key": "compromised system",
+    "kind": "term",
+    "chunks": [
+      6,
+      7
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "counterfeit resource",
+    "kind": "term",
+    "chunks": [
+      5,
+      10
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "counterfeit resource server",
+    "kind": "term",
+    "chunks": [
+      5,
+      10
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "mutual tls",
+    "kind": "term",
+    "chunks": [
+      9,
+      10
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "other resource",
+    "kind": "term",
+    "chunks": [
+      5,
+      6,
+      7
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "other resource servers",
+    "kind": "term",
+    "chunks": [
+      5,
+      6,
+      7
+    ],
+    "sentence_uses": 4
+  },
+  {
+    "scope_key": "partial access",
+    "kind": "term",
+    "chunks": [
+      6,
+      7
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "pkce downgrade",
+    "kind": "term",
+    "chunks": [
+      1,
+      3
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "resource server",
+    "kind": "term",
+    "chunks": [
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11
+    ],
+    "sentence_uses": 29
+  },
+  {
+    "scope_key": "resource server url",
+    "kind": "term",
+    "chunks": [
+      5,
+      10
+    ],
+    "sentence_uses": 3
+  },
+  {
+    "scope_key": "resource servers",
+    "kind": "term",
+    "chunks": [
+      5,
+      6,
+      7,
+      10,
+      11
+    ],
+    "sentence_uses": 9
+  },
+  {
+    "scope_key": "respective server",
+    "kind": "term",
+    "chunks": [
+      6,
+      10
+    ],
+    "sentence_uses": 2
+  },
+  {
+    "scope_key": "sender-constrained access",
+    "kind": "term",
+    "chunks": [
+      7,
+      9
+    ],
+    "sentence_uses": 6
+  },
+  {
+    "scope_key": "sender-constrained access tokens",
+    "kind": "term",
+    "chunks": [
+      7,
+      9
+    ],
+    "sentence_uses": 6
+  },
+  {
+    "scope_key": "token request",
+    "kind": "term",
+    "chunks": [
+      2,
+      3,
+      9
+    ],
+    "sentence_uses": 3
+  }
+]

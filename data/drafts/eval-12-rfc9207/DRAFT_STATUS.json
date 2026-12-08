@@ -1,0 +1,33 @@
+{
+  "id": "eval-12-rfc9207",
+  "role": "evaluation",
+  "rfc": 9207,
+  "source": "data/sources/rfc9207.xml",
+  "source_url": "https://www.rfc-editor.org/rfc/rfc9207.xml",
+  "source_sha256": "b41abdbaecb8aca392e99bb9b44b84623188de531b3451452ad4881d79d8cddb",
+  "first_section": "1",
+  "last_section": "3",
+  "sections": [
+    "1",
+    "1.1",
+    "2",
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "3"
+  ],
+  "sentences": 67,
+  "candidate_decisions": 40,
+  "status": "unreviewed_draft",
+  "coverage_gaps": [
+    "executor_position",
+    "brief_position",
+    "event_order",
+    "executor_span",
+    "brief_span",
+    "revision_kinds"
+  ],
+  "author_review_complete": false,
+  "launchable": false
+}
