@@ -320,3 +320,15 @@ def test_fresh_two_dimension_successor_can_mature_reviewing_without_execution_cr
     state = tracker.snapshot("next")
     assert state.can_review and not state.can_vote and state.vote_weight == 0
     assert state.reviewing.mature and not state.execution.mature
+
+
+def test_fresh_probation_does_not_mask_review_replacement():
+    tracker = StandingTracker(CooperationPolicy(version="execution_review_v1"))
+    tracker.rebind("worker", "next", episode=7, arm="hidden")
+    for seq in range(1, 6):
+        tracker.record(check(seq, agent="next", kind="review", outcome="fail"))
+    state = tracker.snapshot("next")
+    assert state.probation and not state.execution.mature
+    assert state.reviewing.mature and state.reviewing.sanction == "replacement"
+    assert state.replace and not state.can_review and not state.can_vote
+    assert state.vote_weight == 0

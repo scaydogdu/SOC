@@ -192,9 +192,12 @@ class StandingTracker:
                 "no_vote",
                 "replacement",
             )
-            display_sanction = max(
-                (execution.sanction, reviewing.sanction), key=order.index
+            sanctions: tuple[Sanction, ...] = (
+                execution.sanction,
+                reviewing.sanction,
+                "no_vote" if probation else "none",
             )
+            display_sanction = max(sanctions, key=order.index)
             weight = execution.score
             if probation or execution.sanction in {"no_vote", "replacement"}:
                 weight = Fraction(0)
@@ -204,7 +207,7 @@ class StandingTracker:
                 execution.score,
                 execution.checked,
                 execution.passed,
-                "no_vote" if probation else display_sanction,
+                display_sanction,
                 weight,
                 execution,
                 reviewing,
