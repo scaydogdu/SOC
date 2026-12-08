@@ -1,5 +1,64 @@
 # M3 — cooperation layer and evaluation
 
+## Offline pre-check disposition continuation — 8 December 2026
+
+The prior repair-precision commit `4bdd594` now has a successful GitHub CI run
+(`47904451561`), verified on 8 December. No paid run was launched.
+
+New `eval.precheck` reports record their run ID and a canonical fingerprint of
+the validated episode manifest, covering every package file. `eval.author_review`
+provides an offline, read-only audit of the report and separately authored review
+dispositions. It requires the complete seed/affected inventory, matching expected
+values, consistent comparison statuses and exact package/report bindings. The
+pre-check and audit share the existing lexical seed/exact site-multiset comparison
+logic; no semantic matching or outcome definition changed.
+
+Disagreements need explicit retain/revise/rerun dispositions with rationales.
+Revision and rerun requests stay open. An unavailable prediction stays unresolved
+under every disposition until a successful replacement pre-check is supplied.
+Edited packages or reports invalidate prior review bindings. Legacy reports lack
+the needed package/run identity and are rejected, not silently blessed.
+
+The CLI reports identities, hashes and unresolved bookkeeping without echoing
+answer keys, predictions or rationale text. It generates no human decisions,
+authenticates neither authors nor model outputs, and never certifies pilot
+readiness. It makes no provider call and reads no credential configuration.
+Private reports/reviews remain outside runtime inputs; no principal key or
+evaluation label is fed into standing. Usage is in `docs/author-review.md`.
+
+New scenario tests in `test_author_review.py`:
+
+- `test_author_review_requires_explicit_dispositions_and_keeps_identity_unverified`.
+- `test_unavailable_predictions_never_become_resolved_by_author_disposition`
+  (three actions).
+- `test_revision_and_rerun_dispositions_keep_disagreements_open` (two actions).
+- `test_author_review_rejects_changed_packages_reports_and_mismatched_expectations`.
+- `test_author_review_refuses_incomplete_or_inconsistent_comparisons` (six cases).
+- `test_author_review_refuses_ambiguous_or_unneeded_dispositions` (three cases).
+- `test_author_review_preserves_seed_normalization_and_site_multisets`.
+- `test_author_review_cli_is_offline_read_only_and_does_not_echo_answers`.
+- `test_unbound_legacy_precheck_reports_are_not_silently_accepted`.
+
+The initial targeted author-review/authoring suite passed 21 cases; the additional
+legacy-binding scenario is included in the full check. Both changed evaluation
+modules passed strict type checks. The new audit module has its own 90% branch
+floor. `ruff format` ran and
+`UV_CACHE_DIR=/private/tmp/soc-uv-cache ./scripts/check` exited 0:
+
+```text
+All checks passed!
+174 files already formatted
+Success: no issues found in 72 source files
+Contracts: 1 kept, 0 broken.
+591 passed, 3 deselected in 192.09s (0:03:12)
+author_review: 33/34 branches (97.1%)
+```
+
+All configured branch floors and `git diff --check` passed. The three deselected
+live tests were not run. Actual author reviews, 12 evaluation/3 pilot episodes,
+A8 recovery policy, calibration and live acceptance remain outstanding.
+No spend, registration or freeze state changed.
+
 ## Repair-precision integrity continuation — 7 December 2026
 
 The paired repair-selection report previously queried SOC SQLite rows directly,

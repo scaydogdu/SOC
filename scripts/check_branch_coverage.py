@@ -6,6 +6,7 @@ import sys
 groups = {
     "metrics": ("eval/metrics.py", "eval/completion.py"),
     "repair_precision": ("eval/repair_precision.py",),
+    "author_review": ("eval/author_review.py",),
     "principal": ("soc/principal/", "eval/principal_keys.py"),
     "paired_analysis": (
         "analysis/paired.py",

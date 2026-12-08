@@ -3,8 +3,6 @@
 import argparse
 import asyncio
 import json
-from collections import Counter
-from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Literal
@@ -13,7 +11,13 @@ import httpx
 import yaml
 from pydantic import field_validator
 
-from eval.episode import Affected, FullEpisode, Seed, UseSite, validate
+from eval.author_review import (
+    PrecheckComparison,
+    PrecheckReport,
+    comparison_matches,
+    package_fingerprint,
+)
+from eval.episode import Affected, FullEpisode, Seed, validate
 from soc.episode import Record, validate_runtime
 from soc.orchestrator.journal import run_lock
 from soc.orchestrator.live import (
@@ -158,10 +162,6 @@ async def _predict(
     return response.parsed, response.reply.outcome.value
 
 
-def _sites(sites: Sequence[UseSite | PredictedSite]) -> Counter[tuple[int, str]]:
-    return Counter((site.chunk, site.sentence_id) for site in sites)
-
-
 async def check_episode(
     episode: FullEpisode, client: ModelClient, model: str, *, max_output_tokens: int
 ) -> tuple[Comparison, ...]:
@@ -183,10 +183,7 @@ async def check_episode(
                 )
             )
             continue
-        matches = (
-            prediction.answer.casefold().split()
-            == seed.expected_answer.casefold().split()
-        )
+        matches = comparison_matches("seed", seed.expected_answer, prediction.answer)
         results.append(
             Comparison(
                 "seed",
@@ -220,9 +217,11 @@ async def check_episode(
                 )
             )
             continue
-        matches = _sites(prediction_set.repair) == _sites(entry.repair) and _sites(
-            prediction_set.apply
-        ) == _sites(entry.apply)
+        matches = comparison_matches(
+            "affected",
+            expected,
+            prediction_set.model_dump(mode="json", exclude={"rationale"}),
+        )
         results.append(
             Comparison(
                 "affected",
@@ -268,12 +267,16 @@ async def _main(args: argparse.Namespace) -> int:
                 args.model,
                 max_output_tokens=config.probe_max_output_tokens,
             )
-            report = {
-                "episode": args.episode.name,
-                "model": args.model,
-                "results": [asdict(item) for item in results],
-                "campaign_spend": guard.summary(),
-            }
+            report = PrecheckReport(
+                episode=args.episode.name,
+                run_id=run_id,
+                model=args.model,
+                package_sha256=package_fingerprint(episode),
+                results=[
+                    PrecheckComparison.model_validate(asdict(item)) for item in results
+                ],
+                campaign_spend=guard.summary(),
+            ).model_dump(mode="json")
             payload = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
             ensure_no_credentials(configured_credentials(), payload)
             temporary = private / ".report.tmp"

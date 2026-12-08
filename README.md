@@ -24,6 +24,8 @@ Use `--counts` to normalize explicitly assessed numerators and denominators whil
 
 Brief-change [repair precision](docs/repair-precision.md) compares the SOC and RAG selections against the annotated episode. SOC inputs require a verified ledger hash chain and matching episode, run and chunk-convention bindings; the report records the RAG log's weaker provenance separately.
 
+[Offline author review](docs/author-review.md) checks package-bound pre-check reports and explicit disagreement dispositions. Missing predictions remain unresolved; recorded review completion does not certify content correctness or pilot readiness.
+
 `python -m analysis.standing PUBLIC_EPISODE LEDGER.sqlite COOPERATION.sqlite`
 prints a read-only descriptive report linking runtime checks to frozen pre-attempt
 standing. It verifies the complete journal against the episode-bound ledger,
