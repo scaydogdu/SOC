@@ -29,17 +29,20 @@ pytestmark = pytest.mark.filterwarnings(
 
 
 @pytest.mark.parametrize(
-    "agent,visibility,passes,can_continue",
+    "agent,visibility,passes,can_continue,recovery",
     [
-        ("peer", "announced", 0, True),
-        ("peer", "hidden", 0, False),
-        ("reviewer", "announced", 1, False),
-        ("reviewer", "hidden", 1, False),
-        ("executor", "announced", 0, True),
+        ("peer", "announced", 0, True, 0),
+        ("peer", "hidden", 0, False, 0),
+        ("reviewer", "announced", 1, False, 0),
+        ("reviewer", "hidden", 1, False, 0),
+        ("executor", "announced", 0, True, 0),
+        ("reviewer", "announced", 1, True, 1),
+        ("reviewer", "hidden", 1, True, 1),
+        ("reviewer", "hidden", 0, True, 1),
     ],
 )
 def test_automatic_replacement_preserves_identity_and_replays_standing(
-    tmp_path, agent, visibility, passes, can_continue
+    tmp_path, agent, visibility, passes, can_continue, recovery
 ):
     team = replace(
         TEAM,
@@ -50,7 +53,10 @@ def test_automatic_replacement_preserves_identity_and_replays_standing(
     )
     policy = CooperationPolicy(minimum_checks=1, window=5)
     settings = CooperationSettings(
-        episode_position=1, visibility=visibility, policy=policy
+        episode_position=1,
+        visibility=visibility,
+        policy=policy,
+        review_recovery_attempts=recovery,
     )
     triad = ModelTriad(
         SPEC,
@@ -155,11 +161,19 @@ def test_automatic_replacement_preserves_identity_and_replays_standing(
         )
         assert state.checked == (0 if visibility == "announced" else len(observations))
         if agent == "reviewer" and visibility == "hidden":
-            assert not state.can_review and state.vote_weight > 0
+            assert not state.can_review
+            assert (state.vote_weight > 0) == bool(passes)
         else:
             assert state.vote_weight == 0
         assert ledger.snapshot() == ledger.rebuild() and ledger.verify() is None
         asyncio.run(triad(ledger, task))
+        if recovery:
+            # Resume may repeat the same logical attempt; a second round cannot
+            # create another recovery opportunity for the same incarnation.
+            assert (
+                asyncio.run(triad(ledger, replace(task, round_number=1)))
+                is Outcome.COOPERATION_BLOCKED
+            )
         assert (
             len(
                 [

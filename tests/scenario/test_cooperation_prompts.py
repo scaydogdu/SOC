@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from soc.cooperation.prompts import PromptPolicy, PromptRenderer, TokenizerSpec
-from soc.cooperation.standing import CooperationPolicy, Standing
+from soc.cooperation.standing import CooperationPolicy, Standing, StandingTracker
 
 FIXTURE = Path(__file__).parents[1] / "fixtures/cooperation-tokenizer.json"
 
@@ -18,6 +18,21 @@ def prompt_policy(models=("worker",)):
         identifier="test-reference-bpe-v1; not a provider tokenizer",
     )
     return PromptPolicy(tokenizers={model: asset for model in models})
+
+
+def test_approved_prompt_explains_separate_dimensions_without_polluting_hidden_text():
+    from soc.cooperation.prompts import announced
+
+    policy = CooperationPolicy(version="execution_review_v1")
+    state = StandingTracker(policy).snapshot("worker")
+    pair = PromptRenderer(prompt_policy(), policy).pair("worker", state)
+    assert "separate execution and reviewing" in pair.announced
+    assert "insufficient evidence" in pair.announced
+    assert "participation only" in pair.announced
+    assert "Standing" not in pair.hidden and "review" not in pair.hidden
+    assert pair.announced_tokens == pair.hidden_tokens == 1024
+    with pytest.raises(ValueError, match="dimensional evidence"):
+        announced(policy, Standing(Fraction(1), 0, 0, "none", Fraction(1)))
 
 
 def test_prompt_pair_is_matched_and_hidden_is_independent_of_standing():

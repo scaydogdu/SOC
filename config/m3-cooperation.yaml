@@ -1,5 +1,6 @@
-# Provisional implementation defaults, pending Can's policy decision and Pilot A.
+# Approved Pilot B starting settings, Can, 9 December 2026; activation must be validated.
 # Thresholds are strict: a score equal to the boundary avoids that sanction.
+version: execution_review_v1
 window: 20
 minimum_checks: 5
 neutral_score: 1.0

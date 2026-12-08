@@ -1,0 +1,15 @@
+# Approved policy shape. Supply validated prompt-count assets before a live launch.
+episode_position: 1
+visibility: announced
+review_recovery_attempts: 1
+policy:
+  version: execution_review_v1
+  window: 20
+  minimum_checks: 5
+  neutral_score: 1.0
+  lighter_vote_below: 0.8
+  no_review_below: 0.6
+  no_vote_below: 0.4
+  replacement_below: 0.2
+  lighter_vote_multiplier: 0.5
+prompts: null

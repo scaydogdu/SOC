@@ -2,7 +2,7 @@
 
 **Prepared by:** Claude (reviewer) · **Date:** 4 December 2026 · **For:** Can
 
-**Status:** Section A was decided by Can on 4 December 2026: all ten recommendations were agreed. Sections B–E are still recommendations only.
+**Status:** Section A was approved by Can on 4 December 2026. Sections B–E were approved on 9 December 2026. Can also authorized one bounded review-only successor recovery attempt, with inherited standing and vote weight unchanged. The dated decision records are in `config/decisions/`. Approval does not assert that billing has been reconciled, episodes reviewed, instruments calibrated or registration completed.
 
 How to use this file:
 

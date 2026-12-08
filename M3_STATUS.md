@@ -1,5 +1,67 @@
 # M3 — cooperation layer and evaluation
 
+## Approved completion work — 9 December 2026
+
+Can approved sections B–E of `OPEN_QUESTIONS_ANSWERS.md` and one bounded
+review-only replacement recovery attempt. The dated source is
+`config/decisions/2026-12-09.yaml`. Earlier pending-policy entries below are
+historical. Operational actions and empirical validation are not implied by that
+approval. Can confirmed no known location for the reviewed episodes/author labels.
+
+The versioned `execution_review_v1` policy separates execution evidence
+(declarations/gates) from reviewing evidence. Execution determines voting and
+weight; reviewing determines review eligibility. Each dimension reports maturity,
+recent known passes/failures, cumulative unknowns and opportunities. Easy execution
+successes cannot wash out review failures. Vote and flag wins become
+`ParticipationRecorded` projection rows with no standing credit. The supplied
+20/5 window/minimum and strict thresholds are the approved Pilot B starting point,
+not evidence that they activate suitably on real episodes.
+
+Within each episode, both Align arms now use the same successor policy: inherit
+for positions 1–6, fresh for 7–12. Legacy serialization and opposed-arm transfer
+remain available for old-run replay; new policy configuration is explicit.
+`config/m3-cooperation.yaml` selects the approved policy and
+`config/m3-runtime.example.yaml` shows recovery configuration. Missing prompt assets
+still prevent launch. `config/m3-calibration.yaml` records the approved 30-unit,
+10%-unknown, each-judge author-reference settings across all three categories.
+
+The recovery allowance is bound to the authenticated replacement reviewer and a
+frozen chunk/round/source prefix in an append-only sidecar table. Resume can reuse
+that same logical attempt; another round cannot create another allowance. Scores,
+vote weights and quorum/ALL requirements are unchanged. If the permitted attempt
+does not earn sufficient valid evidence, the remaining restriction is reported
+as blocked; recovery is never fabricated to make a run appear complete.
+
+Targeted verification: 107 tests passed, covering legacy replay, matched arms,
+separate dimensions, participation-only observations, dimension-specific maturity,
+thresholds, new prompt privacy and bounded fresh/inherited recovery. Strict type
+checks passed for the cooperation/model-triad modules. New scenario names include
+`test_two_dimensions_do_not_trade_execution_successes_for_review_failures`,
+`test_two_dimension_successors_have_matched_arm_policies_and_separate_probation`,
+`test_two_dimension_thresholds_are_scoped_to_the_relevant_permission`,
+`test_fresh_two_dimension_successor_can_mature_reviewing_without_execution_credit`,
+`test_legacy_policy_serialization_remains_unchanged` and
+`test_approved_prompt_explains_separate_dimensions_without_polluting_hidden_text`.
+The automatic-replacement and participation scenarios also cover the new path.
+
+`ruff format` ran and `UV_CACHE_DIR=/private/tmp/soc-uv-cache ./scripts/check`
+exited 0:
+
+```text
+All checks passed!
+174 files already formatted
+Success: no issues found in 72 source files
+Contracts: 1 kept, 0 broken.
+620 passed, 3 deselected in 197.39s (0:03:17)
+cooperation: 151/162 branches (93.2%)
+```
+
+All configured branch floors and `git diff --check` passed. The three live tests
+were not run.
+Provider count assets, licensing/source notices, episode drafts, remaining
+configuration/analysis integration and actual empirical acceptance are tracked
+separately. Gemini billing amounts are not verified and reservations are unchanged.
+
 ## Calibration reference-support fix — 8 December 2026
 
 The pooled author rule could previously report `diagnostic_pass: true` using only

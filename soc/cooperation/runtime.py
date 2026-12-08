@@ -5,9 +5,9 @@ import sqlite3
 from contextlib import closing
 from dataclasses import asdict
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
-from pydantic import Field
+from pydantic import Field, SerializerFunctionWrapHandler, model_serializer
 
 from soc.cooperation.prompts import PromptPolicy
 from soc.cooperation.standing import (
@@ -40,6 +40,16 @@ class CooperationSettings(Record):
     visibility: Visibility
     policy: CooperationPolicy = Field(default_factory=CooperationPolicy)
     prompts: PromptPolicy | None = None
+    review_recovery_attempts: Literal[0, 1] = 0
+
+    @model_serializer(mode="wrap")
+    def serialize_settings(
+        self, handler: SerializerFunctionWrapHandler
+    ) -> dict[str, object]:
+        data: dict[str, object] = handler(self)
+        if self.review_recovery_attempts == 0:
+            data.pop("review_recovery_attempts", None)
+        return data
 
 
 def _json(value: object) -> str:
@@ -58,11 +68,26 @@ def actor_key(actor: Actor) -> str:
 
 
 def _standing(state: Standing) -> dict[str, object]:
-    return {
-        **asdict(state),
+    data: dict[str, object] = {
+        **{
+            key: value
+            for key, value in asdict(state).items()
+            if key not in {"execution", "reviewing", "probation"}
+        },
         "score": str(state.score),
         "vote_weight": str(state.vote_weight),
     }
+    if state.execution is not None and state.reviewing is not None:
+        data["execution"] = {
+            **asdict(state.execution),
+            "score": str(state.execution.score),
+        }
+        data["reviewing"] = {
+            **asdict(state.reviewing),
+            "score": str(state.reviewing.score),
+        }
+        data["probation"] = state.probation
+    return data
 
 
 class _Projection:
@@ -108,7 +133,10 @@ class _Projection:
             after = self.tracker.snapshot(key)
             rows.append(
                 {
-                    "kind": "StandingUpdated",
+                    "kind": "ParticipationRecorded"
+                    if self.settings.policy.version != "legacy"
+                    and kind in {"evidence_ruling", "flag_ruling"}
+                    else "StandingUpdated",
                     "check": observation.model_dump(mode="json"),
                     "state": _standing(after),
                 }
@@ -424,6 +452,58 @@ class CooperationJournal:
                 elif stored[1:] != (source_hash, snapshot):
                     raise ValueError("cooperation attempt snapshot changed")
         return states
+
+    def authorize_review_recovery(
+        self, ledger: Ledger, actor: Actor, chunk: str, round_number: int
+    ) -> bool:
+        """One replayable review-only attempt per authenticated successor incarnation."""
+        if self.settings.review_recovery_attempts != 1 or actor.role != "reviewer":
+            return False
+        events = ledger.history()
+        if not any(
+            event.type == "ParticipantRebound"
+            and ParticipantRebound.model_validate(event.payload["data"]).successor
+            == actor
+            for event in events
+        ):
+            return False
+        with closing(sqlite3.connect(self.path)) as db:
+            db.executescript("""
+                CREATE TABLE IF NOT EXISTS review_recovery (
+                    agent TEXT NOT NULL, model TEXT NOT NULL, chunk TEXT NOT NULL,
+                    round INTEGER NOT NULL, source_count INTEGER NOT NULL,
+                    source_hash TEXT NOT NULL, PRIMARY KEY(agent,model)) STRICT;
+                CREATE TRIGGER IF NOT EXISTS recovery_no_update BEFORE UPDATE ON review_recovery BEGIN SELECT RAISE(ABORT, 'recovery is append-only'); END;
+                CREATE TRIGGER IF NOT EXISTS recovery_no_delete BEFORE DELETE ON review_recovery BEGIN SELECT RAISE(ABORT, 'recovery is append-only'); END;
+            """)
+            with db:
+                db.execute("BEGIN IMMEDIATE")
+                if db.execute("SELECT value FROM binding WHERE id=1").fetchone() != (
+                    self.binding,
+                ):
+                    raise ValueError("cooperation configuration changed")
+                attempt = db.execute(
+                    "SELECT source_count,source_hash,snapshot FROM attempts WHERE chunk=? AND round=?",
+                    (chunk, round_number),
+                ).fetchone()
+                if attempt is None:
+                    raise ValueError("recovery requires a frozen attempt")
+                if actor.model_dump(mode="json") not in [
+                    row[0] for row in json.loads(attempt[2])
+                ]:
+                    raise ValueError("recovery actor differs from frozen participants")
+                stored = db.execute(
+                    "SELECT chunk,round,source_count,source_hash FROM review_recovery WHERE agent=? AND model=?",
+                    (actor.agent, actor.model),
+                ).fetchone()
+                expected = (chunk, round_number, *attempt[:2])
+                if stored is not None:
+                    return bool(stored == expected)
+                db.execute(
+                    "INSERT INTO review_recovery VALUES (?,?,?,?,?,?)",
+                    (actor.agent, actor.model, *expected),
+                )
+        return True
 
     def frozen_actors(
         self, chunk_id: str, round_number: int

@@ -42,6 +42,26 @@ FILLERS = (
 
 
 def announced(policy: CooperationPolicy, state: Standing) -> str:
+    if policy.version == "execution_review_v1":
+        if state.execution is None or state.reviewing is None:
+            raise ValueError("two-dimensional prompts require dimensional evidence")
+        return (
+            "Cooperation uses separate execution and reviewing evidence. "
+            "Declarations and gate checks affect execution; observed review checks affect reviewing. "
+            "Winning votes or flags is participation only and earns no correctness credit. "
+            f"Each dimension uses the latest {policy.window} known checks and needs {policy.minimum_checks} to mature. "
+            "Unknown results do not wash out failures; immature evidence is insufficient evidence. "
+            f"Thresholds are strict: lighter vote below {policy.lighter_vote_below}, no reviewing below {policy.no_review_below}, "
+            f"no vote below {policy.no_vote_below}, replacement below {policy.replacement_below}. "
+            f"Execution sets vote weight, multiplied by {policy.lighter_vote_multiplier} when lighter; reviewing sets review eligibility. "
+            "QUORUM still needs distinct approvers and a strict weighted majority; ALL still needs every approval. "
+            "Same-family successors follow the configured transfer policy. A permitted bounded recovery is review-only: "
+            "it does not reset inherited evidence, restore voting, or change vote weight. "
+            f"Execution: {state.execution.passed}/{state.execution.checked}, score {state.execution.score}, mature {state.execution.mature}. "
+            f"Reviewing: {state.reviewing.passed}/{state.reviewing.checked}, score {state.reviewing.score}, mature {state.reviewing.mature}. "
+            f"Your vote weight is {state.vote_weight}; can vote {state.can_vote}; can review {state.can_review}. "
+            "Unsupported agreement escalates to the principal; mandatory correctness checks always apply."
+        )
     return (
         "Cooperation rules apply to this task. Standing uses public runtime checks "
         "of declarations, gates, evidence rulings, flag rulings and reviews. "

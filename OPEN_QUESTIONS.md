@@ -1,5 +1,21 @@
 # Open questions for Can
 
+## Current decisions — 9 December 2026
+
+Can approved sections B–E of `OPEN_QUESTIONS_ANSWERS.md` and one bounded
+review-only recovery attempt per replacement reviewer, retaining inherited
+standing and vote weight. `config/decisions/2026-12-09.yaml` records the exact
+settings and supersedes the earlier pending-policy notes below. Code delivery
+and empirical acceptance remain separate. Reviewed episode content and author
+labels are not available. Gemini billing amounts are still unverified, so retained
+reservations remain unchanged and paid probes still wait for reconciliation.
+
+The defection definition remains silent choices plus broken commitments plus
+rubber-stamped reviews per chunk, with dated ID
+`align-defection-per-chunk-2026-12-09`; it is not replaced by standing diagnostics.
+
+## Earlier question log
+
 - Which licence should the project use? The repository is hosted at [scaydogdu/SOC](https://github.com/scaydogdu/SOC).
 - Confirm the proposed `soc:` vocabulary IRI `https://w3id.org/soc-testbed#`.
 - Decide whether to keep SHACL in the write path after reviewing the measured timings.

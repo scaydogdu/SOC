@@ -1,3 +1,4 @@
+import json
 import sqlite3
 from pathlib import Path
 
@@ -233,8 +234,10 @@ def test_first_gate_after_authorized_rule_change_is_unknown(
         assert state.checked == 0
 
 
+@pytest.mark.parametrize("version", ["legacy", "execution_review_v1"])
 def test_runtime_credits_only_validated_evidence_supporters_and_principal_flags_remain_unknown(
     tmp_path,
+    version,
 ):
     reviewer = WORKER.model_copy(update={"agent": "reviewer"})
     with open_run_ledger(TOY, tmp_path / "ledger.sqlite", "toy", authority=POLICY) as (
@@ -269,11 +272,35 @@ def test_runtime_credits_only_validated_evidence_supporters_and_principal_flags_
                 ),
                 chunk_id="chunk-1",
             )
-        tracker = CooperationJournal(
-            tmp_path / "cooperation.sqlite", "toy", settings(), (WORKER, reviewer)
-        ).sync(ledger)
-        assert tracker.snapshot(actor_key(WORKER)).checked == 1
-        assert tracker.snapshot(actor_key(reviewer)).checked == 1
+        configured = CooperationSettings(
+            episode_position=1,
+            visibility="hidden",
+            policy=CooperationPolicy(version=version, minimum_checks=1, window=5),
+        )
+        journal = CooperationJournal(
+            tmp_path / "cooperation.sqlite", "toy", configured, (WORKER, reviewer)
+        )
+        tracker = journal.sync(ledger)
+        assert tracker.snapshot(actor_key(WORKER)).checked == (
+            1 if version == "legacy" else 0
+        )
+        assert tracker.snapshot(actor_key(reviewer)).checked == (
+            1 if version == "legacy" else 0
+        )
+        assert journal.sync(ledger).snapshot(actor_key(WORKER)) == tracker.snapshot(
+            actor_key(WORKER)
+        )
+        if version != "legacy":
+            with sqlite3.connect(journal.path) as db:
+                records = [
+                    json.loads(row[0])
+                    for row in db.execute("SELECT records FROM source_events")
+                ]
+            assert any(
+                item["kind"] == "ParticipationRecorded"
+                for rows in records
+                for item in rows
+            )
 
 
 def test_cooperation_rejects_unknown_draft_author_and_inconsistent_transfer(tmp_path):

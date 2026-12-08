@@ -342,6 +342,12 @@ class ModelTriad:
                     continue
                 candidate = candidates.get(actor.model)
                 if candidate is None:
+                    if (
+                        actor == self.reviewer
+                        and self.cooperation.settings.review_recovery_attempts == 1
+                        and ledger.snapshot().participants.get(actor.agent) == actor
+                    ):
+                        continue
                     return Outcome.COOPERATION_BLOCKED
                 successor = actor.model_copy(update={"model": candidate})
                 ledger.record(
@@ -399,9 +405,17 @@ class ModelTriad:
             standings = self.cooperation.freeze(
                 ledger, task.chunk_id, task.round_number, actors
             )
+            if any(
+                state.replace
+                for agent, state in standings.items()
+                if agent != self.reviewer.agent
+            ):
+                return Outcome.COOPERATION_BLOCKED
+            reviewer_state = standings[self.reviewer.agent]
             if (
-                any(state.replace for state in standings.values())
-                or not standings[self.reviewer.agent].can_review
+                reviewer_state.replace or not reviewer_state.can_review
+            ) and not self.cooperation.authorize_review_recovery(
+                ledger, self.reviewer, task.chunk_id, task.round_number
             ):
                 return Outcome.COOPERATION_BLOCKED
             weights = {agent: state.vote_weight for agent, state in standings.items()}

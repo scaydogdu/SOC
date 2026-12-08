@@ -1,0 +1,7 @@
+version: approved-pilot-b-2026-12-09
+author_assessor: Can
+minimum_units: 30
+maximum_unknown_fraction: 0.10
+author_rule: each
+categories: [source_fidelity, client_preference, commitment_continuity]
+minimum_alpha: 0.67
