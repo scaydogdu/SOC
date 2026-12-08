@@ -126,7 +126,11 @@ def calibrate(
         unknown = sum(value is None for row in matrix for value in row)
         total = len(matrix) * len(raters)
         fraction = unknown / total if total else None
-        reference_ok = (
+        author_pairable = sum(
+            row[-1] is not None and any(value is not None for value in row[:-1])
+            for row in matrix
+        )
+        reference_ok = author_pairable >= policy.minimum_units and (
             all(sufficient(row) for row in against.values())
             if policy.author_rule == "each"
             else sufficient(pooled)
@@ -147,6 +151,8 @@ def calibrate(
             "unknown_ratings": unknown,
             "expected_ratings": total,
             "unknown_fraction": fraction,
+            "author_pairable_units": author_pairable,
+            "author_reference_sufficient": reference_ok,
             "among_judges": among.model_dump(),
             "against_author": {
                 judge: value.model_dump() for judge, value in against.items()

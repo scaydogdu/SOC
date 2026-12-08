@@ -1,5 +1,48 @@
 # M3 — cooperation layer and evaluation
 
+## Calibration reference-support fix — 8 December 2026
+
+The pooled author rule could previously report `diagnostic_pass: true` using only
+judge agreement, with no author labels, too few author labels, or author labels
+on different items from the judges' ratings. New regression scenarios reproduced
+these false passes before the fix.
+
+Each selected category now requires at least the supplied policy's existing
+`minimum_units` with both an author rating and at least one judge rating on the
+same item. Reports expose `author_pairable_units` and
+`author_reference_sufficient`. Per-judge/pool alpha calculations, unknown-rate
+limits, category selection and the fixed 0.67 alpha threshold are unchanged.
+No policy numbers or pooling rule were selected automatically. The existing
+each-judge rule already required author overlap through its pairwise checks;
+the pooled rule can no longer satisfy the author requirement with judge-only data.
+
+Five new scenario cases in `test_judge_calibration.py` cover:
+
+- `test_pooled_calibration_requires_policy_minimum_author_judge_overlap`
+  (zero, one and sufficient author-reference units).
+- `test_pooled_calibration_does_not_count_nonoverlapping_author_labels_as_reference`.
+- `test_pooled_calibration_cannot_borrow_author_support_from_another_category`.
+
+Saved calibration reports produced before this correction should be recomputed
+before use; their old pass flag does not establish author-reference coverage.
+The changed module passed its strict type check. Full verification results follow
+below. `ruff format` ran and
+`UV_CACHE_DIR=/private/tmp/soc-uv-cache ./scripts/check` exited 0:
+
+```text
+All checks passed!
+174 files already formatted
+Success: no issues found in 72 source files
+Contracts: 1 kept, 0 broken.
+596 passed, 3 deselected in 194.33s (0:03:14)
+calibration: 21/22 branches (95.5%)
+```
+
+All configured branch floors and `git diff --check` passed. The three deselected
+live tests were not run. Actual labels, numerical calibration-policy decisions,
+A8 recovery policy and live acceptance remain open. No paid call, campaign change,
+registration or freeze occurred.
+
 ## Offline pre-check disposition continuation — 8 December 2026
 
 The prior repair-precision commit `4bdd594` now has a successful GitHub CI run

@@ -26,6 +26,8 @@ Brief-change [repair precision](docs/repair-precision.md) compares the SOC and R
 
 [Offline author review](docs/author-review.md) checks package-bound pre-check reports and explicit disagreement dispositions. Missing predictions remain unresolved; recorded review completion does not certify content correctness or pilot readiness.
 
+Judge calibration requires author-and-judge overlap in each selected category, including under the pooled rule. It reuses the supplied policy's minimum-unit count; agreement among judges cannot substitute for missing author reference labels. No calibration settings are selected automatically.
+
 `python -m analysis.standing PUBLIC_EPISODE LEDGER.sqlite COOPERATION.sqlite`
 prints a read-only descriptive report linking runtime checks to frozen pre-attempt
 standing. It verifies the complete journal against the episode-bound ledger,

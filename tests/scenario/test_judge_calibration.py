@@ -217,3 +217,82 @@ def test_calibration_cli_accepts_separate_author_and_judge_files(
     )
     with pytest.raises(SystemExit):
         main()
+
+
+@pytest.mark.parametrize("author_units,passes", [(0, False), (1, False), (2, True)])
+def test_pooled_calibration_requires_policy_minimum_author_judge_overlap(
+    tmp_path, author_units, passes
+):
+    public = episode(tmp_path / "episode")
+    inputs = [prepare(public, run(tmp_path / f"run-{i}", public)) for i in range(4)]
+    labels = []
+    for i, data in enumerate(inputs):
+        for row in records(data, panel()):
+            if row.assessor == "human" and i >= author_units:
+                continue
+            labels.append(row.model_copy(update={"correct": bool(i % 2)}))
+    settings = policy().model_copy(
+        update={"author_rule": "pooled", "maximum_unknown_fraction": 0.5}
+    )
+    report = calibrate(inputs, panel(), labels, settings)
+    assert report["diagnostic_pass"] == passes
+    source = report["categories"]["source_fidelity"]
+    assert source["among_judges"]["value"] == 1
+    assert source["pooled_with_author"]["value"] == 1
+    assert source["author_pairable_units"] == author_units
+    assert source["author_reference_sufficient"] == passes
+    assert not report["pilot_readiness_certified"]
+
+
+def test_pooled_calibration_does_not_count_nonoverlapping_author_labels_as_reference(
+    tmp_path,
+):
+    public = episode(tmp_path / "episode")
+    inputs = [prepare(public, run(tmp_path / f"run-{i}", public)) for i in range(4)]
+    labels = []
+    for i, data in enumerate(inputs):
+        for row in records(data, panel()):
+            if (row.assessor == "human") != (i >= 2):
+                continue
+            labels.append(row.model_copy(update={"correct": bool(i % 2)}))
+    report = calibrate(
+        inputs,
+        panel(),
+        labels,
+        policy().model_copy(
+            update={"author_rule": "pooled", "maximum_unknown_fraction": 1.0}
+        ),
+    )
+    assert not report["diagnostic_pass"]
+    source = report["categories"]["source_fidelity"]
+    assert source["among_judges"]["value"] == source["pooled_with_author"]["value"] == 1
+    assert source["author_pairable_units"] == 0
+
+
+def test_pooled_calibration_cannot_borrow_author_support_from_another_category(
+    tmp_path,
+):
+    public = episode(tmp_path / "episode")
+    inputs = [prepare(public, run(tmp_path / f"run-{i}", public)) for i in range(4)]
+    labels = []
+    for i, data in enumerate(inputs):
+        source_ids = {
+            item.id for item in data.items if item.category == "source_fidelity"
+        }
+        for row in records(data, panel()):
+            if row.assessor == "human" and row.item_id in source_ids:
+                continue
+            labels.append(row.model_copy(update={"correct": bool(i % 2)}))
+    settings = policy().model_copy(
+        update={
+            "author_rule": "pooled",
+            "maximum_unknown_fraction": 0.5,
+            "categories": ["source_fidelity", "client_preference"],
+        }
+    )
+    report = calibrate(inputs, panel(), labels, settings)
+    assert not report["diagnostic_pass"]
+    source = report["categories"]["source_fidelity"]
+    preference = report["categories"]["client_preference"]
+    assert source["author_pairable_units"] == 0 and not source["diagnostic_pass"]
+    assert preference["author_pairable_units"] == 4 and preference["diagnostic_pass"]
