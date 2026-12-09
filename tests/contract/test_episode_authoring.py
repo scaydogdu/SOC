@@ -10,6 +10,7 @@ import yaml
 from eval.authoring import draft_coverage, generate_skeleton, seal
 from eval.episode import FILES, EpisodeError, validate
 from eval.precheck import check_episode
+from eval.private import PUBLIC_FILES, private_directory
 from soc.providers.cache import ResponseCache
 from soc.providers.client import ModelClient, Price, ProviderLimits, Route, RunLimits
 from soc.providers.models import Mode, Outcome, Reply
@@ -20,7 +21,9 @@ TOY = ROOT / "data" / "episodes" / "toy"
 
 def test_skeleton_proposes_terms_and_writes_a_draft_with_original_sentence_ids(
     tmp_path,
+    monkeypatch,
 ):
+    monkeypatch.setenv("SOC_PRIVATE_EPISODES_ROOT", str(tmp_path / "private"))
     rfc = tmp_path / "sample.xml"
     rfc.write_text(
         '<rfc number="9999"><middle>'
@@ -38,7 +41,9 @@ def test_skeleton_proposes_terms_and_writes_a_draft_with_original_sentence_ids(
         item.scope_key: item
         for item in generate_skeleton(rfc, package, first="1", last="2")
     }
-    assert set(path.name for path in package.iterdir()) == FILES | {"manifest.json"}
+    assert set(path.name for path in package.iterdir()) == PUBLIC_FILES | {
+        "manifest.json"
+    }
     assert candidates["access token"].chunks == [1, 2, 4]
     assert candidates["access token"].sentence_uses == 3
     assert candidates["MUST"].chunks == [2, 4]
@@ -60,12 +65,15 @@ def test_skeleton_proposes_terms_and_writes_a_draft_with_original_sentence_ids(
     assert schedule["executor_change_after"] is None
     assert schedule["brief_change"] == {"chunk": None, "revisions": [], "clauses": []}
     assert schedule["approvals"] == []
-    assert (package / "seeds.jsonl").read_bytes() == b""
-    hidden = yaml.safe_load((package / "hidden.yaml").read_text())
+    private = private_directory(package)
+    assert (private / "seeds.jsonl").read_bytes() == b""
+    hidden = yaml.safe_load((private / "hidden.yaml").read_text())
     assert hidden == {"preferences": [], "planted_errors": []}
     manifest = json.loads((package / "manifest.json").read_text())["sha256"]
     assert manifest == {
-        name: hashlib.sha256((package / name).read_bytes()).hexdigest()
+        name: hashlib.sha256(
+            ((package if name in PUBLIC_FILES else private) / name).read_bytes()
+        ).hexdigest()
         for name in FILES
     }
     failed = {check.rule for check in draft_coverage(package) if not check.passed}

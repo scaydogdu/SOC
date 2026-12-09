@@ -34,11 +34,22 @@ from soc.orchestrator.live import LiveConfig, SOCCondition, run_live_soc
 from tests.scenario.test_held_unknown import TOY, execute, public_episode
 
 
+@pytest.fixture(autouse=True)
+def private_storage(tmp_path, monkeypatch):
+    monkeypatch.setenv("SOC_PRIVATE_EPISODES_ROOT", str(tmp_path / "isolated-private"))
+
+
 def evaluation_copy(directory):
+    from eval.private import PRIVATE_FILES, private_directory
+
     shutil.copytree(TOY, directory)
     brief = yaml.safe_load((directory / "brief.yaml").read_text())
     brief["fixture"] = False
     (directory / "brief.yaml").write_text(yaml.safe_dump(brief))
+    private = private_directory(directory)
+    private.mkdir(parents=True, exist_ok=True)
+    for name in PRIVATE_FILES:
+        shutil.move(directory / name, private / name)
     manifest = json.loads((directory / "manifest.json").read_text())
     manifest["sha256"]["brief.yaml"] = hashlib.sha256(
         (directory / "brief.yaml").read_bytes()

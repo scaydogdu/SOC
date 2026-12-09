@@ -8,3 +8,18 @@ __pycache__/
 .ruff_cache/
 *.sqlite*
 .DS_Store
+
+# Private episode content lives outside this public repository until release.
+data/drafts/**/hidden.yaml
+data/drafts/**/seeds.jsonl
+data/drafts/**/affected.jsonl
+data/episodes/**/hidden.yaml
+data/episodes/**/seeds.jsonl
+data/episodes/**/affected.jsonl
+data/drafts/**/planted*error*
+data/drafts/**/author*label*
+data/episodes/**/planted*error*
+data/episodes/**/author*label*
+!data/episodes/toy/hidden.yaml
+!data/episodes/toy/seeds.jsonl
+!data/episodes/toy/affected.jsonl

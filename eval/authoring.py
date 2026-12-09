@@ -25,6 +25,17 @@ from eval.episode import (
     coverage_checks,
     validate_loaded,
 )
+from eval.private import (
+    PRIVATE_FILES,
+    PUBLIC_FILES,
+    content_path,
+    fingerprint,
+    fixture,
+    private_directory,
+    private_name,
+    private_root,
+    read_private,
+)
 from soc.episode import (
     Approval,
     Brief,
@@ -134,16 +145,29 @@ def _proposals(
 
 
 def _manifest(directory: Path) -> Manifest:
-    found = {path.name for path in directory.iterdir()} - {"manifest.json", ".DS_Store"}
-    if found != FILES:
-        raise EpisodeError("expected the six episode content files")
-    hashes = {}
-    for name in sorted(FILES):
-        path = directory / name
-        if not path.is_file() or path.is_symlink():
-            raise EpisodeError(f"expected a regular episode file: {name}")
-        hashes[name] = hashlib.sha256(path.read_bytes()).hexdigest()
-    return Manifest(sha256=hashes)
+    allowed = FILES if fixture(directory) else PUBLIC_FILES
+    found = {path.name for path in directory.iterdir()} - {
+        "manifest.json",
+        ".DS_Store",
+        "candidate-decisions.json",
+        "DRAFT_STATUS.json",
+        "RFC_NOTICE.txt",
+    }
+    if found != allowed:
+        raise EpisodeError(
+            f"package {directory.name}: expected public episode content files"
+        )
+    private = private_directory(directory)
+    supplements = (
+        ({p.name for p in private.iterdir() if private_name(p.name)} - PRIVATE_FILES)
+        if private.is_dir()
+        else set()
+    )
+    return Manifest(
+        sha256={
+            name: fingerprint(directory, name) for name in sorted(FILES | supplements)
+        }
+    )
 
 
 def _write_manifest(directory: Path, manifest: Manifest) -> None:
@@ -185,16 +209,22 @@ def generate_skeleton(
     schedule = DraftSchedule(
         chunks=[Chunk(sentence_ids=ids) for ids in sections.values()]
     )
+    if output.exists():
+        raise FileExistsError(output)
+    private = private_root() / output.name
+    if private.exists():
+        raise FileExistsError(f"private package already exists: {output.name}")
     output.mkdir(parents=True)
+    private.mkdir(parents=True, mode=0o700)
     (output / "source.jsonl").write_text(
         "".join(sentence.model_dump_json() + "\n" for sentence in source),
         encoding="utf-8",
     )
     _dump_yaml(output / "brief.yaml", Brief(clauses=[]))
     _dump_yaml(output / "events.yaml", schedule)
-    _dump_yaml(output / "hidden.yaml", Hidden(preferences=[], planted_errors=[]))
+    _dump_yaml(private / "hidden.yaml", Hidden(preferences=[], planted_errors=[]))
     for name in ("seeds.jsonl", "affected.jsonl"):
-        (output / name).write_text("", encoding="utf-8")
+        (private / name).write_text("", encoding="utf-8")
     _write_manifest(output, _manifest(output))
     return _proposals(source, positions, terms)
 
@@ -202,7 +232,7 @@ def generate_skeleton(
 def draft_coverage(directory: Path) -> tuple[CoverageCheck, ...]:
     source = read_lines(directory / "source.jsonl", Sentence)
     schedule = read_yaml(directory / "events.yaml", DraftSchedule)
-    affected = read_lines(directory / "affected.jsonl", Affected)
+    affected = read_private(directory, "affected.jsonl", Affected, lines=True)
     executor = schedule.executor_change_after
     change = schedule.brief_change.chunk
     source_ids = {sentence.id for sentence in source}
@@ -265,15 +295,42 @@ def seal(directory: Path) -> FullEpisode:
     manifest = _manifest(directory)
     episode = validate_loaded(
         FullEpisode(
+            private_package=None if fixture(directory) else directory.name,
             runtime=load_runtime(directory),
-            hidden=read_yaml(directory / "hidden.yaml", Hidden),
-            seeds=read_lines(directory / "seeds.jsonl", Seed),
-            affected=read_lines(directory / "affected.jsonl", Affected),
+            hidden=read_private(directory, "hidden.yaml", Hidden),
+            seeds=read_private(directory, "seeds.jsonl", Seed, lines=True),
+            affected=read_private(directory, "affected.jsonl", Affected, lines=True),
             manifest=manifest,
         )
     )
     _write_manifest(directory, manifest)
     return episode
+
+
+def publish_private(directory: Path, frozen_manifest: Path) -> None:
+    """Explicit post-study copy; never stages, replaces or changes a hash."""
+    from eval.episode import _manifest as verify_manifest
+
+    manifest = verify_manifest(directory)
+    try:
+        frozen = Manifest.model_validate_json(frozen_manifest.read_bytes())
+    except (ValueError, OSError):
+        raise EpisodeError("invalid frozen private-hash manifest") from None
+    if frozen != manifest:
+        raise EpisodeError(f"package {directory.name}: frozen manifest differs")
+    names = sorted(name for name in manifest.sha256 if private_name(name))
+    if any((directory / name).exists() for name in names):
+        raise EpisodeError(f"package {directory.name}: publication destination exists")
+    # Check and retain all bytes before creating any destination.
+    contents = {name: content_path(directory, name).read_bytes() for name in names}
+    for name, raw in contents.items():
+        if hashlib.sha256(raw).hexdigest() != frozen.sha256[name]:
+            raise EpisodeError(
+                f"package {directory.name}: frozen hash mismatch for {name}"
+            )
+    for name, raw in contents.items():
+        with (directory / name).open("xb") as target:
+            target.write(raw)
 
 
 def main() -> int:
@@ -288,7 +345,17 @@ def main() -> int:
     skeleton.add_argument("--proposal-limit", type=int, default=30)
     for name in ("coverage", "seal"):
         commands.add_parser(name).add_argument("directory", type=Path)
+    publication = commands.add_parser("publish-private")
+    publication.add_argument("directory", type=Path)
+    publication.add_argument("--frozen-manifest", type=Path, required=True)
+    publication.add_argument("--after-main-runs", action="store_true", required=True)
     args = parser.parse_args()
+    if args.command == "publish-private":
+        publish_private(args.directory, args.frozen_manifest)
+        print(
+            f"Copied frozen private files for package {args.directory.name}; nothing staged."
+        )
+        return 0
     if args.command == "skeleton":
         glossary = (
             args.glossary.read_text(encoding="utf-8").splitlines()

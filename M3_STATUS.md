@@ -1,5 +1,79 @@
 # M3 — cooperation layer and evaluation
 
+## Review F3: private episode storage — 9 December 2026
+
+Applied approved `CODEX_BRIEF_REVIEW_FIXES.md` section 1 before the semantic
+changes. The 45 empty private skeleton files in 15 drafts were removed from Git
+tracking and moved to `~/Library/Application Support/SOC/private/episodes/<id>/`
+with directory/file permissions 0700/0600. No authored content existed in these
+files, and no history rewrite was performed. The toy fixture stays tracked.
+`SOC_PRIVATE_EPISODES_ROOT` is the single configurable root; it must be outside
+the repository. Public source/brief/events, manifest, notices and draft metadata
+stay in the repository. The package basename is its stable private identifier.
+
+The authoring skeleton/coverage/seal paths and full episode validation resolve
+private files centrally. Pre-checks, principal-key export and scorers use that
+full loader; the runtime loader and workers still read only the three public
+files. Sealed manifests record SHA-256 for each required private file and named
+planted-error/author-label supplements. Missing, edited, malformed or unsealed
+private content fails with package/filename diagnostics and no answer contents.
+Private reference errors are also sanitized before pre-check/scoring output.
+
+`python -m scripts.check_private_content` is the first check in `./scripts/check`.
+It examines tracked paths globally, allowing only `data/episodes/toy/`, and rejects
+hidden/seeds/affected filenames plus planted-error/plan and author-label patterns
+regardless of file extension. `.gitignore` protects both production data trees.
+Workers do not import the private resolver; subprocess audit tests refuse any
+runtime read within the private root and verify no private path in public inputs.
+
+Post-run publication is explicit and never stages files:
+
+```sh
+uv run --locked --offline python -m eval.authoring publish-private PACKAGE --frozen-manifest FROZEN_MANIFEST.json --after-main-runs
+```
+
+It verifies the current package against the separately retained frozen hash
+manifest, retains/rehashes every private byte before copying, and refuses changed
+hashes or existing destinations. The acknowledgment is not automatic attestation
+that runs finished. Copies remain ignored for a release archive; the tracked-file
+pre-study guard still requires a separate release decision before Git publication.
+Freeze/registration must cite the sealed hashes, not private contents. This does
+not write a freeze manifest early or certify any study gate.
+
+New tests in `tests/contract/test_private_episodes.py`:
+
+- `test_external_private_files_validate_and_missing_changed_or_malformed_files_fail_safely`
+- `test_private_root_never_enters_worker_inputs_or_runtime_reads`
+- `test_publish_private_checks_frozen_hashes_before_copying_anything`
+- `test_tracked_private_leak_check_rejects_every_location_except_toy`
+- `test_private_root_cannot_be_configured_inside_public_repository`
+- `test_private_reference_errors_and_unsealed_labels_do_not_echo_content`
+
+Existing authoring and modal-check fixtures were updated to the external layout.
+Focused private/authoring/held-reporting verification passed 23 tests before the
+final extra-extension assertions. Full final check evidence is recorded below.
+
+`UV_CACHE_DIR=/private/tmp/soc-uv-cache ./scripts/check` exited 0:
+
+```text
+Private-content leak check passed.
+All checks passed!
+186 files already formatted
+Success: no issues found in 74 source files
+Contracts: 1 kept, 0 broken.
+666 passed, 3 deselected in 273.53s (0:04:33)
+TOTAL 6700 statements, 114 missed, 2306 branches, 120 partial, 97% coverage
+semantic_analysis: 593/626 branches (94.7%)
+episode: 88/94 branches (93.6%)
+ledger: 373/406 branches (91.9%)
+```
+
+All configured floors and `git diff --check` passed. The three live tests were
+not run. No provider call, paid operation, spend mutation or freeze manifest was
+made. The untracked cooperation draft and any sign-in image remain excluded.
+
+
+
 ## Approved measurement/analysis integration — 9 December 2026
 
 `soc.cooperation.token_counts` records fixed OpenAI, Anthropic and Google count

@@ -1,5 +1,6 @@
 #!/usr/bin/env sh
 set -eu
+uv run --locked --offline python -m scripts.check_private_content
 uv run --locked --offline ruff check .
 uv run --locked --offline ruff format --check .
 uv run --locked --offline mypy

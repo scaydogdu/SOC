@@ -1,7 +1,6 @@
 """Complete episode loader and offline package validator."""
 
 import argparse
-import hashlib
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -10,6 +9,14 @@ from typing import Annotated, Literal
 
 from pydantic import Field, PositiveInt, SerializerFunctionWrapHandler, model_serializer
 
+from eval.private import (
+    PUBLIC_FILES,
+    fingerprint,
+    fixture,
+    private_directory,
+    private_name,
+    read_private,
+)
 from soc.episode import (
     Approval,
     Chunk,
@@ -19,8 +26,6 @@ from soc.episode import (
     Sentence,
     approval_sites,
     load_runtime,
-    read_lines,
-    read_yaml,
     revision_scope,
     validate_runtime,
 )
@@ -100,40 +105,68 @@ class FullEpisode(Record):
     seeds: list[Seed]
     affected: list[Affected]
     manifest: Manifest
+    private_package: str | None = Field(default=None, exclude=True)
 
 
 def _manifest(directory: Path) -> Manifest:
-    if {
-        path.name for path in directory.iterdir() if path.name != ".DS_Store"
-    } != FILES | {"manifest.json"}:
-        raise EpisodeError("manifest: expected exactly seven episode files")
+    found = {path.name for path in directory.iterdir()} - {".DS_Store"}
+    allowed = (
+        FILES | {"manifest.json"}
+        if fixture(directory)
+        else PUBLIC_FILES
+        | {
+            "manifest.json",
+            "candidate-decisions.json",
+            "DRAFT_STATUS.json",
+            "RFC_NOTICE.txt",
+        }
+    )
+    if not (PUBLIC_FILES | {"manifest.json"}) <= found or not found <= allowed:
+        raise EpisodeError(
+            f"manifest: package {directory.name}: unexpected episode files"
+        )
     try:
         manifest = Manifest.model_validate_json(
             (directory / "manifest.json").read_bytes()
         )
-    except ValueError as exc:
-        raise EpisodeError(f"manifest: invalid format: {exc}") from exc
-    if manifest.sha256.keys() != FILES:
-        raise EpisodeError("manifest: hash entries must name all six content files")
+    except (ValueError, OSError):
+        raise EpisodeError(
+            f"manifest: package {directory.name}: invalid format"
+        ) from None
+    if not FILES <= manifest.sha256.keys() or any(
+        name not in PUBLIC_FILES and not private_name(name) for name in manifest.sha256
+    ):
+        raise EpisodeError(
+            "manifest: hash entries must name all six content files and only private supplements"
+        )
+    private = private_directory(directory)
+    present = (
+        {p.name for p in private.iterdir() if private_name(p.name)}
+        if private.is_dir()
+        else set()
+    )
+    expected = {name for name in manifest.sha256 if private_name(name)}
+    if extra := present - expected:
+        raise EpisodeError(
+            f"package {directory.name}: unsealed private file {sorted(extra)[0]}"
+        )
     for name, digest in manifest.sha256.items():
-        path = directory / name
-        if (
-            not path.is_file()
-            or path.is_symlink()
-            or not SHA256.fullmatch(digest)
-            or hashlib.sha256(path.read_bytes()).hexdigest() != digest
-        ):
-            raise EpisodeError(f"manifest: SHA-256 mismatch for {name}")
+        if not SHA256.fullmatch(digest) or fingerprint(directory, name) != digest:
+            raise EpisodeError(
+                f"manifest: package {directory.name}: SHA-256 mismatch for {name}"
+            )
+
     return manifest
 
 
 def load_full(directory: Path) -> FullEpisode:
     return FullEpisode(
         manifest=_manifest(directory),
+        private_package=None if fixture(directory) else directory.name,
         runtime=load_runtime(directory),
-        hidden=read_yaml(directory / "hidden.yaml", Hidden),
-        seeds=read_lines(directory / "seeds.jsonl", Seed),
-        affected=read_lines(directory / "affected.jsonl", Affected),
+        hidden=read_private(directory, "hidden.yaml", Hidden),
+        seeds=read_private(directory, "seeds.jsonl", Seed, lines=True),
+        affected=read_private(directory, "affected.jsonl", Affected, lines=True),
     )
 
 
@@ -142,6 +175,18 @@ def validate(directory: Path) -> FullEpisode:
 
 
 def validate_loaded(episode: FullEpisode) -> FullEpisode:
+    validate_runtime(episode.runtime)
+    try:
+        return _validate_annotations(episode)
+    except (ValueError, KeyError):
+        if episode.private_package is None:
+            raise
+        raise EpisodeError(
+            f"package {episode.private_package}: invalid private annotations in hidden.yaml / seeds.jsonl / affected.jsonl"
+        ) from None
+
+
+def _validate_annotations(episode: FullEpisode) -> FullEpisode:
     runtime = validate_runtime(episode.runtime)
     events = runtime.events
     sentence_ids = {sentence.id for sentence in runtime.source}
