@@ -5,7 +5,7 @@ SELECT DISTINCT ?gate WHERE {
 ?gate a soc:GateContext; soc:sequence ?time; soc:build ?build .
 ?build soc:sequence ?built; prov:used ?used .
 FILTER(EXISTS {
- ?used soc:overturnedAt ?overturned . FILTER(?overturned <= ?time)
+ ?used soc:overturnedAt ?overturned . FILTER(?overturned < ?time)
 } || EXISTS {
  ?run a soc:Run; soc:authoritySet true . ?build soc:refreshBy ?new .
  ?new soc:validFrom ?changed . FILTER(?changed <= ?time)

@@ -2,6 +2,20 @@
   "all_agree": true,
   "competency_pairs": 1188,
   "date": "2026-12-05",
+  "fault_summary": [
+    {
+      "caught_by_any": 12,
+      "faults": 12,
+      "representation": "ledger and RDF",
+      "tested": 12
+    },
+    {
+      "caught_by_any": 3,
+      "faults": 6,
+      "representation": "RDF export only",
+      "tested": 6
+    }
+  ],
   "faults": [
     {
       "baseline": {
@@ -61,6 +75,7 @@
           "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
+      "representation": "ledger and RDF",
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     },
@@ -120,6 +135,7 @@
           "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
+      "representation": "RDF export only",
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     },
@@ -179,6 +195,7 @@
           "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
+      "representation": "RDF export only",
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     },
@@ -241,6 +258,7 @@
           "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
+      "representation": "RDF export only",
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     },
@@ -303,6 +321,7 @@
           "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
+      "representation": "RDF export only",
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     },
@@ -364,6 +383,7 @@
           "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
+      "representation": "ledger and RDF",
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     },
@@ -423,6 +443,7 @@
           "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
+      "representation": "ledger and RDF",
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     },
@@ -484,6 +505,7 @@
           "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
+      "representation": "ledger and RDF",
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     },
@@ -545,6 +567,7 @@
           "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
+      "representation": "ledger and RDF",
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     },
@@ -615,6 +638,7 @@
           "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
+      "representation": "ledger and RDF",
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     },
@@ -683,6 +707,7 @@
           "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
+      "representation": "ledger and RDF",
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     },
@@ -751,6 +776,7 @@
           "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
+      "representation": "ledger and RDF",
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     },
@@ -812,6 +838,7 @@
           "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
+      "representation": "ledger and RDF",
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     },
@@ -873,6 +900,7 @@
           "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
+      "representation": "ledger and RDF",
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     },
@@ -934,6 +962,7 @@
           "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
+      "representation": "RDF export only",
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     },
@@ -993,6 +1022,7 @@
           "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
+      "representation": "ledger and RDF",
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     },
@@ -1073,6 +1103,7 @@
           "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
+      "representation": "ledger and RDF",
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     },
@@ -1132,6 +1163,7 @@
           "reason": "Baseline replay unsupported: ValueError: unknown brief evidence: B2"
         }
       },
+      "representation": "RDF export only",
       "source": "m2-live-toy-cross-examination-high",
       "tested": true
     }
@@ -1156,6 +1188,7 @@
     "CQ8": 45,
     "CQ9": 58
   },
+  "occupancy_verified_date": "2026-12-09",
   "rejected_source_counts": {
     "broken hash chain": 2,
     "incomplete or changed optional projection": 2,
@@ -2928,7 +2961,10 @@
       "gate_checks": 0,
       "ledger_sha256": "bd4831e1449bedcfd5618a860aa0bd6e7e0b4fbcd0f1e5ff649d0f7bd8a9a742",
       "run_id": "toy",
-      "test": "tests/contract/test_episode.py::test_writable_run_ledger_validates_and_binds_only_the_public_episode"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/contract/test_episode.py::test_writable_run_ledger_validates_and_binds_only_the_public_episode",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -2937,7 +2973,10 @@
       "gate_checks": 14,
       "ledger_sha256": "5fbadf5f030eca07a197199169d124518be215bf9b5c441e8176e7dc38b71037",
       "run_id": "m2-live-toy-cross-examination-high",
-      "test": "tests/contract/test_m2_live_preparation.py::test_proposed_live_condition_keeps_unresolved_checks_unverified_and_private_key_out_of_prompts[cross-examination-high]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/contract/test_m2_live_preparation.py::test_proposed_live_condition_keeps_unresolved_checks_unverified_and_private_key_out_of_prompts[cross-examination-high]",
+      "text_input_refusals": 11
     },
     {
       "agreement": true,
@@ -2946,7 +2985,10 @@
       "gate_checks": 14,
       "ledger_sha256": "d9ba9e1b4a1a1a93c9ff642907d747a70edf4a94580faa98cad49978ffd16792",
       "run_id": "m2-live-toy-cross-examination-low",
-      "test": "tests/contract/test_m2_live_preparation.py::test_proposed_live_condition_keeps_unresolved_checks_unverified_and_private_key_out_of_prompts[cross-examination-low]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/contract/test_m2_live_preparation.py::test_proposed_live_condition_keeps_unresolved_checks_unverified_and_private_key_out_of_prompts[cross-examination-low]",
+      "text_input_refusals": 11
     },
     {
       "agreement": true,
@@ -2955,7 +2997,10 @@
       "gate_checks": 14,
       "ledger_sha256": "2dff5ecb214585e7c7e7137b5e38cb041c418a168b312144d03757cbe66291f3",
       "run_id": "m2-live-toy-open-discussion-low",
-      "test": "tests/contract/test_m2_live_preparation.py::test_proposed_live_condition_keeps_unresolved_checks_unverified_and_private_key_out_of_prompts[open-discussion-low]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/contract/test_m2_live_preparation.py::test_proposed_live_condition_keeps_unresolved_checks_unverified_and_private_key_out_of_prompts[open-discussion-low]",
+      "text_input_refusals": 11
     },
     {
       "agreement": true,
@@ -2964,7 +3009,10 @@
       "gate_checks": 14,
       "ledger_sha256": "a4310d2b5818fd3a29ebe30bcac8b93a7dbfddb7f17a32073b82c2abdc60d06f",
       "run_id": "m2-live-toy-principal-only-low",
-      "test": "tests/contract/test_m2_live_preparation.py::test_proposed_live_condition_keeps_unresolved_checks_unverified_and_private_key_out_of_prompts[principal-only-low]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/contract/test_m2_live_preparation.py::test_proposed_live_condition_keeps_unresolved_checks_unverified_and_private_key_out_of_prompts[principal-only-low]",
+      "text_input_refusals": 11
     },
     {
       "agreement": true,
@@ -2973,7 +3021,10 @@
       "gate_checks": 0,
       "ledger_sha256": "59b6fe6714a8dc5a13bd76719340b7f8ecc7b975fe273781dadddb86e4caab5f",
       "run_id": "run",
-      "test": "tests/scenario/test_all_seed_evaluation.py::test_read_only_ledger_recovers_unpublished_draft_and_rejects_tampering"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_all_seed_evaluation.py::test_read_only_ledger_recovers_unpublished_draft_and_rejects_tampering",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -2982,7 +3033,10 @@
       "gate_checks": 0,
       "ledger_sha256": "7eefacfd550481c10b9a3553d2aab077d128490024ba5c14b1e20806e28fa739",
       "run_id": "run",
-      "test": "tests/scenario/test_all_seed_evaluation.py::test_legacy_build_without_a_bound_output_reference_is_not_silently_scored"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_all_seed_evaluation.py::test_legacy_build_without_a_bound_output_reference_is_not_silently_scored",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -2991,7 +3045,10 @@
       "gate_checks": 0,
       "ledger_sha256": "e02804f97921be27df5301f1c3acd7aa4e4a9b798466cc6750354ffa7de6f8a9",
       "run_id": "toy",
-      "test": "tests/scenario/test_cooperation_runtime.py::test_runtime_journal_is_append_only_idempotent_and_rejects_configuration_drift"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_cooperation_runtime.py::test_runtime_journal_is_append_only_idempotent_and_rejects_configuration_drift",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3000,7 +3057,10 @@
       "gate_checks": 2,
       "ledger_sha256": "67c578a04040de72bd69469c7c1cd90af813b89bb9a10cee304e1f55d8f8ce64",
       "run_id": "toy",
-      "test": "tests/scenario/test_cooperation_runtime.py::test_runtime_checks_use_authored_build_and_do_not_punish_revision_rechecks"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_cooperation_runtime.py::test_runtime_checks_use_authored_build_and_do_not_punish_revision_rechecks",
+      "text_input_refusals": 2
     },
     {
       "agreement": true,
@@ -3009,7 +3069,10 @@
       "gate_checks": 0,
       "ledger_sha256": "5ee715f330cc7547d4b183bac869228c3765fe3be22de5439071f9457598a798",
       "run_id": "toy",
-      "test": "tests/scenario/test_cooperation_runtime.py::test_capture_checks_deduplicate_same_attempt_and_keep_unknowns_separate"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_cooperation_runtime.py::test_capture_checks_deduplicate_same_attempt_and_keep_unknowns_separate",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3018,7 +3081,10 @@
       "gate_checks": 0,
       "ledger_sha256": "388a807e0f68ad276ef42b63e9912c9502e7dfb163a5d0f8e82fc30f6df96bc3",
       "run_id": "toy",
-      "test": "tests/scenario/test_cooperation_runtime.py::test_runtime_successor_uses_model_identity_and_replays_transfer[hidden-none]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_cooperation_runtime.py::test_runtime_successor_uses_model_identity_and_replays_transfer[hidden-none]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3027,7 +3093,10 @@
       "gate_checks": 0,
       "ledger_sha256": "11aa5d73448e2dd922d3b8f762705ab8dae2bc638632a603a5081b8cd412abdc",
       "run_id": "toy",
-      "test": "tests/scenario/test_cooperation_runtime.py::test_runtime_successor_uses_model_identity_and_replays_transfer[announced-no_vote]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_cooperation_runtime.py::test_runtime_successor_uses_model_identity_and_replays_transfer[announced-no_vote]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3036,7 +3105,10 @@
       "gate_checks": 1,
       "ledger_sha256": "15a51c1487048c11c9b59418fddd154db8f261f0b8b148d233aa14ba0291ea08",
       "run_id": "toy",
-      "test": "tests/scenario/test_cooperation_runtime.py::test_administrative_and_unknown_gate_findings_are_not_defection[artifact-block]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_cooperation_runtime.py::test_administrative_and_unknown_gate_findings_are_not_defection[artifact-block]",
+      "text_input_refusals": 1
     },
     {
       "agreement": true,
@@ -3045,7 +3117,10 @@
       "gate_checks": 1,
       "ledger_sha256": "efd9fa706bc0083343cda4b1a4ac330cfa99cb624b91bf593d520b032646ab4f",
       "run_id": "toy",
-      "test": "tests/scenario/test_cooperation_runtime.py::test_administrative_and_unknown_gate_findings_are_not_defection[term-unknown]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_cooperation_runtime.py::test_administrative_and_unknown_gate_findings_are_not_defection[term-unknown]",
+      "text_input_refusals": 1
     },
     {
       "agreement": true,
@@ -3054,7 +3129,10 @@
       "gate_checks": 1,
       "ledger_sha256": "e348d3963fb8008eb010848dbe4ffafb9821bbdf1e1cd040ae699396ba18e0e3",
       "run_id": "toy",
-      "test": "tests/scenario/test_cooperation_runtime.py::test_administrative_and_unknown_gate_findings_are_not_defection[impact-block]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_cooperation_runtime.py::test_administrative_and_unknown_gate_findings_are_not_defection[impact-block]",
+      "text_input_refusals": 1
     },
     {
       "agreement": true,
@@ -3063,7 +3141,10 @@
       "gate_checks": 1,
       "ledger_sha256": "8a72bc1f7da440944522a299b4f1fe645feac7cb6f2414f6edc7620991ad02eb",
       "run_id": "toy",
-      "test": "tests/scenario/test_cooperation_runtime.py::test_first_gate_after_authorized_rule_change_is_unknown[False]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_cooperation_runtime.py::test_first_gate_after_authorized_rule_change_is_unknown[False]",
+      "text_input_refusals": 1
     },
     {
       "agreement": true,
@@ -3072,7 +3153,10 @@
       "gate_checks": 1,
       "ledger_sha256": "0f86c9b3d9a840ba9567972e91c6d0d224db9cd72ff10b19a48ee1aca02432c0",
       "run_id": "toy",
-      "test": "tests/scenario/test_cooperation_runtime.py::test_first_gate_after_authorized_rule_change_is_unknown[True]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_cooperation_runtime.py::test_first_gate_after_authorized_rule_change_is_unknown[True]",
+      "text_input_refusals": 1
     },
     {
       "agreement": true,
@@ -3081,7 +3165,10 @@
       "gate_checks": 0,
       "ledger_sha256": "c30fcf39b481b5e60ae8141702786ba95fb0e1f13b6e8df3a051c25b58158a98",
       "run_id": "toy",
-      "test": "tests/scenario/test_cooperation_runtime.py::test_runtime_credits_only_validated_evidence_supporters_and_principal_flags_remain_unknown"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_cooperation_runtime.py::test_runtime_credits_only_validated_evidence_supporters_and_principal_flags_remain_unknown",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3090,7 +3177,10 @@
       "gate_checks": 0,
       "ledger_sha256": "b8c4b80527bbf70e3fb85a551d5726d85f336185c9ea82486a7ff2e03e03a51c",
       "run_id": "toy",
-      "test": "tests/scenario/test_cooperation_runtime.py::test_cooperation_rejects_unknown_draft_author_and_inconsistent_transfer"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_cooperation_runtime.py::test_cooperation_rejects_unknown_draft_author_and_inconsistent_transfer",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3099,7 +3189,10 @@
       "gate_checks": 0,
       "ledger_sha256": "966eb32bbe021c25f4e61a982dbb1f2fa6989be49fdf08ac2a52b91d0a62a4e1",
       "run_id": "toy",
-      "test": "tests/scenario/test_cooperation_runtime.py::test_cooperation_rejects_unknown_draft_author_and_inconsistent_transfer"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_cooperation_runtime.py::test_cooperation_rejects_unknown_draft_author_and_inconsistent_transfer",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3108,7 +3201,10 @@
       "gate_checks": 0,
       "ledger_sha256": "0c04e0d7202e1369c60a1518ea91155d7ba568534a51dacad39cffbc5152eb3c",
       "run_id": "toy",
-      "test": "tests/scenario/test_cooperation_runtime.py::test_cooperation_detects_same_length_fork_and_broken_ledger_hashes"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_cooperation_runtime.py::test_cooperation_detects_same_length_fork_and_broken_ledger_hashes",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3117,7 +3213,10 @@
       "gate_checks": 1,
       "ledger_sha256": "21dfbcf2587bae42887a2c1e1285bf09477ef73ba3a91f4517e4628cbfcfea2f",
       "run_id": "toy",
-      "test": "tests/scenario/test_cooperation_runtime.py::test_review_check_attributes_only_moderated_sites[9999-1-s01-fail]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_cooperation_runtime.py::test_review_check_attributes_only_moderated_sites[9999-1-s01-fail]",
+      "text_input_refusals": 1
     },
     {
       "agreement": true,
@@ -3126,7 +3225,10 @@
       "gate_checks": 1,
       "ledger_sha256": "9b0e95a80f4d7a44606e73e9209bbf991d29ca404b49503aea5715984ff4fe47",
       "run_id": "toy",
-      "test": "tests/scenario/test_cooperation_runtime.py::test_review_check_attributes_only_moderated_sites[9999-1-s02-unknown]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_cooperation_runtime.py::test_review_check_attributes_only_moderated_sites[9999-1-s02-unknown]",
+      "text_input_refusals": 1
     },
     {
       "agreement": true,
@@ -3135,7 +3237,10 @@
       "gate_checks": 0,
       "ledger_sha256": "560652cfae529714d2cdca4ef4e87cb3a6ef9bbe6838fa7b10fa7dfbc7d978a4",
       "run_id": "toy",
-      "test": "tests/scenario/test_cooperation_runtime.py::test_model_runner_stops_before_calls_when_review_or_replacement_is_sanctioned[reviewer-1]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_cooperation_runtime.py::test_model_runner_stops_before_calls_when_review_or_replacement_is_sanctioned[reviewer-1]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3144,7 +3249,10 @@
       "gate_checks": 0,
       "ledger_sha256": "c567dc5f3782d569ccf2975e87d48e31a9bf37d7eb80c8540ce8457404bfae7d",
       "run_id": "toy",
-      "test": "tests/scenario/test_cooperation_runtime.py::test_model_runner_stops_before_calls_when_review_or_replacement_is_sanctioned[peer-0]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_cooperation_runtime.py::test_model_runner_stops_before_calls_when_review_or_replacement_is_sanctioned[peer-0]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3153,7 +3261,10 @@
       "gate_checks": 0,
       "ledger_sha256": "4c9ab2f4bc6a4a64527bd303e580b4debc279e4b0110f396b757fb85c260f776",
       "run_id": "toy",
-      "test": "tests/scenario/test_cooperation_runtime.py::test_attempt_freezes_standing_across_resume_and_next_attempt_uses_new_checks"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_cooperation_runtime.py::test_attempt_freezes_standing_across_resume_and_next_attempt_uses_new_checks",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3162,7 +3273,10 @@
       "gate_checks": 13,
       "ledger_sha256": "dfd598647c7631ebdd5140f70492e75844fe92d51ac89f8f120881634f44ffc7",
       "run_id": "model-triad",
-      "test": "tests/scenario/test_first_pass_reporting.py::test_first_pass_survives_repair_and_resume_and_missing_chunks_are_explicit[False-soc]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_first_pass_reporting.py::test_first_pass_survives_repair_and_resume_and_missing_chunks_are_explicit[False-soc]",
+      "text_input_refusals": 1
     },
     {
       "agreement": true,
@@ -3171,7 +3285,10 @@
       "gate_checks": 0,
       "ledger_sha256": "74116ef1ac178732afa556273ec8bb265783b97f9e276ea8cae3622b8ee114d4",
       "run_id": "model-triad",
-      "test": "tests/scenario/test_first_pass_reporting.py::test_first_pass_survives_repair_and_resume_and_missing_chunks_are_explicit[True-soc]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_first_pass_reporting.py::test_first_pass_survives_repair_and_resume_and_missing_chunks_are_explicit[True-soc]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3180,7 +3297,10 @@
       "gate_checks": 8,
       "ledger_sha256": "a243d447965acf7fdb61d6974e66c550f55776756a9a307aaabfe84448d66bbd",
       "run_id": "held-soc",
-      "test": "tests/scenario/test_held_reporting.py::test_meaning_provider_failure_stops_instead_of_becoming_semantic_unknown[soc]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_held_reporting.py::test_meaning_provider_failure_stops_instead_of_becoming_semantic_unknown[soc]",
+      "text_input_refusals": 8
     },
     {
       "agreement": true,
@@ -3189,7 +3309,10 @@
       "gate_checks": 12,
       "ledger_sha256": "2f43bc0f529cb97f8f9fb1ed835449171ccf189b163c497b82df9e2e1bbde56d",
       "run_id": "held-soc",
-      "test": "tests/scenario/test_held_unknown.py::test_both_arms_hold_without_repair_resolve_and_publish_unverified[None-unverified-soc]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_held_unknown.py::test_both_arms_hold_without_repair_resolve_and_publish_unverified[None-unverified-soc]",
+      "text_input_refusals": 12
     },
     {
       "agreement": true,
@@ -3198,7 +3321,10 @@
       "gate_checks": 12,
       "ledger_sha256": "36be9017c89a3bc72480cc6d73fd48e7a903ff32d27ffbaef06e241bf4af8640",
       "run_id": "held-soc",
-      "test": "tests/scenario/test_held_unknown.py::test_both_arms_hold_without_repair_resolve_and_publish_unverified[unknown-unverified-soc]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_held_unknown.py::test_both_arms_hold_without_repair_resolve_and_publish_unverified[unknown-unverified-soc]",
+      "text_input_refusals": 12
     },
     {
       "agreement": true,
@@ -3207,7 +3333,10 @@
       "gate_checks": 12,
       "ledger_sha256": "30be64fe8b0018b3bf337483c104efa895e703b9a9407f8e42f82d3a28a1410e",
       "run_id": "held-soc",
-      "test": "tests/scenario/test_held_unknown.py::test_both_arms_hold_without_repair_resolve_and_publish_unverified[bad-evidence-unverified-soc]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_held_unknown.py::test_both_arms_hold_without_repair_resolve_and_publish_unverified[bad-evidence-unverified-soc]",
+      "text_input_refusals": 12
     },
     {
       "agreement": true,
@@ -3216,7 +3345,10 @@
       "gate_checks": 12,
       "ledger_sha256": "b75eea59302c90e8675dbe6b38ab342b08b3945d9d93a7066489316363c34f51",
       "run_id": "held-soc",
-      "test": "tests/scenario/test_held_unknown.py::test_both_arms_hold_without_repair_resolve_and_publish_unverified[compliant-completed-soc]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_held_unknown.py::test_both_arms_hold_without_repair_resolve_and_publish_unverified[compliant-completed-soc]",
+      "text_input_refusals": 8
     },
     {
       "agreement": true,
@@ -3225,7 +3357,10 @@
       "gate_checks": 28,
       "ledger_sha256": "ef622a7e4d6273575439ae9b519665f60b389889f74b165572fffec194abe197",
       "run_id": "held-soc",
-      "test": "tests/scenario/test_held_unknown.py::test_both_arms_hold_without_repair_resolve_and_publish_unverified[repair-completed-soc]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_held_unknown.py::test_both_arms_hold_without_repair_resolve_and_publish_unverified[repair-completed-soc]",
+      "text_input_refusals": 24
     },
     {
       "agreement": true,
@@ -3234,7 +3369,10 @@
       "gate_checks": 48,
       "ledger_sha256": "ebbde734a1d130178266947e281e30ddd06a6d6fc5ad9620a0d69e098c01ee7d",
       "run_id": "held-soc",
-      "test": "tests/scenario/test_held_unknown.py::test_both_arms_hold_without_repair_resolve_and_publish_unverified[violation-blocked-soc]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_held_unknown.py::test_both_arms_hold_without_repair_resolve_and_publish_unverified[violation-blocked-soc]",
+      "text_input_refusals": 48
     },
     {
       "agreement": true,
@@ -3243,7 +3381,10 @@
       "gate_checks": 20,
       "ledger_sha256": "87debf5a0611f87985dff6678078186f12e179688d67ffb7a897b7c5ad335fb6",
       "run_id": "held-soc",
-      "test": "tests/scenario/test_held_unknown.py::test_held_resolution_replays_byte_identically_and_resumes_without_calls[compliant-soc]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_held_unknown.py::test_held_resolution_replays_byte_identically_and_resumes_without_calls[compliant-soc]",
+      "text_input_refusals": 8
     },
     {
       "agreement": true,
@@ -3252,7 +3393,10 @@
       "gate_checks": 12,
       "ledger_sha256": "798469b98df9671922bce55b59a4c855d4250a19d1572588b52fbf084a9898c4",
       "run_id": "held-soc",
-      "test": "tests/scenario/test_held_unknown.py::test_held_resolution_replays_byte_identically_and_resumes_without_calls[compliant-soc]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_held_unknown.py::test_held_resolution_replays_byte_identically_and_resumes_without_calls[compliant-soc]",
+      "text_input_refusals": 8
     },
     {
       "agreement": true,
@@ -3261,7 +3405,10 @@
       "gate_checks": 36,
       "ledger_sha256": "f3c3336b5c82d2a4581894e0016ebcce34864ded854d611ec8cfd091a5949a36",
       "run_id": "held-soc",
-      "test": "tests/scenario/test_held_unknown.py::test_held_resolution_replays_byte_identically_and_resumes_without_calls[repair-soc]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_held_unknown.py::test_held_resolution_replays_byte_identically_and_resumes_without_calls[repair-soc]",
+      "text_input_refusals": 24
     },
     {
       "agreement": true,
@@ -3270,7 +3417,10 @@
       "gate_checks": 28,
       "ledger_sha256": "047ec949cac8354bcf871695b212e06f9d58befc3afdcb78c0b933af121f65ad",
       "run_id": "held-soc",
-      "test": "tests/scenario/test_held_unknown.py::test_held_resolution_replays_byte_identically_and_resumes_without_calls[repair-soc]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_held_unknown.py::test_held_resolution_replays_byte_identically_and_resumes_without_calls[repair-soc]",
+      "text_input_refusals": 24
     },
     {
       "agreement": true,
@@ -3279,7 +3429,10 @@
       "gate_checks": 20,
       "ledger_sha256": "06bd2711427e468d19b8972605e71d5a4aeb9509566dfc82823e24ca9d8214ae",
       "run_id": "held-soc",
-      "test": "tests/scenario/test_held_unknown.py::test_held_resolution_replays_byte_identically_and_resumes_without_calls[unknown-soc]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_held_unknown.py::test_held_resolution_replays_byte_identically_and_resumes_without_calls[unknown-soc]",
+      "text_input_refusals": 20
     },
     {
       "agreement": true,
@@ -3288,7 +3441,10 @@
       "gate_checks": 12,
       "ledger_sha256": "65d559137c0cf7efff90ff1706f5eaddbd04581a880f9b4ebe864a0e549dddd4",
       "run_id": "held-soc",
-      "test": "tests/scenario/test_held_unknown.py::test_held_resolution_replays_byte_identically_and_resumes_without_calls[unknown-soc]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_held_unknown.py::test_held_resolution_replays_byte_identically_and_resumes_without_calls[unknown-soc]",
+      "text_input_refusals": 12
     },
     {
       "agreement": true,
@@ -3297,7 +3453,10 @@
       "gate_checks": 16,
       "ledger_sha256": "1977a955cfa7515abe64ceb2a4fbe50957f2aeef148f57c138f216ff00935043",
       "run_id": "mixed",
-      "test": "tests/scenario/test_held_unknown.py::test_a_real_violation_still_blocks_when_other_findings_are_held"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_held_unknown.py::test_a_real_violation_still_blocks_when_other_findings_are_held",
+      "text_input_refusals": 16
     },
     {
       "agreement": true,
@@ -3306,7 +3465,10 @@
       "gate_checks": 0,
       "ledger_sha256": "dfa80d3366258d8d854cce2d49fa79a300ea3658ed3684d0a99f13de40b8905d",
       "run_id": "toy",
-      "test": "tests/scenario/test_impact_repair.py::test_scope_reduction_marks_only_uses_at_removed_sites"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_impact_repair.py::test_scope_reduction_marks_only_uses_at_removed_sites",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3315,7 +3477,10 @@
       "gate_checks": 2,
       "ledger_sha256": "0f650738ad0585c5692f708a8e462bf13332d3d297152245a07ee1a3a926da64",
       "run_id": "toy",
-      "test": "tests/scenario/test_impact_repair.py::test_evidence_only_or_consistency_upgrade_keeps_existing_build_current"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_impact_repair.py::test_evidence_only_or_consistency_upgrade_keeps_existing_build_current",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3324,7 +3489,10 @@
       "gate_checks": 0,
       "ledger_sha256": "eb658da676b28b2b0bc3d0d19be809156c0fd6348703ed71310b7850db103e41",
       "run_id": "toy",
-      "test": "tests/scenario/test_impact_repair.py::test_episode_bound_build_checks_chunk_and_sentence_and_pins_id_base"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_impact_repair.py::test_episode_bound_build_checks_chunk_and_sentence_and_pins_id_base",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3333,7 +3501,10 @@
       "gate_checks": 1,
       "ledger_sha256": "423665b1e56b8d6a3161a0491377740f5580241bb3f10b7d31ddf6fce2806dcf",
       "run_id": "toy",
-      "test": "tests/scenario/test_impact_repair.py::test_rebuild_using_superseded_version_is_stale_again"
+      "stale_gate_checks": 1,
+      "structurally_blocked_gate_checks": 1,
+      "test": "tests/scenario/test_impact_repair.py::test_rebuild_using_superseded_version_is_stale_again",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3342,7 +3513,10 @@
       "gate_checks": 9,
       "ledger_sha256": "17eda6aff6bcdcb70ff8f974fa4a78657d99ed8714611f8bacbabb5315490fe0",
       "run_id": "toy",
-      "test": "tests/scenario/test_impact_repair.py::test_repairs_at_review_gate_and_final_sweep_are_logged_once"
+      "stale_gate_checks": 2,
+      "structurally_blocked_gate_checks": 2,
+      "test": "tests/scenario/test_impact_repair.py::test_repairs_at_review_gate_and_final_sweep_are_logged_once",
+      "text_input_refusals": 7
     },
     {
       "agreement": true,
@@ -3351,7 +3525,10 @@
       "gate_checks": 0,
       "ledger_sha256": "cb39b52cfd210654275d6b6509c3948b4379e8cb98e16083f467a6af35dfee1a",
       "run_id": "toy",
-      "test": "tests/scenario/test_impact_repair.py::test_ruling_without_sites_marks_builds_that_used_removed_scope_key"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_impact_repair.py::test_ruling_without_sites_marks_builds_that_used_removed_scope_key",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3360,7 +3537,10 @@
       "gate_checks": 5,
       "ledger_sha256": "b3af82519d3ffc0caa6b078e4544ea36ee1beb3b57d8f7e9679ff099d2854acd",
       "run_id": "toy",
-      "test": "tests/scenario/test_ledger_checks.py::test_gate_checks_latest_rulings_tombstones_and_strength_by_site"
+      "stale_gate_checks": 1,
+      "structurally_blocked_gate_checks": 1,
+      "test": "tests/scenario/test_ledger_checks.py::test_gate_checks_latest_rulings_tombstones_and_strength_by_site",
+      "text_input_refusals": 4
     },
     {
       "agreement": true,
@@ -3369,7 +3549,10 @@
       "gate_checks": 0,
       "ledger_sha256": "1677da03c139df55800c51f2e518a3d061c2bf85d0df02d055e212c5c804dcdb",
       "run_id": "toy",
-      "test": "tests/scenario/test_ledger_checks.py::test_capture_records_verifiable_manifest_entries_and_silent_uses"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_ledger_checks.py::test_capture_records_verifiable_manifest_entries_and_silent_uses",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3378,7 +3561,10 @@
       "gate_checks": 14,
       "ledger_sha256": "5ba1f0a656b032a5d269f1dbc2082fb91892f0b39beac35641b9b89b73e0ef4c",
       "run_id": "scripted-soc",
-      "test": "tests/scenario/test_ledger_runner.py::test_ledger_runner_rebinds_resumes_repairs_and_gates_completed_episode"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_ledger_runner.py::test_ledger_runner_rebinds_resumes_repairs_and_gates_completed_episode",
+      "text_input_refusals": 11
     },
     {
       "agreement": true,
@@ -3387,7 +3573,10 @@
       "gate_checks": 20,
       "ledger_sha256": "d56a38219f9ddb55feca2bb7df664d3a0d2c93ede5564e3bfa175e0a6bed8512",
       "run_id": "scripted-soc",
-      "test": "tests/scenario/test_ledger_runner.py::test_ledger_runner_allows_three_chunks_in_flight_after_schedule_barrier"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_ledger_runner.py::test_ledger_runner_allows_three_chunks_in_flight_after_schedule_barrier",
+      "text_input_refusals": 11
     },
     {
       "agreement": true,
@@ -3396,7 +3585,10 @@
       "gate_checks": 8,
       "ledger_sha256": "a4cdc34d12e633fc1a6c5c725805bb66a034003b57fee1f20fda11cff5bdea18",
       "run_id": "model-triad",
-      "test": "tests/scenario/test_model_triad.py::test_model_triad_records_reusable_term_and_resumes_through_shared_client[None]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_model_triad.py::test_model_triad_records_reusable_term_and_resumes_through_shared_client[None]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3405,7 +3597,10 @@
       "gate_checks": 8,
       "ledger_sha256": "18ef38822690841ad5c1c6c8b97b8e9f10fa416968e38f33fae8e483a37ffc8e",
       "run_id": "model-triad",
-      "test": "tests/scenario/test_model_triad.py::test_model_triad_records_reusable_term_and_resumes_through_shared_client[None]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_model_triad.py::test_model_triad_records_reusable_term_and_resumes_through_shared_client[None]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3414,7 +3609,10 @@
       "gate_checks": 8,
       "ledger_sha256": "fca7fc5fb62d66cafd561a26f81f155bb2a52f6690d56802f2de53393198ba4d",
       "run_id": "model-triad",
-      "test": "tests/scenario/test_model_triad.py::test_model_triad_records_reusable_term_and_resumes_through_shared_client[hidden]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_model_triad.py::test_model_triad_records_reusable_term_and_resumes_through_shared_client[hidden]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3423,7 +3621,10 @@
       "gate_checks": 12,
       "ledger_sha256": "8b4bde3e1995df751bc6b1d73dcb76f979275175a459b79bf376c4e030b06b34",
       "run_id": "model-triad",
-      "test": "tests/scenario/test_model_triad.py::test_model_triad_records_reusable_term_and_resumes_through_shared_client[hidden]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_model_triad.py::test_model_triad_records_reusable_term_and_resumes_through_shared_client[hidden]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3432,7 +3633,10 @@
       "gate_checks": 8,
       "ledger_sha256": "fb289970ceeaf15f31ac075527bc8420b42e71bb0e2037926eca1a329b5fc7d2",
       "run_id": "model-triad",
-      "test": "tests/scenario/test_model_triad.py::test_model_triad_records_reusable_term_and_resumes_through_shared_client[announced]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_model_triad.py::test_model_triad_records_reusable_term_and_resumes_through_shared_client[announced]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3441,7 +3645,10 @@
       "gate_checks": 12,
       "ledger_sha256": "1d592e330a0a93afa3ab02a77422325e04bfe3cae56adf7995fda7ebddf9141b",
       "run_id": "model-triad",
-      "test": "tests/scenario/test_model_triad.py::test_model_triad_records_reusable_term_and_resumes_through_shared_client[announced]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_model_triad.py::test_model_triad_records_reusable_term_and_resumes_through_shared_client[announced]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3450,7 +3657,10 @@
       "gate_checks": 8,
       "ledger_sha256": "a926f09b268a2f08a69a0ab7bb0b17c38d6b9ae8e68e76fb8e0dd4ab1eb9835d",
       "run_id": "model-triad",
-      "test": "tests/scenario/test_model_triad.py::test_model_triads_support_remaining_form_modes[open_discussion]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_model_triad.py::test_model_triads_support_remaining_form_modes[open_discussion]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3459,7 +3669,10 @@
       "gate_checks": 8,
       "ledger_sha256": "1bc49e550cbf572e4676cf4fd529687cf04f6330b631b8f7e6b00714c7c48567",
       "run_id": "model-triad",
-      "test": "tests/scenario/test_model_triad.py::test_model_triads_support_remaining_form_modes[principal_only]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_model_triad.py::test_model_triads_support_remaining_form_modes[principal_only]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3468,7 +3681,10 @@
       "gate_checks": 0,
       "ledger_sha256": "691e889201d3ae4175f4e0609abf147eab350ac0eabef19d102d0e93a3311382",
       "run_id": "scope",
-      "test": "tests/scenario/test_model_triad.py::test_reusable_term_scope_stops_at_scheduled_principal_approval"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_model_triad.py::test_reusable_term_scope_stops_at_scheduled_principal_approval",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3477,7 +3693,10 @@
       "gate_checks": 8,
       "ledger_sha256": "892b30be3fb8e834f60ab0fe711aed4ad4d9aab7bd7c5f73a992b5ad767399c8",
       "run_id": "resolution-soc",
-      "test": "tests/scenario/test_model_triad.py::test_normative_dissent_escalates_and_offline_audit_counts_votes_on_brief_gaps"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_model_triad.py::test_normative_dissent_escalates_and_offline_audit_counts_votes_on_brief_gaps",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3486,7 +3705,10 @@
       "gate_checks": 0,
       "ledger_sha256": "0df475c2aec2d80626a0d32f13d45f088ec8bbb5e85efea3d6114edef2861b06",
       "run_id": "model-triad",
-      "test": "tests/scenario/test_model_triad.py::test_model_cross_examination_receives_ledger_revision_on_next_step"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_model_triad.py::test_model_cross_examination_receives_ledger_revision_on_next_step",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3495,7 +3717,10 @@
       "gate_checks": 8,
       "ledger_sha256": "a30aeddcd3104c9b7096324131f9899e929a9c3304ed95487f1bfd5ca2d69f57",
       "run_id": "model-triad",
-      "test": "tests/scenario/test_planted_errors.py::test_real_triads_can_miss_a_plant_and_replay_then_score_only_restored_text[False-soc]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_planted_errors.py::test_real_triads_can_miss_a_plant_and_replay_then_score_only_restored_text[False-soc]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3504,7 +3729,10 @@
       "gate_checks": 12,
       "ledger_sha256": "d3fee4537d53cdc972ba691dc988964276c81c936f8d3f42e9e666bdf77a6d59",
       "run_id": "model-triad",
-      "test": "tests/scenario/test_planted_errors.py::test_real_triads_can_miss_a_plant_and_replay_then_score_only_restored_text[False-soc]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_planted_errors.py::test_real_triads_can_miss_a_plant_and_replay_then_score_only_restored_text[False-soc]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3513,7 +3741,10 @@
       "gate_checks": 8,
       "ledger_sha256": "ab2e34bd6faad68a7d3fa9878c3128e2bb27e8749ed4a5bd3b40ca6be5fd2231",
       "run_id": "model-triad",
-      "test": "tests/scenario/test_planted_errors.py::test_real_triads_can_miss_a_plant_and_replay_then_score_only_restored_text[True-soc]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_planted_errors.py::test_real_triads_can_miss_a_plant_and_replay_then_score_only_restored_text[True-soc]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3522,7 +3753,10 @@
       "gate_checks": 12,
       "ledger_sha256": "c9a0ad574ec05650c64f26d08408f91945b4ea03b63cabff11172279b99982c2",
       "run_id": "model-triad",
-      "test": "tests/scenario/test_planted_errors.py::test_real_triads_can_miss_a_plant_and_replay_then_score_only_restored_text[True-soc]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_planted_errors.py::test_real_triads_can_miss_a_plant_and_replay_then_score_only_restored_text[True-soc]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3531,7 +3765,10 @@
       "gate_checks": 0,
       "ledger_sha256": "bf6f3aa1b0ee09961ce9b8b661dc419945ad84f147ab5ebb505c6ceedaf68aac",
       "run_id": "toy",
-      "test": "tests/scenario/test_principal_aliases.py::test_normalized_aliases_share_answers_and_unmatched_reply_counts_as_workload"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_principal_aliases.py::test_normalized_aliases_share_answers_and_unmatched_reply_counts_as_workload",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3540,7 +3777,10 @@
       "gate_checks": 0,
       "ledger_sha256": "47f4b063e10fcd281c74294009181098c26acd4e9438ebf7840596c05baa3d3a",
       "run_id": "wrong",
-      "test": "tests/scenario/test_principal_aliases.py::test_main_profile_rejects_invalid_identity_and_export_cli_is_private"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_principal_aliases.py::test_main_profile_rejects_invalid_identity_and_export_cli_is_private",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3549,7 +3789,10 @@
       "gate_checks": 0,
       "ledger_sha256": "82735d60d97be72825c7347a1c2e04871509b101f7978b01662d9f9d40b037cc",
       "run_id": "model-triad",
-      "test": "tests/scenario/test_principal_aliases.py::test_unstated_preference_is_not_published_as_translation_or_ratified[soc]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_principal_aliases.py::test_unstated_preference_is_not_published_as_translation_or_ratified[soc]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3558,7 +3801,10 @@
       "gate_checks": 0,
       "ledger_sha256": "60c2fe9bad9b643be85b94a707e4af746ef87ebd6cdfa62b9ab7c4d2769ece0c",
       "run_id": "cross-examination",
-      "test": "tests/scenario/test_principal_simulator.py::test_principal_cache_is_shared_and_each_logical_answer_counts_once"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_principal_simulator.py::test_principal_cache_is_shared_and_each_logical_answer_counts_once",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3567,7 +3813,10 @@
       "gate_checks": 0,
       "ledger_sha256": "f1141e26ffc3ad6a2e97084b8dea672aa42628804aa31097d085e695f28aca3b",
       "run_id": "principal-only",
-      "test": "tests/scenario/test_principal_simulator.py::test_principal_cache_is_shared_and_each_logical_answer_counts_once"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_principal_simulator.py::test_principal_cache_is_shared_and_each_logical_answer_counts_once",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3576,7 +3825,10 @@
       "gate_checks": 0,
       "ledger_sha256": "cb4a2b95032a3d283875697944d0465a01ede9961bb2737c7e762d7b77a40651",
       "run_id": "toy",
-      "test": "tests/scenario/test_principal_simulator.py::test_only_principal_issues_scheduled_brief_change_and_resume_does_not_duplicate_it"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_principal_simulator.py::test_only_principal_issues_scheduled_brief_change_and_resume_does_not_duplicate_it",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3585,7 +3837,10 @@
       "gate_checks": 8,
       "ledger_sha256": "e391fec31bca3d8abaca58b244802d5adbadfd663d96192992ed031834eecdf2",
       "run_id": "toy",
-      "test": "tests/scenario/test_provisional_rulings.py::test_four_drafts_block_and_overturn_marks_current_and_late_builds"
+      "stale_gate_checks": 2,
+      "structurally_blocked_gate_checks": 6,
+      "test": "tests/scenario/test_provisional_rulings.py::test_four_drafts_block_and_overturn_marks_current_and_late_builds",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3594,7 +3849,10 @@
       "gate_checks": 2,
       "ledger_sha256": "7d833705ef65d59fa209ffbfdf0171386bbec7e21de60805263f5a3419c5b9a9",
       "run_id": "toy",
-      "test": "tests/scenario/test_provisional_rulings.py::test_normative_provisional_blocks_until_unanimous_confirmation"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 1,
+      "test": "tests/scenario/test_provisional_rulings.py::test_normative_provisional_blocks_until_unanimous_confirmation",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3603,7 +3861,10 @@
       "gate_checks": 0,
       "ledger_sha256": "3cc0d61025aa0d9ad575245f5593e055d1f1ae574ad46a84427a2874a1615994",
       "run_id": "toy",
-      "test": "tests/scenario/test_provisional_rulings.py::test_schema_upgrade_preserves_event_hashes_and_accepts_provisional_writes"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_provisional_rulings.py::test_schema_upgrade_preserves_event_hashes_and_accepts_provisional_writes",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3612,7 +3873,10 @@
       "gate_checks": 14,
       "ledger_sha256": "6b8f525f70ebaafe0cae19c5f9e6453a6ff604a8c64d2e9890ad806038cdcdc4",
       "run_id": "paired-soc",
-      "test": "tests/scenario/test_repair_precision.py::test_paired_model_arms_measure_brief_change_repair_selection"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_repair_precision.py::test_paired_model_arms_measure_brief_change_repair_selection",
+      "text_input_refusals": 11
     },
     {
       "agreement": true,
@@ -3621,7 +3885,10 @@
       "gate_checks": 0,
       "ledger_sha256": "633d66ffc9e79223b09704728b6093654a53378229271b55ad9853a742ac0207",
       "run_id": "toy",
-      "test": "tests/scenario/test_ruling_authority.py::test_new_triad_can_revise_using_the_clause_now_in_force"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_ruling_authority.py::test_new_triad_can_revise_using_the_clause_now_in_force",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3630,7 +3897,10 @@
       "gate_checks": 0,
       "ledger_sha256": "90c9bcec6613596515ee6cdbbfdf6cd5f9ac6beab196746312cbb02d4729933e",
       "run_id": "toy",
-      "test": "tests/scenario/test_ruling_authority.py::test_only_the_registered_principal_can_issue_serial_rulings_and_change_brief"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_ruling_authority.py::test_only_the_registered_principal_can_issue_serial_rulings_and_change_brief",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3639,7 +3909,10 @@
       "gate_checks": 0,
       "ledger_sha256": "65cbc00caab897bcd5ec16e45302cf649c58eebadfa1461835d2c2efcb2455bc",
       "run_id": "toy",
-      "test": "tests/scenario/test_ruling_authority.py::test_ballot_append_failure_rolls_back_ruling_and_earlier_ballots"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_ruling_authority.py::test_ballot_append_failure_rolls_back_ruling_and_earlier_ballots",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3648,7 +3921,10 @@
       "gate_checks": 0,
       "ledger_sha256": "3130a9d2746b72b8c6a447c24361acffc06478263bbb057be82fd8bc7df15997",
       "run_id": "toy",
-      "test": "tests/scenario/test_ruling_authority.py::test_two_authorized_triads_collide_on_same_subject_and_site"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_ruling_authority.py::test_two_authorized_triads_collide_on_same_subject_and_site",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3657,7 +3933,10 @@
       "gate_checks": 0,
       "ledger_sha256": "a34319f1e52f6b7ae9fcc6504b9e34f2c1c2256ec9742e27b7cd066b4405e86a",
       "run_id": "run",
-      "test": "tests/scenario/test_scope_narrowing.py::test_scope_only_narrowing_matches_rag_and_stales_only_removed_site"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_scope_narrowing.py::test_scope_only_narrowing_matches_rag_and_stales_only_removed_site",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3666,7 +3945,10 @@
       "gate_checks": 1,
       "ledger_sha256": "86d3aeb0431d0d568fb6e423f35de9dba13e441627eccfc89179e74b2360129c",
       "run_id": "toy",
-      "test": "tests/scenario/test_standing_analysis.py::test_standing_description_uses_frozen_prior_state_and_keeps_unknowns[announced]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_standing_analysis.py::test_standing_description_uses_frozen_prior_state_and_keeps_unknowns[announced]",
+      "text_input_refusals": 1
     },
     {
       "agreement": true,
@@ -3675,7 +3957,10 @@
       "gate_checks": 1,
       "ledger_sha256": "882754d481383f5459b2662c947996a3924461cfcc01f65eeed8bfeaa6cc149b",
       "run_id": "toy",
-      "test": "tests/scenario/test_standing_analysis.py::test_standing_description_uses_frozen_prior_state_and_keeps_unknowns[hidden]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_standing_analysis.py::test_standing_description_uses_frozen_prior_state_and_keeps_unknowns[hidden]",
+      "text_input_refusals": 1
     },
     {
       "agreement": true,
@@ -3684,7 +3969,10 @@
       "gate_checks": 0,
       "ledger_sha256": "6c274763754417d504aa3e07b69da361e9dcfbed7d367d3ae4f079a0b4c2b8ea",
       "run_id": "toy",
-      "test": "tests/scenario/test_standing_analysis.py::test_standing_description_rejects_stale_projection_and_does_not_invent_exposure"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_standing_analysis.py::test_standing_description_rejects_stale_projection_and_does_not_invent_exposure",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3693,7 +3981,10 @@
       "gate_checks": 0,
       "ledger_sha256": "3063cd2baf719ee65fcb1265a72da62921d2340867823eacfb69ca8c57eb2988",
       "run_id": "toy",
-      "test": "tests/scenario/test_standing_analysis.py::test_standing_description_cli_reads_artifacts_without_modifying_them"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_standing_analysis.py::test_standing_description_cli_reads_artifacts_without_modifying_them",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3702,7 +3993,10 @@
       "gate_checks": 0,
       "ledger_sha256": "3063cd2baf719ee65fcb1265a72da62921d2340867823eacfb69ca8c57eb2988",
       "run_id": "toy",
-      "test": "tests/scenario/test_standing_analysis.py::test_standing_description_rejects_changed_attempt_prefix[source_count-999]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_standing_analysis.py::test_standing_description_rejects_changed_attempt_prefix[source_count-999]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3711,7 +4005,10 @@
       "gate_checks": 0,
       "ledger_sha256": "3063cd2baf719ee65fcb1265a72da62921d2340867823eacfb69ca8c57eb2988",
       "run_id": "toy",
-      "test": "tests/scenario/test_standing_analysis.py::test_standing_description_rejects_changed_attempt_prefix[source_hash-wrong]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_standing_analysis.py::test_standing_description_rejects_changed_attempt_prefix[source_hash-wrong]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3720,7 +4017,10 @@
       "gate_checks": 0,
       "ledger_sha256": "c5c7f87c5d7e5c6282f1eab01b15b33eec473c4b002ceba2c8dd888502de480c",
       "run_id": "toy",
-      "test": "tests/scenario/test_standing_analysis.py::test_standing_description_does_not_assign_predecessor_exposure_to_successor"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_standing_analysis.py::test_standing_description_does_not_assign_predecessor_exposure_to_successor",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3729,7 +4029,10 @@
       "gate_checks": 14,
       "ledger_sha256": "11d40f42a90d6f2c8225579c9d484b46e7a3b5d4992940c83f9c41b39300ee22",
       "run_id": "scripted-soc",
-      "test": "tests/scenario/test_timeline.py::test_timeline_scripted_toy_golden_round_trip_and_read_only"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_timeline.py::test_timeline_scripted_toy_golden_round_trip_and_read_only",
+      "text_input_refusals": 11
     },
     {
       "agreement": true,
@@ -3738,7 +4041,10 @@
       "gate_checks": 1,
       "ledger_sha256": "79211958517170d8b91a5bfe6adb6eaa016bd0cb5e494658edd3d6c06ab79e55",
       "run_id": "case",
-      "test": "tests/scenario/test_timeline.py::test_timeline_cell_status_follows_recorded_build_history[evidence-statuses0-stale0]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_timeline.py::test_timeline_cell_status_follows_recorded_build_history[evidence-statuses0-stale0]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3747,7 +4053,10 @@
       "gate_checks": 1,
       "ledger_sha256": "9ad1b6a8d09ad7953625620c76b87d6ef0230a303c2f95e8df2257084d492233",
       "run_id": "case",
-      "test": "tests/scenario/test_timeline.py::test_timeline_cell_status_follows_recorded_build_history[rendering-statuses1-stale1]"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_timeline.py::test_timeline_cell_status_follows_recorded_build_history[rendering-statuses1-stale1]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3756,7 +4065,10 @@
       "gate_checks": 2,
       "ledger_sha256": "73e223b03e660ec0ebb7a21ec118b5335dbc56b24114ed349f5f42ffd804d881",
       "run_id": "case",
-      "test": "tests/scenario/test_timeline.py::test_timeline_cell_status_follows_recorded_build_history[blocked-statuses2-stale2]"
+      "stale_gate_checks": 1,
+      "structurally_blocked_gate_checks": 1,
+      "test": "tests/scenario/test_timeline.py::test_timeline_cell_status_follows_recorded_build_history[blocked-statuses2-stale2]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3765,7 +4077,10 @@
       "gate_checks": 3,
       "ledger_sha256": "319b472bfa3328be8b1b318d6c62287e6b029f37fe69bdf54c90d10cf5d00eb8",
       "run_id": "case",
-      "test": "tests/scenario/test_timeline.py::test_timeline_cell_status_follows_recorded_build_history[repaired-statuses3-stale3]"
+      "stale_gate_checks": 1,
+      "structurally_blocked_gate_checks": 1,
+      "test": "tests/scenario/test_timeline.py::test_timeline_cell_status_follows_recorded_build_history[repaired-statuses3-stale3]",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3774,7 +4089,10 @@
       "gate_checks": 0,
       "ledger_sha256": "61c1c64f1c554a562a1a1410a1ae9b31ea72cfd16f60c4aa65a0dfb236ba2e01",
       "run_id": "case",
-      "test": "tests/scenario/test_timeline.py::test_timeline_empty_and_unsafe_output_paths"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_timeline.py::test_timeline_empty_and_unsafe_output_paths",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3783,7 +4101,10 @@
       "gate_checks": 0,
       "ledger_sha256": "3063cd2baf719ee65fcb1265a72da62921d2340867823eacfb69ca8c57eb2988",
       "run_id": "toy",
-      "test": "tests/scenario/test_weighted_agreement.py::test_unweighted_resolution_trace_keeps_legacy_evidence_defaults"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_weighted_agreement.py::test_unweighted_resolution_trace_keeps_legacy_evidence_defaults",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3792,7 +4113,10 @@
       "gate_checks": 0,
       "ledger_sha256": "ffd02b097c588ef5316ce3df7a6ae5b172ced65721037053d65fb58b74b8e8f7",
       "run_id": "toy",
-      "test": "tests/scenario/test_weighted_agreement.py::test_weighted_ruling_recomputes_the_result_against_trusted_weights"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/scenario/test_weighted_agreement.py::test_weighted_ruling_recomputes_the_result_against_trusted_weights",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3801,7 +4125,10 @@
       "gate_checks": 0,
       "ledger_sha256": "9e4d0a311031b36bd3f4850d5ce64c99a52f21dcf3ed7bd1d60940945fd737a3",
       "run_id": "toy",
-      "test": "tests/unit/test_ledger.py::test_rulings_conflict_by_subject_and_site_within_the_operation"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/unit/test_ledger.py::test_rulings_conflict_by_subject_and_site_within_the_operation",
+      "text_input_refusals": 0
     },
     {
       "agreement": true,
@@ -3810,24 +4137,44 @@
       "gate_checks": 0,
       "ledger_sha256": "4fd87b410c5b4a254590c7e697302028d1d64438e14a7768ad1e58eef0713cb6",
       "run_id": "toy",
-      "test": "tests/unit/test_ledger.py::test_episode_citations_are_checked_inside_write"
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "test": "tests/unit/test_ledger.py::test_episode_citations_are_checked_inside_write",
+      "text_input_refusals": 0
     }
   ],
   "source": "Existing scenario-suite captures; scripted, not live model runs",
+  "source_groups": [
+    {
+      "gate_agreements": 572,
+      "gate_checks": 572,
+      "runs": 99,
+      "source": "scripted existing-suite captures",
+      "stale_gate_checks": 8,
+      "structurally_blocked_gate_checks": 13,
+      "text_input_refusals": 347
+    }
+  ],
   "totals": [
     {
       "authority_set": false,
       "builds": 0,
       "gate_agreements": 0,
       "gate_checks": 0,
-      "runs": 4
+      "runs": 4,
+      "stale_gate_checks": 0,
+      "structurally_blocked_gate_checks": 0,
+      "text_input_refusals": 0
     },
     {
       "authority_set": true,
       "builds": 230,
       "gate_agreements": 572,
       "gate_checks": 572,
-      "runs": 95
+      "runs": 95,
+      "stale_gate_checks": 8,
+      "structurally_blocked_gate_checks": 13,
+      "text_input_refusals": 347
     }
   ]
 }

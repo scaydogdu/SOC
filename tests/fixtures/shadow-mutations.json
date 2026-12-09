@@ -1,0 +1,62 @@
+[
+  {
+    "name": "revocation",
+    "query": "shadow-refresh.rq",
+    "before": "?state = \"revoked\"",
+    "after": "1=0"
+  },
+  {
+    "name": "strength-change",
+    "query": "shadow-refresh.rq",
+    "before": "?us != ?ns",
+    "after": "1=0"
+  },
+  {
+    "name": "overturn-branch",
+    "query": "shadow-stale.rq",
+    "before": "?used soc:overturnedAt ?overturned . FILTER(?overturned < ?time)",
+    "after": "?used soc:overturnedAt ?overturned . FILTER(1=0)"
+  },
+  {
+    "name": "overturn-order",
+    "query": "shadow-stale.rq",
+    "before": "?overturned < ?time",
+    "after": "?overturned > ?time"
+  },
+  {
+    "name": "removed-sentences",
+    "query": "shadow-refresh.rq",
+    "before": "(?hasSites && EXISTS {",
+    "after": "(?hasSites && 1=0 && EXISTS {"
+  },
+  {
+    "name": "removed-scope",
+    "query": "shadow-refresh.rq",
+    "before": "!?hasSites && EXISTS {",
+    "after": "!?hasSites && 1=0 && EXISTS {"
+  },
+  {
+    "name": "authority-required",
+    "query": "shadow-stale.rq",
+    "before": "?run a soc:Run; soc:authoritySet true .",
+    "after": "?run a soc:Run ."
+  },
+  {
+    "name": "provisional-limit",
+    "query": "shadow-blocks.rq",
+    "before": "> 3",
+    "after": "> 4"
+  },
+  {
+    "name": "normative-provisional",
+    "query": "shadow-blocks.rq",
+    "before": "soc:decisionKind \"normative\"",
+    "after": "soc:decisionKind \"disabled-by-mutation\""
+  },
+  {
+    "name": "held-blocks",
+    "query": "shadow-acceptance.rq",
+    "before": "\"block\", \"held\", \"unverified\"",
+    "after": "\"block\", \"unverified\""
+  }
+]

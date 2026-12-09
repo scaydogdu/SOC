@@ -18,30 +18,33 @@ def query(ds, name):
     return ds.query((QUERIES / name).read_text())
 
 
-def recompute(dataset, *, refresh_query=None):
+def recompute(dataset, *, refresh_query=None, query_overrides=None):
     """The copied input dataset contains no recorded answers or stale marks."""
+    overrides = dict(query_overrides or {})
+    if refresh_query is not None:
+        overrides["shadow-refresh.rq"] = refresh_query
     ds = shadow_dataset(dataset)
+
+    def execute(name):
+        return ds.query(overrides[name]) if name in overrides else query(ds, name)
+
     inferred = ds.graph(SHADOW)
-    refresh = (
-        ds.query(refresh_query)
-        if refresh_query is not None
-        else query(ds, "shadow-refresh.rq")
-    )
+    refresh = execute("shadow-refresh.rq")
     for row in refresh:
         inferred.add((row.build, S.refreshBy, row.new))
-    for row in query(ds, "shadow-overturned.rq"):
+    for row in execute("shadow-overturned.rq"):
         inferred.add((row.old, S.overturnedAt, row.sequence))
-    for row in query(ds, "shadow-stale.rq"):
+    for row in execute("shadow-stale.rq"):
         inferred.add((row.gate, S.shadowStale, Literal(True)))
-    for row in query(ds, "shadow-current.rq"):
+    for row in execute("shadow-current.rq"):
         inferred.add((row.gate, S.currentOnlyStale, Literal(True)))
     structural = {}
-    for row in query(ds, "shadow-blocks.rq"):
+    for row in execute("shadow-blocks.rq"):
         cid = str(row.commitment) if row.commitment is not None else ""
         structural.setdefault(str(row.gate), set()).add((str(row.rule), cid, "block"))
         inferred.add((row.gate, S.shadowBlocked, Literal(True)))
     results = {}
-    for row in query(ds, "shadow-acceptance.rq"):
+    for row in execute("shadow-acceptance.rq"):
         results[str(row.gate)] = {
             "stale": (row.gate, S.shadowStale, Literal(True)) in inferred,
             "current_only_stale": (row.gate, S.currentOnlyStale, Literal(True))
@@ -86,14 +89,31 @@ def code_answers(archive):
                 "chunk": event.chunk_id,
                 "build": build.build_number,
                 "sequence": event.seq,
+                "text_refusal": any(
+                    not is_structural(f.model_dump(mode="json"))
+                    and f.outcome in {"block", "held", "unverified"}
+                    for f in recorded.findings
+                ),
             }
         state._apply(event)
     return results
 
 
-def compare(archive, dataset=None, *, refresh_query=None):
+def occupancy(rows):
+    """Overlapping populations, counted directly from the code oracle."""
+    return {
+        "gate_checks": len(rows),
+        "stale_gate_checks": sum(bool(r["stale"]) for r in rows),
+        "structurally_blocked_gate_checks": sum(bool(r["structural"]) for r in rows),
+        "text_input_refusals": sum(bool(r["text_refusal"]) for r in rows),
+    }
+
+
+def compare(archive, dataset=None, *, refresh_query=None, query_overrides=None):
     dataset = export(archive) if dataset is None else dataset
-    sparql = recompute(dataset, refresh_query=refresh_query)
+    sparql = recompute(
+        dataset, refresh_query=refresh_query, query_overrides=query_overrides
+    )
     code = code_answers(archive)
     rows = []
     for event, target in code.items():

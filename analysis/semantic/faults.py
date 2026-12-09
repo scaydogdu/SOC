@@ -46,6 +46,36 @@ CATALOGUE = (
     "remove-authority-binding",
 )
 
+RDF_ONLY = frozenset(
+    {
+        "overlapping-version-interval",
+        "gapped-version-interval",
+        "revision-cycle",
+        "revision-branch",
+        "overlapping-executor-epochs",
+        "remove-authority-binding",
+    }
+)
+
+
+def representation(name):
+    return "RDF export only" if name in RDF_ONLY else "ledger and RDF"
+
+
+def summary(rows):
+    return [
+        {
+            "representation": group,
+            "faults": sum(r["representation"] == group for r in rows),
+            "tested": sum(r["representation"] == group and r["tested"] for r in rows),
+            "caught_by_any": sum(
+                r["representation"] == group and r.get("caught_by_any", False)
+                for r in rows
+            ),
+        }
+        for group in ("ledger and RDF", "RDF export only")
+    ]
+
 
 def change_property(ds, subject, predicate, value):
     for graph in ds.graphs():
@@ -428,6 +458,7 @@ def matrix(archives):
             rows.append(
                 {
                     "fault": name,
+                    "representation": representation(name),
                     "tested": False,
                     "layers": {},
                     "reason": "No applicable source in this corpus",
@@ -492,6 +523,7 @@ def matrix(archives):
         rows.append(
             {
                 "fault": name,
+                "representation": representation(name),
                 "tested": True,
                 "baseline": original,
                 "source": archive.run_id,

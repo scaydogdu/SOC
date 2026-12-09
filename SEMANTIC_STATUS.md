@@ -4,6 +4,116 @@ Can requested implementation of the 4 December semantic-layer design on
 5 December. That request authorizes approach B despite the source document's
 retained "draft" header. The design document is preserved unchanged.
 
+## Review F1/F2/F4/F5 hand-back — 9 December 2026
+
+Applied approved `CODEX_BRIEF_REVIEW_FIXES.md` sections 2–4 before freeze. No
+runtime rule, experiment arm, registered measure, spend setting, ontology term or
+provider call changed. Claude's 9 December review records a successful visual
+review of the original audit page on 5 December, closing that prior dependency.
+The new presentation has automated checks; no additional manual visual review is
+claimed. Can will set the revised freeze date; no freeze acceptance is implied.
+
+### Positive histories and mutation sensitivity
+
+Added four store-API histories, preserving the original seven:
+
+- `revocation`: rendering/rule/strength unchanged, current ruling revoked, then
+  the original build is gated stale and blocked.
+- `strength`: rendering/rule unchanged and strength changes from must to should;
+  the original build is gated stale and blocked.
+- `overturn-sites`: provisional ruling narrows sites while keeping its rendering;
+  the build used a retained site. `_needs_refresh` is false for that build, but
+  the provisional version is globally overturned, making the code gate stale.
+- `overturn-adjacent`: checks the gate before and closest reachable gate after
+  overturn, plus a late old-version build. Both later gates are stale/blocked.
+
+Equal overturn/gate sequence numbers are unreachable: the revision and gate are
+separate, strictly ordered events, with an atomic overturn mark appended between
+transition and gate. The three analysis query comparisons now use strict `<`.
+The old `<=` versus `<` mutation was redundant on every valid ledger; the standing
+catalogue tests the meaningful before/after relation by reversing `<` to `>`.
+No synthetic same-sequence ledger or runtime exception was introduced.
+
+`tests/fixtures/shadow-mutations.json` is the one catalogue for ten mutations:
+revocation, strength, overturn branch, overturn ordering, removed sentences,
+removed scope keys, authority, provisional limit, normative provisional ruling
+and held blocking. Each mutation must have exactly one replacement site and
+produce a disagreement on the scripted histories, or its named test fails. New
+rules must add their own catalogue entry and positive history. Targeted results:
+11 passed (ten mutation cases plus the positive-history/boundary test).
+
+### Occupancy and representation
+
+| Source group | Runs | Builds | Gates agreeing | Stale gates | Structural blocks | Text-input refusals |
+|---|---:|---:|---:|---:|---:|---:|
+| New + original scripted histories | 11 | 31 | 41/41 | 14 | 20 | 1 |
+| Retained existing-suite scripted captures | 99 | 230 | 572/572 | 8 | 13 | 347 |
+
+Counts come directly from `code_answers`, with per-run, authority-group and
+source-group occupancy in the JSON and HTML reports. Populations overlap. The
+suite has 357 total refusals: 347 text-input refusals, 10 structural-only refusals,
+and 3 with both causes. The review's 357 wording counted total refusals; it is not
+the number driven by text input. All 99 retained sources were loaded read-only
+and their current shadow comparisons rechecked without disagreement.
+
+`docs/reference/semantic-corpus-evidence.json` now includes per-source occupancy,
+source groups and separate fault representation counts. The local retained
+corpus HTML/JSON were refreshed too; prior measured CQ/lifecycle timings were
+retained. Scripted reports were regenerated with fresh measured timings.
+
+The regenerated matrix explicitly labels 12 `ledger and RDF` faults and six
+`RDF export only` faults, with separate summary counts. The latter six cannot be
+recorded through the ledger API; SHACL-SPARQL diagnoses their edited RDF export.
+For edits to recorded ledgers, the hash chain detects every such edit and the
+other layers identify broken rules. No graph-only row is credited as a system
+fault caught only by semantics without its representation label.
+
+### Presentation and new tests
+
+`analysis.semantic report` and `corpus` accept `--view presentation`; the default
+remains `audit`. The separate self-contained output is
+`docs/examples/semantic-presentation.html`. It opens with labelled counts and
+occupancy, then CQ2 with SPARQL/Python answers, an input-versus-recomputed stale
+build diagram, the labelled fault matrix, an RQ2 table with no winner implied,
+and text/held/scripted/RDFLib limits. Responsive boxes contain scrolling tables;
+no scripts or resource loads are used. Rendering the same measured JSON twice is
+byte-identical; collecting new benchmarks naturally produces new timings.
+
+New tests include:
+
+- `test_shadow_rule_mutation_catalogue_has_no_survivors` (10 cases)
+- `test_shadow_new_histories_are_positive_cases_and_gate_boundary_is_strict`
+- `test_semantic_report_occupancy_matches_code_oracle_by_source`
+- `test_fault_matrix_labels_and_summarizes_representations_separately`
+- `test_semantic_presentation_is_offline_escaped_ordered_and_repeatable`
+- `test_semantic_presentation_handles_sources_without_stale_builds_or_questions`
+- `test_semantic_cli_presentation_view_preserves_json_and_is_repeatable` (2 cases)
+
+The paired competency/lifecycle/replay/hash test now covers all eleven histories.
+All work remains pre-freeze in hashed paths. After freeze, semantic changes must
+be logged for Can rather than silently applied.
+
+`UV_CACHE_DIR=/private/tmp/soc-uv-cache ./scripts/check` exited 0:
+
+```text
+Private-content leak check passed.
+All checks passed!
+186 files already formatted
+Success: no issues found in 74 source files
+Contracts: 1 kept, 0 broken.
+666 passed, 3 deselected in 273.53s (0:04:33)
+TOTAL 6700 statements, 114 missed, 2306 branches, 120 partial, 97% coverage
+semantic_analysis: 593/626 branches (94.7%)
+episode: 88/94 branches (93.6%)
+ledger: 373/406 branches (91.9%)
+```
+
+All configured floors and `git diff --check` passed. The three live tests were
+not run. No provider call, paid operation, spend mutation or freeze manifest was
+made. The untracked cooperation draft and any sign-in image remain excluded.
+
+
+
 ## Implementation
 
 `analysis/semantic/` provides `export`, `query`, `report`, `corpus`, `fixtures`

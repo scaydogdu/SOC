@@ -6,7 +6,7 @@ SELECT DISTINCT ?gate ?rule ?commitment WHERE {
 ?gate a soc:GateContext; soc:sequence ?time; soc:build ?build .
 
  ?gate soc:shadowStale true .
- BIND(IF(EXISTS { ?build prov:used ?u . ?u soc:overturnedAt ?overturned . FILTER(?overturned <= ?time) }, "provisional", "impact") AS ?rule)
+ BIND(IF(EXISTS { ?build prov:used ?u . ?u soc:overturnedAt ?overturned . FILTER(?overturned < ?time) }, "provisional", "impact") AS ?rule)
 } UNION {
 ?gate a soc:GateContext; soc:sequence ?time; soc:build ?build .
  ?build prov:used ?used . ?used soc:state "provisional"; soc:commitment ?id .

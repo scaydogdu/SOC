@@ -39,6 +39,10 @@ def generate(root: Path):
         "normative",
         "provisional",
         "unresolved",
+        "revocation",
+        "strength",
+        "overturn-sites",
+        "overturn-adjacent",
     ):
         run = root / name
         run.mkdir(exist_ok=True)
@@ -49,7 +53,13 @@ def generate(root: Path):
             if name == "no-authority"
             else OperationAuthority(operation="toy", principal="client")
         )
-        triad = name in {"normative", "provisional", "unresolved"}
+        triad = name in {
+            "normative",
+            "provisional",
+            "unresolved",
+            "overturn-sites",
+            "overturn-adjacent",
+        }
         actor = WORKER if triad else CLIENT
         with open_run_ledger(TOY, run / "ledger.sqlite", name, authority=authority) as (
             episode,
@@ -152,7 +162,31 @@ def generate(root: Path):
                     WORKER, {chunk: numbers[chunk]}, evaluate=lambda *_: findings
                 )
 
-            if triad:
+            if name in {"overturn-sites", "overturn-adjacent"}:
+                build("chunk-1", site="9999-1-s01")
+                gate("chunk-1")
+                new = ruling.model_copy(
+                    update={
+                        "state": "amended",
+                        "consistency": "QUORUM",
+                        "sentence_ids": ["9999-1-s01"],
+                        "evidence": [*ruling.evidence, "source:9999-2-s01"],
+                    }
+                )
+                revision = ledger.transition(
+                    "Revised",
+                    actor,
+                    "D1",
+                    1,
+                    new,
+                    "narrow provisional sites",
+                    **approve(new),
+                )
+                gate("chunk-1")  # Closest reachable gate after the atomic transition.
+                if name == "overturn-adjacent":
+                    build("chunk-1", snapshot=observed, site="9999-1-s01")
+                    gate("chunk-1")
+            elif triad:
                 for i in range(1, 5):
                     build(f"chunk-{i}")
                     gate(f"chunk-{i}")
@@ -203,6 +237,10 @@ def generate(root: Path):
                     )
                     build(chunk, site=sid)
                     new = ruling.model_copy(update={"scope": ["access token"]})
+                elif name == "revocation":
+                    new = ruling.model_copy(update={"state": "revoked"})
+                elif name == "strength":
+                    new = ruling.model_copy(update={"strength": "should"})
                 else:
                     new = ruling.model_copy(update={"rendering": "erişim belirteci"})
                 executor[0] = WORKER.model_copy(update={"model": "model-small"})
@@ -215,7 +253,13 @@ def generate(root: Path):
                     ),
                 )
                 second = ledger.transition(
-                    "Revised", actor, "D1", 1, new, "revise", **approve(new)
+                    "Revoked" if name == "revocation" else "Revised",
+                    actor,
+                    "D1",
+                    1,
+                    new,
+                    "revise",
+                    **approve(new),
                 )
                 for chunk in list(numbers):
                     gate(chunk)

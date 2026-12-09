@@ -81,7 +81,7 @@ def test_semantic_export_is_golden_deterministic_parseable_and_read_only(
     assert not list(parsed.graph(creation).objects(old, S.validUntil))
 
 
-@pytest.mark.parametrize("index", range(7))
+@pytest.mark.parametrize("index", range(11))
 def test_semantic_competency_pairs_and_shadow_gate_match_scripted_histories(
     semantic_archives, index
 ):
@@ -278,7 +278,14 @@ def test_semantic_cli_exports_queries_reports_and_protects_inputs(
     assert (tmp_path / "ontology.html").is_file()
     call("fixtures", "--out", tmp_path / "generated")
     capsys.readouterr()
-    metadata = {"runs": [], "totals": [], "faults": [], "all_agree": True}
+    metadata = {
+        "runs": [],
+        "totals": [],
+        "source_groups": [],
+        "faults": [],
+        "fault_summary": [],
+        "all_agree": True,
+    }
     monkeypatch.setattr(cli, "corpus", lambda *args, **kwargs: metadata)
     call(
         "report",
@@ -851,3 +858,219 @@ line two""" .''',
         with pytest.raises(ValueError, match="Bare literal FILTER"):
             run(literal_filter)
     assert digest(dataset) == before
+
+
+@pytest.mark.parametrize(
+    "mutation",
+    json.loads(Path("tests/fixtures/shadow-mutations.json").read_text()),
+    ids=lambda row: row["name"],
+)
+def test_shadow_rule_mutation_catalogue_has_no_survivors(semantic_archives, mutation):
+    original = (QUERIES / mutation["query"]).read_text()
+    assert original.count(mutation["before"]) == 1, mutation["name"]
+    mutated = original.replace(mutation["before"], mutation["after"])
+    disagreements = []
+    for archive in semantic_archives:
+        differences = [
+            r
+            for r in compare(archive, query_overrides={mutation["query"]: mutated})
+            if not r["agreement"]
+        ]
+        if differences:
+            disagreements.append(archive.run_id)
+            break
+    assert disagreements, "Surviving shadow mutation: " + mutation["name"]
+
+
+def test_shadow_new_histories_are_positive_cases_and_gate_boundary_is_strict(
+    semantic_archives,
+):
+    from analysis.semantic.shadow import code_answers
+    from soc.ledger.store import _needs_refresh
+
+    by_name = {a.run_id: a for a in semantic_archives}
+    for name in ("revocation", "strength", "overturn-sites", "overturn-adjacent"):
+        archive = by_name[name]
+        answers = list(code_answers(archive).values())
+        assert not answers[0]["stale"] and answers[0]["accepted"]
+        assert any(row["stale"] and not row["accepted"] for row in answers[1:]), name
+        if name.startswith("overturn"):
+            changes = [e for e in archive.events if e.new_version is not None]
+            from soc.ledger.models import VersionChange
+
+            old, new = [
+                VersionChange.model_validate(e.payload["data"]).version for e in changes
+            ]
+            builds = [e for e in archive.events if e.type == "ChunkBuilt"]
+            from soc.ledger.models import ChunkBuilt
+
+            build = ChunkBuilt.model_validate(builds[0].payload["data"])
+            assert old.rendering == new.rendering
+            assert not _needs_refresh(
+                old,
+                new,
+                build.use_sites,
+                {s.id: s.scope_keys for s in archive.episode.source},
+            )
+            revision = changes[1].seq
+            assert answers[0]["sequence"] < revision < answers[1]["sequence"]
+            assert any(
+                e.type == "StaleMarked" and revision < e.seq < answers[1]["sequence"]
+                for e in archive.events
+            )
+            assert len({e.seq for e in archive.events}) == len(archive.events)
+
+
+@pytest.fixture(scope="module")
+def presentation_evidence(semantic_archives, semantic_fault_matrix):
+    from analysis.semantic.faults import summary
+
+    result = corpus(semantic_archives, repeats=1, faults=False)
+    result["faults"] = semantic_fault_matrix
+    result["fault_summary"] = summary(semantic_fault_matrix)
+    return result
+
+
+def test_semantic_report_occupancy_matches_code_oracle_by_source(
+    presentation_evidence, semantic_archives
+):
+    from analysis.semantic.shadow import code_answers, occupancy
+
+    result = presentation_evidence
+    for archive, run in zip(semantic_archives, result["runs"], strict=True):
+        expected = occupancy(list(code_answers(archive).values()))
+        assert {key: run[key] for key in expected} == expected
+    expected = occupancy(
+        [row for a in semantic_archives for row in code_answers(a).values()]
+    )
+    group = result["source_groups"][0]
+    assert {key: group[key] for key in expected} == expected
+    assert group["gate_agreements"] == expected["gate_checks"]
+    assert expected["stale_gate_checks"] > 0
+    assert expected["structurally_blocked_gate_checks"] > 0
+    assert expected["text_input_refusals"] > 0
+    for total in result["totals"]:
+        selected = [
+            row
+            for a in semantic_archives
+            if (a.authority is not None) == total["authority_set"]
+            for row in code_answers(a).values()
+        ]
+        counts = occupancy(selected)
+        assert {key: total[key] for key in counts} == counts
+
+
+def test_fault_matrix_labels_and_summarizes_representations_separately(
+    presentation_evidence,
+):
+    from analysis.semantic.faults import RDF_ONLY, summary
+    from analysis.semantic.report import fault_html
+
+    rows = presentation_evidence["faults"]
+    assert len(RDF_ONLY) == 6
+    for row in rows:
+        assert row["representation"] == (
+            "RDF export only" if row["fault"] in RDF_ONLY else "ledger and RDF"
+        )
+        if (
+            row["representation"] == "ledger and RDF"
+            and row["baseline"]["hash_chain"]["passed"]
+        ):
+            assert row["layers"]["hash_chain"]["caught"] is True
+    assert [r["faults"] for r in summary(rows)] == [12, 6]
+    rendered = fault_html(rows)
+    assert "<th>Representation</th>" in rendered
+    assert "the ledger cannot record them" in rendered
+    assert "hash chain detects every such edit" in rendered
+
+
+def test_semantic_presentation_is_offline_escaped_ordered_and_repeatable(
+    presentation_evidence,
+):
+    from copy import deepcopy
+    from html.parser import HTMLParser
+
+    from analysis.semantic.report import presentation
+
+    result = deepcopy(presentation_evidence)
+    result["runs"][0]["questions"][1]["python"].append(
+        {"canary": '<script src="https://example.invalid/x"></script>'}
+    )
+    first = presentation(result)
+    assert first == presentation(result)
+    sections = (
+        "headline",
+        "worked-question",
+        "shadow-picture",
+        "fault-matrix",
+        "rq2",
+        "limits",
+    )
+    positions = [first.index(f'id="{section}"') for section in sections]
+    assert positions == sorted(positions)
+    assert "&lt;script" in first and "<script" not in first
+    assert 'class="scroll"' in first and "@media(max-width:760px)" in first
+    assert 'role="group"' in first
+    assert f"{len(result['runs'])} sources" in first
+    assert f"{sum(r['builds'] for r in result['runs'])} builds" in first
+    assert f"{sum(r['gate_checks'] for r in result['runs'])} gate checks" in first
+    assert "Scripted sources are not pilot observations" in first
+    assert "RDFLib" in first and "held mapping itself is input" in first
+
+    class Offline(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            assert tag not in {"script", "link", "iframe", "img"}
+            assert not ({"src", "href", "action", "srcset"} & dict(attrs).keys())
+
+    Offline().feed(first)
+    assert "url(" not in first and "@import" not in first
+
+
+def test_semantic_presentation_handles_sources_without_stale_builds_or_questions(
+    presentation_evidence,
+):
+    from copy import deepcopy
+
+    from analysis.semantic.report import presentation
+
+    result = deepcopy(presentation_evidence)
+    for run in result["runs"]:
+        run["shadow_example"] = None
+        run["questions"] = []
+    assert "No stale build exists" in presentation(result)
+    assert "0 sources" in presentation(corpus([], repeats=1, faults=False))
+
+
+@pytest.mark.parametrize("command", ["report", "corpus"])
+def test_semantic_cli_presentation_view_preserves_json_and_is_repeatable(
+    semantic_archives, presentation_evidence, tmp_path, monkeypatch, command
+):
+    from analysis.semantic.__main__ import main
+    from analysis.semantic.report import presentation
+
+    archive = semantic_archives[0]
+    monkeypatch.setattr(
+        "analysis.semantic.__main__.corpus", lambda *a, **k: presentation_evidence
+    )
+    output = tmp_path / f"{command}.html"
+    args = (
+        ["semantic", command, str(archive.run_dir), str(archive.episode_dir)]
+        if command == "report"
+        else [
+            "semantic",
+            "corpus",
+            str(archive.run_dir),
+            "--episode",
+            str(archive.episode_dir),
+        ]
+    )
+    monkeypatch.setattr(
+        "sys.argv", [*args, "--out", str(output), "--view", "presentation"]
+    )
+    main()
+    before = output.read_bytes()
+    main()
+    assert output.read_bytes() == before == presentation(presentation_evidence).encode()
+    assert json.loads(output.with_suffix(".json").read_text()) == json.loads(
+        json.dumps(presentation_evidence)
+    )

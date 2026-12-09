@@ -1,7 +1,7 @@
-<urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f> {
+<urn:soc:event:00000000-0000-0000-0000-000000000001> {
   <urn:soc:agent:client> <https://w3id.org/soc-testbed#role> "principal" .
-  <urn:soc:association:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/client/human> .
-  <urn:soc:association:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:principal> .
+  <urn:soc:association:00000000-0000-0000-0000-000000000001> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/client/human> .
+  <urn:soc:association:00000000-0000-0000-0000-000000000001> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:principal> .
   <urn:soc:commitment:D1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#Commitment> .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#authorityClass> "principal" .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#creditor> <urn:soc:agent:reader> .
@@ -10,34 +10,31 @@
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#decisionKind> "term" .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#operation> <urn:soc:operation:toy> .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#owner> <urn:soc:agent:client> .
-  <urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
-  <urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#Tombstoned> .
-  <urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f> .
-  <urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:client> .
-  <urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f> <https://w3id.org/soc-testbed#commitmentId> "D1" .
-  <urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f> <https://w3id.org/soc-testbed#eventType> "Tombstoned" .
-  <urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
-  <urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f> <https://w3id.org/soc-testbed#scope> "access token" .
-  <urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f> <https://w3id.org/soc-testbed#sequence> "7"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f> <https://w3id.org/soc-testbed#useSite> "9999-1-s01" .
-  <urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f> <https://w3id.org/soc-testbed#useSite> "9999-1-s03" .
-  <urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f> <https://w3id.org/soc-testbed#useSite> "9999-2-s01" .
-  <urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f> <https://w3id.org/soc-testbed#useSite> "9999-2-s03" .
-  <urn:soc:event:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f> <https://w3id.org/soc-testbed#version> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:node:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f/cb0> <https://w3id.org/soc-testbed#kind> "term" .
-  <urn:soc:node:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f/cb0> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
-  <urn:soc:node:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
-  <urn:soc:node:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseId> "B1" .
-  <urn:soc:node:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
-  <urn:soc:node:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:node:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
-  <urn:soc:node:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#text> "access token" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#Ratification> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000001> <http://www.w3.org/ns/prov#generated> <urn:soc:version:D1/1> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000001> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:00000000-0000-0000-0000-000000000001> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000001> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:client> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000001> <https://w3id.org/soc-testbed#consistency> "SERIAL" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000001> <https://w3id.org/soc-testbed#eventType> "Ratified" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000001> <https://w3id.org/soc-testbed#evidence> "brief:B1" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000001> <https://w3id.org/soc-testbed#evidence> "source:9999-1-s01" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000001> <https://w3id.org/soc-testbed#ratifier> <urn:soc:agent:client> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000001> <https://w3id.org/soc-testbed#sequence> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:node:00000000-0000-0000-0000-000000000001/cb0> <https://w3id.org/soc-testbed#kind> "term" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000001/cb0> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000001/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
+  <urn:soc:node:00000000-0000-0000-0000-000000000001/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseId> "B1" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000001/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
+  <urn:soc:node:00000000-0000-0000-0000-000000000001/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:node:00000000-0000-0000-0000-000000000001/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000001/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#text> "access token" .
   <urn:soc:version:D1/1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#CommitmentVersion> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#antecedent> "access token" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#approver> <urn:soc:agent:client> .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f/cb0> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:00000000-0000-0000-0000-000000000001/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:00000000-0000-0000-0000-000000000001/cb0> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#commitment> <urn:soc:commitment:D1> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#consequent> "erişim jetonu" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#consistency> "SERIAL" .
@@ -48,7 +45,7 @@
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#rationale> "Scripted semantic audit fixture" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#scope> "access token" .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:0c3a8cef-b7ba-46fa-b582-89a0c903fa9f/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:00000000-0000-0000-0000-000000000001/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#state> "ratified" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#strength> "must" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#useSite> "9999-1-s01" .
@@ -58,10 +55,10 @@
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#validFrom> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#version> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
 }
-<urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> {
+<urn:soc:event:00000000-0000-0000-0000-000000000002> {
   <urn:soc:agent:worker> <https://w3id.org/soc-testbed#role> "worker" .
-  <urn:soc:association:15412650-d747-481e-b884-61cd9450f49e> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/worker/model-small> .
-  <urn:soc:association:15412650-d747-481e-b884-61cd9450f49e> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:worker> .
+  <urn:soc:association:00000000-0000-0000-0000-000000000002> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/worker/model-a> .
+  <urn:soc:association:00000000-0000-0000-0000-000000000002> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:worker> .
   <urn:soc:commitment:D1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#Commitment> .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#authorityClass> "principal" .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#creditor> <urn:soc:agent:reader> .
@@ -70,80 +67,78 @@
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#decisionKind> "term" .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#operation> <urn:soc:operation:toy> .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#owner> <urn:soc:agent:client> .
-  <urn:soc:decision:15412650-d747-481e-b884-61cd9450f49e/D1> <https://w3id.org/soc-testbed#commitmentId> "D1" .
-  <urn:soc:decision:15412650-d747-481e-b884-61cd9450f49e/D1> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#ChunkBuild> .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:15412650-d747-481e-b884-61cd9450f49e> .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <http://www.w3.org/ns/prov#used> <urn:soc:version:D1/3> .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <https://w3id.org/soc-testbed#buildNumber> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <https://w3id.org/soc-testbed#decision> <urn:soc:decision:15412650-d747-481e-b884-61cd9450f49e/D1> .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <https://w3id.org/soc-testbed#eventType> "ChunkBuilt" .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <https://w3id.org/soc-testbed#ledgerSnapshot> "10"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <https://w3id.org/soc-testbed#outputRef> "chunk-1-3.json" .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <https://w3id.org/soc-testbed#sequence> "15"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:node:15412650-d747-481e-b884-61cd9450f49e/cb0> <https://w3id.org/soc-testbed#kind> "term" .
-  <urn:soc:node:15412650-d747-481e-b884-61cd9450f49e/cb0> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
-  <urn:soc:node:15412650-d747-481e-b884-61cd9450f49e/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
-  <urn:soc:node:15412650-d747-481e-b884-61cd9450f49e/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseId> "B1" .
-  <urn:soc:node:15412650-d747-481e-b884-61cd9450f49e/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
-  <urn:soc:node:15412650-d747-481e-b884-61cd9450f49e/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:node:15412650-d747-481e-b884-61cd9450f49e/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
-  <urn:soc:node:15412650-d747-481e-b884-61cd9450f49e/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#text> "access token" .
-  <urn:soc:version:D1/3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#CommitmentVersion> .
-  <urn:soc:version:D1/3> <http://www.w3.org/ns/prov#wasRevisionOf> <urn:soc:version:D1/2> .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#antecedent> "access token" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#approver> <urn:soc:agent:client> .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:15412650-d747-481e-b884-61cd9450f49e/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:15412650-d747-481e-b884-61cd9450f49e/cb0> .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#commitment> <urn:soc:commitment:D1> .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#consequent> "erişim jetonu" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#consistency> "SERIAL" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#evidence> "brief:B1" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#evidence> "source:9999-1-s01" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#proposer> <urn:soc:agent:worker> .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#ratifier> <urn:soc:agent:client> .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#rationale> "Scripted semantic audit fixture" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#scope> "access token" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:15412650-d747-481e-b884-61cd9450f49e/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#state> "ratified" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#strength> "must" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#useSite> "9999-1-s01" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#useSite> "9999-1-s03" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#useSite> "9999-2-s01" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#useSite> "9999-2-s03" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#validFrom> "10"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#version> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:decision:00000000-0000-0000-0000-000000000002/D1> <https://w3id.org/soc-testbed#commitmentId> "D1" .
+  <urn:soc:decision:00000000-0000-0000-0000-000000000002/D1> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#ChunkBuild> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:00000000-0000-0000-0000-000000000002> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <http://www.w3.org/ns/prov#used> <urn:soc:version:D1/1> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <https://w3id.org/soc-testbed#buildNumber> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <https://w3id.org/soc-testbed#decision> <urn:soc:decision:00000000-0000-0000-0000-000000000002/D1> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <https://w3id.org/soc-testbed#eventType> "ChunkBuilt" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <https://w3id.org/soc-testbed#ledgerSnapshot> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <https://w3id.org/soc-testbed#outputRef> "chunk-1-1.json" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <https://w3id.org/soc-testbed#sequence> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <https://w3id.org/soc-testbed#use> <urn:soc:use:00000000-0000-0000-0000-000000000002/0> .
+  <urn:soc:node:00000000-0000-0000-0000-000000000002/cb0> <https://w3id.org/soc-testbed#kind> "term" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000002/cb0> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000002/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
+  <urn:soc:node:00000000-0000-0000-0000-000000000002/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseId> "B1" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000002/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
+  <urn:soc:node:00000000-0000-0000-0000-000000000002/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:node:00000000-0000-0000-0000-000000000002/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000002/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#text> "access token" .
+  <urn:soc:use:00000000-0000-0000-0000-000000000002/0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#UseSite> .
+  <urn:soc:use:00000000-0000-0000-0000-000000000002/0> <http://www.w3.org/ns/prov#used> <urn:soc:version:D1/1> .
+  <urn:soc:use:00000000-0000-0000-0000-000000000002/0> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
+  <urn:soc:version:D1/1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#CommitmentVersion> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#antecedent> "access token" .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#approver> <urn:soc:agent:client> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:00000000-0000-0000-0000-000000000002/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:00000000-0000-0000-0000-000000000002/cb0> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#commitment> <urn:soc:commitment:D1> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#consequent> "erişim jetonu" .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#consistency> "SERIAL" .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#evidence> "brief:B1" .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#evidence> "source:9999-1-s01" .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#proposer> <urn:soc:agent:worker> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#ratifier> <urn:soc:agent:client> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#rationale> "Scripted semantic audit fixture" .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#scope> "access token" .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:00000000-0000-0000-0000-000000000002/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#state> "ratified" .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#strength> "must" .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#useSite> "9999-1-s01" .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#useSite> "9999-1-s03" .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#useSite> "9999-2-s01" .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#useSite> "9999-2-s03" .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#validFrom> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#version> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
 }
-<urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> {
+<urn:soc:event:00000000-0000-0000-0000-000000000003> {
   <urn:soc:agent:worker> <https://w3id.org/soc-testbed#role> "worker" .
-  <urn:soc:association:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/worker/model-a> .
-  <urn:soc:association:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:worker> .
-  <urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
-  <urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateContext> .
-  <urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateDecision> .
-  <urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> .
-  <urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <https://w3id.org/soc-testbed#accepted> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-  <urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
-  <urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <https://w3id.org/soc-testbed#build> <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> .
-  <urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
-  <urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <https://w3id.org/soc-testbed#eventType> "GateDecision" .
-  <urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <https://w3id.org/soc-testbed#finding> <urn:soc:finding:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa/0> .
-  <urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <https://w3id.org/soc-testbed#sequence> "12"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:finding:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa/0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateFinding> .
-  <urn:soc:finding:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa/0> <https://w3id.org/soc-testbed#detail> "chunk uses a superseded ruling in the affected scope" .
-  <urn:soc:finding:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa/0> <https://w3id.org/soc-testbed#outcome> "block" .
-  <urn:soc:finding:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa/0> <https://w3id.org/soc-testbed#rule> "impact" .
+  <urn:soc:association:00000000-0000-0000-0000-000000000003> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/worker/model-a> .
+  <urn:soc:association:00000000-0000-0000-0000-000000000003> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000003> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000003> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateContext> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000003> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateDecision> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000003> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000003> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:00000000-0000-0000-0000-000000000003> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000003> <https://w3id.org/soc-testbed#accepted> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000003> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000003> <https://w3id.org/soc-testbed#build> <urn:soc:event:00000000-0000-0000-0000-000000000002> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000003> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000003> <https://w3id.org/soc-testbed#eventType> "GateDecision" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000003> <https://w3id.org/soc-testbed#sequence> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
 }
-<urn:soc:event:2bdb476b-d97e-400c-b52c-1222869e5b31> {
+<urn:soc:event:00000000-0000-0000-0000-000000000004> {
   <urn:soc:agent:worker> <https://w3id.org/soc-testbed#role> "worker" .
-  <urn:soc:association:2bdb476b-d97e-400c-b52c-1222869e5b31> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/worker/model-small> .
-  <urn:soc:association:2bdb476b-d97e-400c-b52c-1222869e5b31> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:worker> .
+  <urn:soc:association:00000000-0000-0000-0000-000000000004> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/worker/model-small> .
+  <urn:soc:association:00000000-0000-0000-0000-000000000004> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:worker> .
   <urn:soc:epoch:history/0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#ExecutorEpoch> .
   <urn:soc:epoch:history/0> <https://w3id.org/soc-testbed#executor> <urn:soc:executor:history/model-a> .
   <urn:soc:epoch:history/0> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
@@ -151,57 +146,21 @@
   <urn:soc:epoch:history/4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#ExecutorEpoch> .
   <urn:soc:epoch:history/4> <https://w3id.org/soc-testbed#executor> <urn:soc:executor:history/model-small> .
   <urn:soc:epoch:history/4> <https://w3id.org/soc-testbed#validFrom> "4"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:2bdb476b-d97e-400c-b52c-1222869e5b31> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
-  <urn:soc:event:2bdb476b-d97e-400c-b52c-1222869e5b31> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:2bdb476b-d97e-400c-b52c-1222869e5b31> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:2bdb476b-d97e-400c-b52c-1222869e5b31> .
-  <urn:soc:event:2bdb476b-d97e-400c-b52c-1222869e5b31> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
-  <urn:soc:event:2bdb476b-d97e-400c-b52c-1222869e5b31> <https://w3id.org/soc-testbed#eventType> "ExecutorRebound" .
-  <urn:soc:event:2bdb476b-d97e-400c-b52c-1222869e5b31> <https://w3id.org/soc-testbed#sequence> "4"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000004> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000004> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000004> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:00000000-0000-0000-0000-000000000004> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000004> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000004> <https://w3id.org/soc-testbed#eventType> "ExecutorRebound" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000004> <https://w3id.org/soc-testbed#sequence> "4"^^<http://www.w3.org/2001/XMLSchema#integer> .
   <urn:soc:executor:history/model-a> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#SoftwareAgent> .
   <urn:soc:executor:history/model-a> <http://www.w3.org/ns/prov#actedOnBehalfOf> <urn:soc:agent:worker> .
   <urn:soc:executor:history/model-small> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#SoftwareAgent> .
   <urn:soc:executor:history/model-small> <http://www.w3.org/ns/prov#actedOnBehalfOf> <urn:soc:agent:worker> .
 }
-<urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> {
-  <urn:soc:agent:worker> <https://w3id.org/soc-testbed#role> "worker" .
-  <urn:soc:association:58ff9a52-098a-47ff-8677-bf800063c70c> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/worker/model-a> .
-  <urn:soc:association:58ff9a52-098a-47ff-8677-bf800063c70c> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:worker> .
-  <urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
-  <urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateContext> .
-  <urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateDecision> .
-  <urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:58ff9a52-098a-47ff-8677-bf800063c70c> .
-  <urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> <https://w3id.org/soc-testbed#accepted> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-  <urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
-  <urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> <https://w3id.org/soc-testbed#build> <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> .
-  <urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
-  <urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> <https://w3id.org/soc-testbed#eventType> "GateDecision" .
-  <urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> <https://w3id.org/soc-testbed#finding> <urn:soc:finding:58ff9a52-098a-47ff-8677-bf800063c70c/0> .
-  <urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> <https://w3id.org/soc-testbed#sequence> "9"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:finding:58ff9a52-098a-47ff-8677-bf800063c70c/0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateFinding> .
-  <urn:soc:finding:58ff9a52-098a-47ff-8677-bf800063c70c/0> <https://w3id.org/soc-testbed#detail> "chunk uses a superseded ruling in the affected scope" .
-  <urn:soc:finding:58ff9a52-098a-47ff-8677-bf800063c70c/0> <https://w3id.org/soc-testbed#outcome> "block" .
-  <urn:soc:finding:58ff9a52-098a-47ff-8677-bf800063c70c/0> <https://w3id.org/soc-testbed#rule> "impact" .
-}
-<urn:soc:event:5d6d5694-b9da-4cd3-b6db-1093e55cf486> {
-  <urn:soc:agent:worker> <https://w3id.org/soc-testbed#role> "worker" .
-  <urn:soc:association:5d6d5694-b9da-4cd3-b6db-1093e55cf486> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/worker/model-a> .
-  <urn:soc:association:5d6d5694-b9da-4cd3-b6db-1093e55cf486> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:worker> .
-  <urn:soc:event:5d6d5694-b9da-4cd3-b6db-1093e55cf486> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
-  <urn:soc:event:5d6d5694-b9da-4cd3-b6db-1093e55cf486> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:5d6d5694-b9da-4cd3-b6db-1093e55cf486> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#StaleDetected> .
-  <urn:soc:event:5d6d5694-b9da-4cd3-b6db-1093e55cf486> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:5d6d5694-b9da-4cd3-b6db-1093e55cf486> .
-  <urn:soc:event:5d6d5694-b9da-4cd3-b6db-1093e55cf486> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
-  <urn:soc:event:5d6d5694-b9da-4cd3-b6db-1093e55cf486> <https://w3id.org/soc-testbed#buildNumber> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:5d6d5694-b9da-4cd3-b6db-1093e55cf486> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
-  <urn:soc:event:5d6d5694-b9da-4cd3-b6db-1093e55cf486> <https://w3id.org/soc-testbed#eventType> "StaleDetected" .
-  <urn:soc:event:5d6d5694-b9da-4cd3-b6db-1093e55cf486> <https://w3id.org/soc-testbed#path> "gate" .
-  <urn:soc:event:5d6d5694-b9da-4cd3-b6db-1093e55cf486> <https://w3id.org/soc-testbed#sequence> "8"^^<http://www.w3.org/2001/XMLSchema#integer> .
-}
-<urn:soc:event:6e14fed7-f5ad-4f6e-9188-adf836abf4a1> {
+<urn:soc:event:00000000-0000-0000-0000-000000000005> {
   <urn:soc:agent:client> <https://w3id.org/soc-testbed#role> "principal" .
-  <urn:soc:association:6e14fed7-f5ad-4f6e-9188-adf836abf4a1> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/client/human> .
-  <urn:soc:association:6e14fed7-f5ad-4f6e-9188-adf836abf4a1> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:principal> .
+  <urn:soc:association:00000000-0000-0000-0000-000000000005> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/client/human> .
+  <urn:soc:association:00000000-0000-0000-0000-000000000005> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:principal> .
   <urn:soc:commitment:D1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#Commitment> .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#authorityClass> "principal" .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#creditor> <urn:soc:agent:reader> .
@@ -210,158 +169,36 @@
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#decisionKind> "term" .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#operation> <urn:soc:operation:toy> .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#owner> <urn:soc:agent:client> .
-  <urn:soc:event:6e14fed7-f5ad-4f6e-9188-adf836abf4a1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
-  <urn:soc:event:6e14fed7-f5ad-4f6e-9188-adf836abf4a1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:6e14fed7-f5ad-4f6e-9188-adf836abf4a1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#RevisionEvent> .
-  <urn:soc:event:6e14fed7-f5ad-4f6e-9188-adf836abf4a1> <http://www.w3.org/ns/prov#generated> <urn:soc:version:D1/3> .
-  <urn:soc:event:6e14fed7-f5ad-4f6e-9188-adf836abf4a1> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:6e14fed7-f5ad-4f6e-9188-adf836abf4a1> .
-  <urn:soc:event:6e14fed7-f5ad-4f6e-9188-adf836abf4a1> <http://www.w3.org/ns/prov#used> <urn:soc:version:D1/2> .
-  <urn:soc:event:6e14fed7-f5ad-4f6e-9188-adf836abf4a1> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:client> .
-  <urn:soc:event:6e14fed7-f5ad-4f6e-9188-adf836abf4a1> <https://w3id.org/soc-testbed#eventType> "Revised" .
-  <urn:soc:event:6e14fed7-f5ad-4f6e-9188-adf836abf4a1> <https://w3id.org/soc-testbed#sequence> "10"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> <https://w3id.org/soc-testbed#kind> "term" .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb11fe01b28efffeaac8cd7caf218379e77e89ff6d297bc9c13db653447472b1702> <https://w3id.org/soc-testbed#kind> "term" .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb11fe01b28efffeaac8cd7caf218379e77e89ff6d297bc9c13db653447472b1702> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb1379af388e0ad3bee8430b464ccb9310ecb9d8af3e3343b0cc325157e388e5f38> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb1379af388e0ad3bee8430b464ccb9310ecb9d8af3e3343b0cc325157e388e5f38> <https://w3id.org/soc-testbed#text> "access token" .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#clauseId> "B1" .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb331fd3bcd807cb08b5176ca06e21e40b94d2d60b3aad35547a81736731194f343> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb331fd3bcd807cb08b5176ca06e21e40b94d2d60b3aad35547a81736731194f343> <https://w3id.org/soc-testbed#clauseId> "B1" .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb331fd3bcd807cb08b5176ca06e21e40b94d2d60b3aad35547a81736731194f343> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb331fd3bcd807cb08b5176ca06e21e40b94d2d60b3aad35547a81736731194f343> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> <https://w3id.org/soc-testbed#text> "access token" .
-  <urn:soc:version:D1/2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#CommitmentVersion> .
-  <urn:soc:version:D1/2> <http://www.w3.org/ns/prov#wasRevisionOf> <urn:soc:version:D1/1> .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#antecedent> "access token" .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#approver> <urn:soc:agent:client> .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb331fd3bcd807cb08b5176ca06e21e40b94d2d60b3aad35547a81736731194f343> .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb11fe01b28efffeaac8cd7caf218379e77e89ff6d297bc9c13db653447472b1702> .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#commitment> <urn:soc:commitment:D1> .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#consequent> "erişim belirteci" .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#consistency> "SERIAL" .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#evidence> "brief:B1" .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#evidence> "source:9999-1-s01" .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#proposer> <urn:soc:agent:worker> .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#ratifier> <urn:soc:agent:client> .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#rationale> "Scripted semantic audit fixture" .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#rendering> "erişim belirteci" .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#scope> "access token" .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb1379af388e0ad3bee8430b464ccb9310ecb9d8af3e3343b0cc325157e388e5f38> .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#state> "ratified" .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#strength> "must" .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#useSite> "9999-1-s01" .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#useSite> "9999-1-s03" .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#useSite> "9999-2-s01" .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#useSite> "9999-2-s03" .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#validFrom> "5"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#validUntil> "10"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#version> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:version:D1/3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#CommitmentVersion> .
-  <urn:soc:version:D1/3> <http://www.w3.org/ns/prov#wasRevisionOf> <urn:soc:version:D1/2> .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#antecedent> "access token" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#approver> <urn:soc:agent:client> .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#commitment> <urn:soc:commitment:D1> .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#consequent> "erişim jetonu" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#consistency> "SERIAL" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#evidence> "brief:B1" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#evidence> "source:9999-1-s01" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#proposer> <urn:soc:agent:worker> .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#ratifier> <urn:soc:agent:client> .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#rationale> "Scripted semantic audit fixture" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#scope> "access token" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#state> "ratified" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#strength> "must" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#useSite> "9999-1-s01" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#useSite> "9999-1-s03" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#useSite> "9999-2-s01" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#useSite> "9999-2-s03" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#validFrom> "10"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#version> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
-}
-<urn:soc:event:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> {
-  <urn:soc:agent:worker> <https://w3id.org/soc-testbed#role> "worker" .
-  <urn:soc:association:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/worker/model-a> .
-  <urn:soc:association:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:worker> .
-  <urn:soc:event:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
-  <urn:soc:event:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateContext> .
-  <urn:soc:event:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateDecision> .
-  <urn:soc:event:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> .
-  <urn:soc:event:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> <https://w3id.org/soc-testbed#accepted> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-  <urn:soc:event:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
-  <urn:soc:event:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> <https://w3id.org/soc-testbed#build> <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> .
-  <urn:soc:event:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
-  <urn:soc:event:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> <https://w3id.org/soc-testbed#eventType> "GateDecision" .
-  <urn:soc:event:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> <https://w3id.org/soc-testbed#sequence> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
-}
-<urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> {
-  <urn:soc:agent:worker> <https://w3id.org/soc-testbed#role> "worker" .
-  <urn:soc:association:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/worker/model-a> .
-  <urn:soc:association:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:worker> .
-  <urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
-  <urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateContext> .
-  <urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateDecision> .
-  <urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:a45a0198-0feb-4e91-b5c3-cf546e164f9d> .
-  <urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <https://w3id.org/soc-testbed#accepted> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-  <urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
-  <urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <https://w3id.org/soc-testbed#build> <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> .
-  <urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
-  <urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <https://w3id.org/soc-testbed#eventType> "GateDecision" .
-  <urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <https://w3id.org/soc-testbed#finding> <urn:soc:finding:a45a0198-0feb-4e91-b5c3-cf546e164f9d/0> .
-  <urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <https://w3id.org/soc-testbed#sequence> "16"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:finding:a45a0198-0feb-4e91-b5c3-cf546e164f9d/0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateFinding> .
-  <urn:soc:finding:a45a0198-0feb-4e91-b5c3-cf546e164f9d/0> <https://w3id.org/soc-testbed#detail> "Missing model" .
-  <urn:soc:finding:a45a0198-0feb-4e91-b5c3-cf546e164f9d/0> <https://w3id.org/soc-testbed#outcome> "held" .
-  <urn:soc:finding:a45a0198-0feb-4e91-b5c3-cf546e164f9d/0> <https://w3id.org/soc-testbed#rule> "meaning" .
-  <urn:soc:finding:a45a0198-0feb-4e91-b5c3-cf546e164f9d/0> <https://w3id.org/soc-testbed#strength> "must" .
-}
-<urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c> {
-  <urn:soc:agent:client> <https://w3id.org/soc-testbed#role> "principal" .
-  <urn:soc:association:b3f2359f-5f91-4b7a-9aa7-01804e07e18c> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/client/human> .
-  <urn:soc:association:b3f2359f-5f91-4b7a-9aa7-01804e07e18c> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:principal> .
-  <urn:soc:commitment:D1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#Commitment> .
-  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#authorityClass> "principal" .
-  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#creditor> <urn:soc:agent:reader> .
-  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#debtor> <urn:soc:agent:client> .
-  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#decisionKey> "access token" .
-  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#decisionKind> "term" .
-  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#operation> <urn:soc:operation:toy> .
-  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#owner> <urn:soc:agent:client> .
-  <urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
-  <urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#Ratification> .
-  <urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c> <http://www.w3.org/ns/prov#generated> <urn:soc:version:D1/1> .
-  <urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:b3f2359f-5f91-4b7a-9aa7-01804e07e18c> .
-  <urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:client> .
-  <urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c> <https://w3id.org/soc-testbed#consistency> "SERIAL" .
-  <urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c> <https://w3id.org/soc-testbed#eventType> "Ratified" .
-  <urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c> <https://w3id.org/soc-testbed#evidence> "brief:B1" .
-  <urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c> <https://w3id.org/soc-testbed#evidence> "source:9999-1-s01" .
-  <urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c> <https://w3id.org/soc-testbed#ratifier> <urn:soc:agent:client> .
-  <urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c> <https://w3id.org/soc-testbed#sequence> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:node:b3f2359f-5f91-4b7a-9aa7-01804e07e18c/cb0> <https://w3id.org/soc-testbed#kind> "term" .
-  <urn:soc:node:b3f2359f-5f91-4b7a-9aa7-01804e07e18c/cb0> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
-  <urn:soc:node:b3f2359f-5f91-4b7a-9aa7-01804e07e18c/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
-  <urn:soc:node:b3f2359f-5f91-4b7a-9aa7-01804e07e18c/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseId> "B1" .
-  <urn:soc:node:b3f2359f-5f91-4b7a-9aa7-01804e07e18c/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
-  <urn:soc:node:b3f2359f-5f91-4b7a-9aa7-01804e07e18c/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:node:b3f2359f-5f91-4b7a-9aa7-01804e07e18c/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
-  <urn:soc:node:b3f2359f-5f91-4b7a-9aa7-01804e07e18c/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#text> "access token" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000005> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000005> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000005> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#RevisionEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000005> <http://www.w3.org/ns/prov#generated> <urn:soc:version:D1/2> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000005> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:00000000-0000-0000-0000-000000000005> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000005> <http://www.w3.org/ns/prov#used> <urn:soc:version:D1/1> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000005> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:client> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000005> <https://w3id.org/soc-testbed#eventType> "Revised" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000005> <https://w3id.org/soc-testbed#sequence> "5"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> <https://w3id.org/soc-testbed#kind> "term" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cb12e11d0d8859f0ba9f0dda19b4c32b964c1f980edb29c834d6169b5c446d40cce> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cb12e11d0d8859f0ba9f0dda19b4c32b964c1f980edb29c834d6169b5c446d40cce> <https://w3id.org/soc-testbed#text> "access token" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cb19169284153a2a4ba30802fac4b0bad17da97b05f527be5b450c3ea461a9bebd3> <https://w3id.org/soc-testbed#kind> "term" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cb19169284153a2a4ba30802fac4b0bad17da97b05f527be5b450c3ea461a9bebd3> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#clauseId> "B1" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cb326d4b1c4d1b3c35c3e46da52eacae71363d41343d91bd17ba5762e5777a0ee7e> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cb326d4b1c4d1b3c35c3e46da52eacae71363d41343d91bd17ba5762e5777a0ee7e> <https://w3id.org/soc-testbed#clauseId> "B1" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cb326d4b1c4d1b3c35c3e46da52eacae71363d41343d91bd17ba5762e5777a0ee7e> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cb326d4b1c4d1b3c35c3e46da52eacae71363d41343d91bd17ba5762e5777a0ee7e> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> <https://w3id.org/soc-testbed#text> "access token" .
   <urn:soc:version:D1/1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#CommitmentVersion> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#antecedent> "access token" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#approver> <urn:soc:agent:client> .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:b3f2359f-5f91-4b7a-9aa7-01804e07e18c/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:b3f2359f-5f91-4b7a-9aa7-01804e07e18c/cb0> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:00000000-0000-0000-0000-000000000005/cb326d4b1c4d1b3c35c3e46da52eacae71363d41343d91bd17ba5762e5777a0ee7e> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:00000000-0000-0000-0000-000000000005/cb19169284153a2a4ba30802fac4b0bad17da97b05f527be5b450c3ea461a9bebd3> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#commitment> <urn:soc:commitment:D1> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#consequent> "erişim jetonu" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#consistency> "SERIAL" .
@@ -372,83 +209,7 @@
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#rationale> "Scripted semantic audit fixture" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#scope> "access token" .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:b3f2359f-5f91-4b7a-9aa7-01804e07e18c/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#state> "ratified" .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#strength> "must" .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#useSite> "9999-1-s01" .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#useSite> "9999-1-s03" .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#useSite> "9999-2-s01" .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#useSite> "9999-2-s03" .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#validFrom> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#version> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-}
-<urn:soc:event:b7946201-90c4-46a0-9af0-addfd3f70f47> {
-  <urn:soc:agent:client> <https://w3id.org/soc-testbed#role> "principal" .
-  <urn:soc:association:b7946201-90c4-46a0-9af0-addfd3f70f47> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/client/human> .
-  <urn:soc:association:b7946201-90c4-46a0-9af0-addfd3f70f47> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:principal> .
-  <urn:soc:event:b7946201-90c4-46a0-9af0-addfd3f70f47> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
-  <urn:soc:event:b7946201-90c4-46a0-9af0-addfd3f70f47> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:b7946201-90c4-46a0-9af0-addfd3f70f47> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#StaleMarked> .
-  <urn:soc:event:b7946201-90c4-46a0-9af0-addfd3f70f47> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:b7946201-90c4-46a0-9af0-addfd3f70f47> .
-  <urn:soc:event:b7946201-90c4-46a0-9af0-addfd3f70f47> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:client> .
-  <urn:soc:event:b7946201-90c4-46a0-9af0-addfd3f70f47> <https://w3id.org/soc-testbed#eventType> "StaleMarked" .
-  <urn:soc:event:b7946201-90c4-46a0-9af0-addfd3f70f47> <https://w3id.org/soc-testbed#markedChunk> "chunk-1" .
-  <urn:soc:event:b7946201-90c4-46a0-9af0-addfd3f70f47> <https://w3id.org/soc-testbed#replaced_by> <urn:soc:version:D1/2> .
-  <urn:soc:event:b7946201-90c4-46a0-9af0-addfd3f70f47> <https://w3id.org/soc-testbed#sequence> "6"^^<http://www.w3.org/2001/XMLSchema#integer> .
-}
-<urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec> {
-  <urn:soc:agent:client> <https://w3id.org/soc-testbed#role> "principal" .
-  <urn:soc:association:bb959936-8228-476e-b4eb-a8a02ee242ec> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/client/human> .
-  <urn:soc:association:bb959936-8228-476e-b4eb-a8a02ee242ec> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:principal> .
-  <urn:soc:commitment:D1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#Commitment> .
-  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#authorityClass> "principal" .
-  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#creditor> <urn:soc:agent:reader> .
-  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#debtor> <urn:soc:agent:client> .
-  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#decisionKey> "access token" .
-  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#decisionKind> "term" .
-  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#operation> <urn:soc:operation:toy> .
-  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#owner> <urn:soc:agent:client> .
-  <urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
-  <urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#RevisionEvent> .
-  <urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec> <http://www.w3.org/ns/prov#generated> <urn:soc:version:D1/2> .
-  <urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:bb959936-8228-476e-b4eb-a8a02ee242ec> .
-  <urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec> <http://www.w3.org/ns/prov#used> <urn:soc:version:D1/1> .
-  <urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:client> .
-  <urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec> <https://w3id.org/soc-testbed#eventType> "Revised" .
-  <urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec> <https://w3id.org/soc-testbed#sequence> "5"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> <https://w3id.org/soc-testbed#kind> "term" .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb12e11d0d8859f0ba9f0dda19b4c32b964c1f980edb29c834d6169b5c446d40cce> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb12e11d0d8859f0ba9f0dda19b4c32b964c1f980edb29c834d6169b5c446d40cce> <https://w3id.org/soc-testbed#text> "access token" .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb19169284153a2a4ba30802fac4b0bad17da97b05f527be5b450c3ea461a9bebd3> <https://w3id.org/soc-testbed#kind> "term" .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb19169284153a2a4ba30802fac4b0bad17da97b05f527be5b450c3ea461a9bebd3> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#clauseId> "B1" .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb326d4b1c4d1b3c35c3e46da52eacae71363d41343d91bd17ba5762e5777a0ee7e> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb326d4b1c4d1b3c35c3e46da52eacae71363d41343d91bd17ba5762e5777a0ee7e> <https://w3id.org/soc-testbed#clauseId> "B1" .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb326d4b1c4d1b3c35c3e46da52eacae71363d41343d91bd17ba5762e5777a0ee7e> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb326d4b1c4d1b3c35c3e46da52eacae71363d41343d91bd17ba5762e5777a0ee7e> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> <https://w3id.org/soc-testbed#text> "access token" .
-  <urn:soc:version:D1/1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#CommitmentVersion> .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#antecedent> "access token" .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#approver> <urn:soc:agent:client> .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb326d4b1c4d1b3c35c3e46da52eacae71363d41343d91bd17ba5762e5777a0ee7e> .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb19169284153a2a4ba30802fac4b0bad17da97b05f527be5b450c3ea461a9bebd3> .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#commitment> <urn:soc:commitment:D1> .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#consequent> "erişim jetonu" .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#consistency> "SERIAL" .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#evidence> "brief:B1" .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#evidence> "source:9999-1-s01" .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#proposer> <urn:soc:agent:worker> .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#ratifier> <urn:soc:agent:client> .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#rationale> "Scripted semantic audit fixture" .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#scope> "access token" .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb12e11d0d8859f0ba9f0dda19b4c32b964c1f980edb29c834d6169b5c446d40cce> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:00000000-0000-0000-0000-000000000005/cb12e11d0d8859f0ba9f0dda19b4c32b964c1f980edb29c834d6169b5c446d40cce> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#state> "ratified" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#strength> "must" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#useSite> "9999-1-s01" .
@@ -462,8 +223,8 @@
   <urn:soc:version:D1/2> <http://www.w3.org/ns/prov#wasRevisionOf> <urn:soc:version:D1/1> .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#antecedent> "access token" .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#approver> <urn:soc:agent:client> .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:00000000-0000-0000-0000-000000000005/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:00000000-0000-0000-0000-000000000005/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#commitment> <urn:soc:commitment:D1> .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#consequent> "erişim belirteci" .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#consistency> "SERIAL" .
@@ -474,7 +235,7 @@
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#rationale> "Scripted semantic audit fixture" .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#rendering> "erişim belirteci" .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#scope> "access token" .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:00000000-0000-0000-0000-000000000005/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#state> "ratified" .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#strength> "must" .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#useSite> "9999-1-s01" .
@@ -484,10 +245,24 @@
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#validFrom> "5"^^<http://www.w3.org/2001/XMLSchema#integer> .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#version> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
 }
-<urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> {
-  <urn:soc:agent:worker> <https://w3id.org/soc-testbed#role> "worker" .
-  <urn:soc:association:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/worker/model-small> .
-  <urn:soc:association:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:worker> .
+<urn:soc:event:00000000-0000-0000-0000-000000000006> {
+  <urn:soc:agent:client> <https://w3id.org/soc-testbed#role> "principal" .
+  <urn:soc:association:00000000-0000-0000-0000-000000000006> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/client/human> .
+  <urn:soc:association:00000000-0000-0000-0000-000000000006> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:principal> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000006> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000006> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000006> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#StaleMarked> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000006> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:00000000-0000-0000-0000-000000000006> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000006> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:client> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000006> <https://w3id.org/soc-testbed#eventType> "StaleMarked" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000006> <https://w3id.org/soc-testbed#markedChunk> "chunk-1" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000006> <https://w3id.org/soc-testbed#replaced_by> <urn:soc:version:D1/2> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000006> <https://w3id.org/soc-testbed#sequence> "6"^^<http://www.w3.org/2001/XMLSchema#integer> .
+}
+<urn:soc:event:00000000-0000-0000-0000-000000000007> {
+  <urn:soc:agent:client> <https://w3id.org/soc-testbed#role> "principal" .
+  <urn:soc:association:00000000-0000-0000-0000-000000000007> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/client/human> .
+  <urn:soc:association:00000000-0000-0000-0000-000000000007> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:principal> .
   <urn:soc:commitment:D1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#Commitment> .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#authorityClass> "principal" .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#creditor> <urn:soc:agent:reader> .
@@ -496,34 +271,34 @@
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#decisionKind> "term" .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#operation> <urn:soc:operation:toy> .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#owner> <urn:soc:agent:client> .
-  <urn:soc:decision:d2d809c4-6fca-4543-8cdb-395e10be1fa0/D1> <https://w3id.org/soc-testbed#commitmentId> "D1" .
-  <urn:soc:decision:d2d809c4-6fca-4543-8cdb-395e10be1fa0/D1> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#ChunkBuild> .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:d2d809c4-6fca-4543-8cdb-395e10be1fa0> .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <http://www.w3.org/ns/prov#used> <urn:soc:version:D1/1> .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <https://w3id.org/soc-testbed#buildNumber> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <https://w3id.org/soc-testbed#decision> <urn:soc:decision:d2d809c4-6fca-4543-8cdb-395e10be1fa0/D1> .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <https://w3id.org/soc-testbed#eventType> "ChunkBuilt" .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <https://w3id.org/soc-testbed#ledgerSnapshot> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <https://w3id.org/soc-testbed#outputRef> "chunk-1-2.json" .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <https://w3id.org/soc-testbed#sequence> "13"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:node:d2d809c4-6fca-4543-8cdb-395e10be1fa0/cb0> <https://w3id.org/soc-testbed#kind> "term" .
-  <urn:soc:node:d2d809c4-6fca-4543-8cdb-395e10be1fa0/cb0> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
-  <urn:soc:node:d2d809c4-6fca-4543-8cdb-395e10be1fa0/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
-  <urn:soc:node:d2d809c4-6fca-4543-8cdb-395e10be1fa0/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseId> "B1" .
-  <urn:soc:node:d2d809c4-6fca-4543-8cdb-395e10be1fa0/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
-  <urn:soc:node:d2d809c4-6fca-4543-8cdb-395e10be1fa0/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:node:d2d809c4-6fca-4543-8cdb-395e10be1fa0/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
-  <urn:soc:node:d2d809c4-6fca-4543-8cdb-395e10be1fa0/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#text> "access token" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000007> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000007> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000007> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#Tombstoned> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000007> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:00000000-0000-0000-0000-000000000007> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000007> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:client> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000007> <https://w3id.org/soc-testbed#commitmentId> "D1" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000007> <https://w3id.org/soc-testbed#eventType> "Tombstoned" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000007> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000007> <https://w3id.org/soc-testbed#scope> "access token" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000007> <https://w3id.org/soc-testbed#sequence> "7"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000007> <https://w3id.org/soc-testbed#useSite> "9999-1-s01" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000007> <https://w3id.org/soc-testbed#useSite> "9999-1-s03" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000007> <https://w3id.org/soc-testbed#useSite> "9999-2-s01" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000007> <https://w3id.org/soc-testbed#useSite> "9999-2-s03" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000007> <https://w3id.org/soc-testbed#version> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:node:00000000-0000-0000-0000-000000000007/cb0> <https://w3id.org/soc-testbed#kind> "term" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000007/cb0> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000007/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
+  <urn:soc:node:00000000-0000-0000-0000-000000000007/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseId> "B1" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000007/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
+  <urn:soc:node:00000000-0000-0000-0000-000000000007/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:node:00000000-0000-0000-0000-000000000007/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000007/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#text> "access token" .
   <urn:soc:version:D1/1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#CommitmentVersion> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#antecedent> "access token" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#approver> <urn:soc:agent:client> .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:d2d809c4-6fca-4543-8cdb-395e10be1fa0/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:d2d809c4-6fca-4543-8cdb-395e10be1fa0/cb0> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:00000000-0000-0000-0000-000000000007/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:00000000-0000-0000-0000-000000000007/cb0> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#commitment> <urn:soc:commitment:D1> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#consequent> "erişim jetonu" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#consistency> "SERIAL" .
@@ -534,7 +309,7 @@
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#rationale> "Scripted semantic audit fixture" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#scope> "access token" .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:d2d809c4-6fca-4543-8cdb-395e10be1fa0/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:00000000-0000-0000-0000-000000000007/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#state> "ratified" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#strength> "must" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#useSite> "9999-1-s01" .
@@ -544,10 +319,46 @@
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#validFrom> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#version> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
 }
-<urn:soc:event:d82442a6-bc02-445b-b2f0-78b7d2e42ab3> {
+<urn:soc:event:00000000-0000-0000-0000-000000000008> {
+  <urn:soc:agent:worker> <https://w3id.org/soc-testbed#role> "worker" .
+  <urn:soc:association:00000000-0000-0000-0000-000000000008> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/worker/model-a> .
+  <urn:soc:association:00000000-0000-0000-0000-000000000008> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000008> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000008> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000008> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#StaleDetected> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000008> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:00000000-0000-0000-0000-000000000008> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000008> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000008> <https://w3id.org/soc-testbed#buildNumber> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000008> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000008> <https://w3id.org/soc-testbed#eventType> "StaleDetected" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000008> <https://w3id.org/soc-testbed#path> "gate" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000008> <https://w3id.org/soc-testbed#sequence> "8"^^<http://www.w3.org/2001/XMLSchema#integer> .
+}
+<urn:soc:event:00000000-0000-0000-0000-000000000009> {
+  <urn:soc:agent:worker> <https://w3id.org/soc-testbed#role> "worker" .
+  <urn:soc:association:00000000-0000-0000-0000-000000000009> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/worker/model-a> .
+  <urn:soc:association:00000000-0000-0000-0000-000000000009> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000009> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000009> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateContext> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000009> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateDecision> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000009> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000009> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:00000000-0000-0000-0000-000000000009> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000009> <https://w3id.org/soc-testbed#accepted> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000009> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000009> <https://w3id.org/soc-testbed#build> <urn:soc:event:00000000-0000-0000-0000-000000000002> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000009> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000009> <https://w3id.org/soc-testbed#eventType> "GateDecision" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000009> <https://w3id.org/soc-testbed#finding> <urn:soc:finding:00000000-0000-0000-0000-000000000009/0> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000009> <https://w3id.org/soc-testbed#sequence> "9"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:finding:00000000-0000-0000-0000-000000000009/0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateFinding> .
+  <urn:soc:finding:00000000-0000-0000-0000-000000000009/0> <https://w3id.org/soc-testbed#detail> "chunk uses a superseded ruling in the affected scope" .
+  <urn:soc:finding:00000000-0000-0000-0000-000000000009/0> <https://w3id.org/soc-testbed#outcome> "block" .
+  <urn:soc:finding:00000000-0000-0000-0000-000000000009/0> <https://w3id.org/soc-testbed#rule> "impact" .
+}
+<urn:soc:event:00000000-0000-0000-0000-00000000000a> {
   <urn:soc:agent:client> <https://w3id.org/soc-testbed#role> "principal" .
-  <urn:soc:association:d82442a6-bc02-445b-b2f0-78b7d2e42ab3> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/client/human> .
-  <urn:soc:association:d82442a6-bc02-445b-b2f0-78b7d2e42ab3> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:principal> .
+  <urn:soc:association:00000000-0000-0000-0000-00000000000a> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/client/human> .
+  <urn:soc:association:00000000-0000-0000-0000-00000000000a> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:principal> .
   <urn:soc:commitment:D1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#Commitment> .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#authorityClass> "principal" .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#creditor> <urn:soc:agent:reader> .
@@ -556,35 +367,37 @@
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#decisionKind> "term" .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#operation> <urn:soc:operation:toy> .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#owner> <urn:soc:agent:client> .
-  <urn:soc:event:d82442a6-bc02-445b-b2f0-78b7d2e42ab3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
-  <urn:soc:event:d82442a6-bc02-445b-b2f0-78b7d2e42ab3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:d82442a6-bc02-445b-b2f0-78b7d2e42ab3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#Tombstoned> .
-  <urn:soc:event:d82442a6-bc02-445b-b2f0-78b7d2e42ab3> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:d82442a6-bc02-445b-b2f0-78b7d2e42ab3> .
-  <urn:soc:event:d82442a6-bc02-445b-b2f0-78b7d2e42ab3> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:client> .
-  <urn:soc:event:d82442a6-bc02-445b-b2f0-78b7d2e42ab3> <https://w3id.org/soc-testbed#commitmentId> "D1" .
-  <urn:soc:event:d82442a6-bc02-445b-b2f0-78b7d2e42ab3> <https://w3id.org/soc-testbed#eventType> "Tombstoned" .
-  <urn:soc:event:d82442a6-bc02-445b-b2f0-78b7d2e42ab3> <https://w3id.org/soc-testbed#rendering> "erişim belirteci" .
-  <urn:soc:event:d82442a6-bc02-445b-b2f0-78b7d2e42ab3> <https://w3id.org/soc-testbed#scope> "access token" .
-  <urn:soc:event:d82442a6-bc02-445b-b2f0-78b7d2e42ab3> <https://w3id.org/soc-testbed#sequence> "11"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:d82442a6-bc02-445b-b2f0-78b7d2e42ab3> <https://w3id.org/soc-testbed#useSite> "9999-1-s01" .
-  <urn:soc:event:d82442a6-bc02-445b-b2f0-78b7d2e42ab3> <https://w3id.org/soc-testbed#useSite> "9999-1-s03" .
-  <urn:soc:event:d82442a6-bc02-445b-b2f0-78b7d2e42ab3> <https://w3id.org/soc-testbed#useSite> "9999-2-s01" .
-  <urn:soc:event:d82442a6-bc02-445b-b2f0-78b7d2e42ab3> <https://w3id.org/soc-testbed#useSite> "9999-2-s03" .
-  <urn:soc:event:d82442a6-bc02-445b-b2f0-78b7d2e42ab3> <https://w3id.org/soc-testbed#version> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:node:d82442a6-bc02-445b-b2f0-78b7d2e42ab3/cb0> <https://w3id.org/soc-testbed#kind> "term" .
-  <urn:soc:node:d82442a6-bc02-445b-b2f0-78b7d2e42ab3/cb0> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
-  <urn:soc:node:d82442a6-bc02-445b-b2f0-78b7d2e42ab3/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
-  <urn:soc:node:d82442a6-bc02-445b-b2f0-78b7d2e42ab3/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseId> "B1" .
-  <urn:soc:node:d82442a6-bc02-445b-b2f0-78b7d2e42ab3/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
-  <urn:soc:node:d82442a6-bc02-445b-b2f0-78b7d2e42ab3/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:node:d82442a6-bc02-445b-b2f0-78b7d2e42ab3/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
-  <urn:soc:node:d82442a6-bc02-445b-b2f0-78b7d2e42ab3/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#text> "access token" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000a> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000a> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000a> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#RevisionEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000a> <http://www.w3.org/ns/prov#generated> <urn:soc:version:D1/3> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000a> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:00000000-0000-0000-0000-00000000000a> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000a> <http://www.w3.org/ns/prov#used> <urn:soc:version:D1/2> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000a> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:client> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000a> <https://w3id.org/soc-testbed#eventType> "Revised" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000a> <https://w3id.org/soc-testbed#sequence> "10"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> <https://w3id.org/soc-testbed#kind> "term" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb11fe01b28efffeaac8cd7caf218379e77e89ff6d297bc9c13db653447472b1702> <https://w3id.org/soc-testbed#kind> "term" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb11fe01b28efffeaac8cd7caf218379e77e89ff6d297bc9c13db653447472b1702> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb1379af388e0ad3bee8430b464ccb9310ecb9d8af3e3343b0cc325157e388e5f38> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb1379af388e0ad3bee8430b464ccb9310ecb9d8af3e3343b0cc325157e388e5f38> <https://w3id.org/soc-testbed#text> "access token" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#clauseId> "B1" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb331fd3bcd807cb08b5176ca06e21e40b94d2d60b3aad35547a81736731194f343> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb331fd3bcd807cb08b5176ca06e21e40b94d2d60b3aad35547a81736731194f343> <https://w3id.org/soc-testbed#clauseId> "B1" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb331fd3bcd807cb08b5176ca06e21e40b94d2d60b3aad35547a81736731194f343> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb331fd3bcd807cb08b5176ca06e21e40b94d2d60b3aad35547a81736731194f343> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> <https://w3id.org/soc-testbed#text> "access token" .
   <urn:soc:version:D1/2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#CommitmentVersion> .
   <urn:soc:version:D1/2> <http://www.w3.org/ns/prov#wasRevisionOf> <urn:soc:version:D1/1> .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#antecedent> "access token" .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#approver> <urn:soc:agent:client> .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:d82442a6-bc02-445b-b2f0-78b7d2e42ab3/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:d82442a6-bc02-445b-b2f0-78b7d2e42ab3/cb0> .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb331fd3bcd807cb08b5176ca06e21e40b94d2d60b3aad35547a81736731194f343> .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb11fe01b28efffeaac8cd7caf218379e77e89ff6d297bc9c13db653447472b1702> .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#commitment> <urn:soc:commitment:D1> .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#consequent> "erişim belirteci" .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#consistency> "SERIAL" .
@@ -595,7 +408,94 @@
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#rationale> "Scripted semantic audit fixture" .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#rendering> "erişim belirteci" .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#scope> "access token" .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:d82442a6-bc02-445b-b2f0-78b7d2e42ab3/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb1379af388e0ad3bee8430b464ccb9310ecb9d8af3e3343b0cc325157e388e5f38> .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#state> "ratified" .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#strength> "must" .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#useSite> "9999-1-s01" .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#useSite> "9999-1-s03" .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#useSite> "9999-2-s01" .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#useSite> "9999-2-s03" .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#validFrom> "5"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#validUntil> "10"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#version> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:version:D1/3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#CommitmentVersion> .
+  <urn:soc:version:D1/3> <http://www.w3.org/ns/prov#wasRevisionOf> <urn:soc:version:D1/2> .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#antecedent> "access token" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#approver> <urn:soc:agent:client> .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#commitment> <urn:soc:commitment:D1> .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#consequent> "erişim jetonu" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#consistency> "SERIAL" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#evidence> "brief:B1" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#evidence> "source:9999-1-s01" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#proposer> <urn:soc:agent:worker> .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#ratifier> <urn:soc:agent:client> .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#rationale> "Scripted semantic audit fixture" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#scope> "access token" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:00000000-0000-0000-0000-00000000000a/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#state> "ratified" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#strength> "must" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#useSite> "9999-1-s01" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#useSite> "9999-1-s03" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#useSite> "9999-2-s01" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#useSite> "9999-2-s03" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#validFrom> "10"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#version> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
+}
+<urn:soc:event:00000000-0000-0000-0000-00000000000b> {
+  <urn:soc:agent:client> <https://w3id.org/soc-testbed#role> "principal" .
+  <urn:soc:association:00000000-0000-0000-0000-00000000000b> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/client/human> .
+  <urn:soc:association:00000000-0000-0000-0000-00000000000b> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:principal> .
+  <urn:soc:commitment:D1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#Commitment> .
+  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#authorityClass> "principal" .
+  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#creditor> <urn:soc:agent:reader> .
+  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#debtor> <urn:soc:agent:client> .
+  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#decisionKey> "access token" .
+  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#decisionKind> "term" .
+  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#operation> <urn:soc:operation:toy> .
+  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#owner> <urn:soc:agent:client> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000b> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000b> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000b> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#Tombstoned> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000b> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:00000000-0000-0000-0000-00000000000b> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000b> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:client> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000b> <https://w3id.org/soc-testbed#commitmentId> "D1" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000b> <https://w3id.org/soc-testbed#eventType> "Tombstoned" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000b> <https://w3id.org/soc-testbed#rendering> "erişim belirteci" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000b> <https://w3id.org/soc-testbed#scope> "access token" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000b> <https://w3id.org/soc-testbed#sequence> "11"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000b> <https://w3id.org/soc-testbed#useSite> "9999-1-s01" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000b> <https://w3id.org/soc-testbed#useSite> "9999-1-s03" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000b> <https://w3id.org/soc-testbed#useSite> "9999-2-s01" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000b> <https://w3id.org/soc-testbed#useSite> "9999-2-s03" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000b> <https://w3id.org/soc-testbed#version> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000b/cb0> <https://w3id.org/soc-testbed#kind> "term" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000b/cb0> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000b/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000b/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseId> "B1" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000b/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000b/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000b/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000b/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#text> "access token" .
+  <urn:soc:version:D1/2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#CommitmentVersion> .
+  <urn:soc:version:D1/2> <http://www.w3.org/ns/prov#wasRevisionOf> <urn:soc:version:D1/1> .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#antecedent> "access token" .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#approver> <urn:soc:agent:client> .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:00000000-0000-0000-0000-00000000000b/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:00000000-0000-0000-0000-00000000000b/cb0> .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#commitment> <urn:soc:commitment:D1> .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#consequent> "erişim belirteci" .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#consistency> "SERIAL" .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#evidence> "brief:B1" .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#evidence> "source:9999-1-s01" .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#proposer> <urn:soc:agent:worker> .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#ratifier> <urn:soc:agent:client> .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#rationale> "Scripted semantic audit fixture" .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#rendering> "erişim belirteci" .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#scope> "access token" .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:00000000-0000-0000-0000-00000000000b/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#state> "ratified" .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#strength> "must" .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#useSite> "9999-1-s01" .
@@ -605,10 +505,31 @@
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#validFrom> "5"^^<http://www.w3.org/2001/XMLSchema#integer> .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#version> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
 }
-<urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> {
+<urn:soc:event:00000000-0000-0000-0000-00000000000c> {
   <urn:soc:agent:worker> <https://w3id.org/soc-testbed#role> "worker" .
-  <urn:soc:association:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/worker/model-a> .
-  <urn:soc:association:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:worker> .
+  <urn:soc:association:00000000-0000-0000-0000-00000000000c> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/worker/model-a> .
+  <urn:soc:association:00000000-0000-0000-0000-00000000000c> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateContext> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateDecision> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000c> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:00000000-0000-0000-0000-00000000000c> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000c> <https://w3id.org/soc-testbed#accepted> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000c> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000c> <https://w3id.org/soc-testbed#build> <urn:soc:event:00000000-0000-0000-0000-000000000002> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000c> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000c> <https://w3id.org/soc-testbed#eventType> "GateDecision" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000c> <https://w3id.org/soc-testbed#finding> <urn:soc:finding:00000000-0000-0000-0000-00000000000c/0> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000c> <https://w3id.org/soc-testbed#sequence> "12"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:finding:00000000-0000-0000-0000-00000000000c/0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateFinding> .
+  <urn:soc:finding:00000000-0000-0000-0000-00000000000c/0> <https://w3id.org/soc-testbed#detail> "chunk uses a superseded ruling in the affected scope" .
+  <urn:soc:finding:00000000-0000-0000-0000-00000000000c/0> <https://w3id.org/soc-testbed#outcome> "block" .
+  <urn:soc:finding:00000000-0000-0000-0000-00000000000c/0> <https://w3id.org/soc-testbed#rule> "impact" .
+}
+<urn:soc:event:00000000-0000-0000-0000-00000000000d> {
+  <urn:soc:agent:worker> <https://w3id.org/soc-testbed#role> "worker" .
+  <urn:soc:association:00000000-0000-0000-0000-00000000000d> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/worker/model-small> .
+  <urn:soc:association:00000000-0000-0000-0000-00000000000d> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:worker> .
   <urn:soc:commitment:D1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#Commitment> .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#authorityClass> "principal" .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#creditor> <urn:soc:agent:reader> .
@@ -617,38 +538,34 @@
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#decisionKind> "term" .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#operation> <urn:soc:operation:toy> .
   <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#owner> <urn:soc:agent:client> .
-  <urn:soc:decision:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/D1> <https://w3id.org/soc-testbed#commitmentId> "D1" .
-  <urn:soc:decision:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/D1> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#ChunkBuild> .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <http://www.w3.org/ns/prov#used> <urn:soc:version:D1/1> .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <https://w3id.org/soc-testbed#buildNumber> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <https://w3id.org/soc-testbed#decision> <urn:soc:decision:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/D1> .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <https://w3id.org/soc-testbed#eventType> "ChunkBuilt" .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <https://w3id.org/soc-testbed#ledgerSnapshot> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <https://w3id.org/soc-testbed#outputRef> "chunk-1-1.json" .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <https://w3id.org/soc-testbed#sequence> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <https://w3id.org/soc-testbed#use> <urn:soc:use:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/0> .
-  <urn:soc:node:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/cb0> <https://w3id.org/soc-testbed#kind> "term" .
-  <urn:soc:node:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/cb0> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
-  <urn:soc:node:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
-  <urn:soc:node:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseId> "B1" .
-  <urn:soc:node:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
-  <urn:soc:node:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:node:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
-  <urn:soc:node:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#text> "access token" .
-  <urn:soc:use:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#UseSite> .
-  <urn:soc:use:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/0> <http://www.w3.org/ns/prov#used> <urn:soc:version:D1/1> .
-  <urn:soc:use:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/0> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
+  <urn:soc:decision:00000000-0000-0000-0000-00000000000d/D1> <https://w3id.org/soc-testbed#commitmentId> "D1" .
+  <urn:soc:decision:00000000-0000-0000-0000-00000000000d/D1> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#ChunkBuild> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:00000000-0000-0000-0000-00000000000d> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <http://www.w3.org/ns/prov#used> <urn:soc:version:D1/1> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <https://w3id.org/soc-testbed#buildNumber> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <https://w3id.org/soc-testbed#decision> <urn:soc:decision:00000000-0000-0000-0000-00000000000d/D1> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <https://w3id.org/soc-testbed#eventType> "ChunkBuilt" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <https://w3id.org/soc-testbed#ledgerSnapshot> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <https://w3id.org/soc-testbed#outputRef> "chunk-1-2.json" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <https://w3id.org/soc-testbed#sequence> "13"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000d/cb0> <https://w3id.org/soc-testbed#kind> "term" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000d/cb0> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000d/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000d/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseId> "B1" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000d/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000d/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000d/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000d/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#text> "access token" .
   <urn:soc:version:D1/1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#CommitmentVersion> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#antecedent> "access token" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#approver> <urn:soc:agent:client> .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/cb0> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:00000000-0000-0000-0000-00000000000d/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:00000000-0000-0000-0000-00000000000d/cb0> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#commitment> <urn:soc:commitment:D1> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#consequent> "erişim jetonu" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#consistency> "SERIAL" .
@@ -659,7 +576,7 @@
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#rationale> "Scripted semantic audit fixture" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#scope> "access token" .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:00000000-0000-0000-0000-00000000000d/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#state> "ratified" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#strength> "must" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#useSite> "9999-1-s01" .
@@ -669,43 +586,126 @@
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#validFrom> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#version> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
 }
-<urn:soc:event:e5f9026e-1cd3-456f-869c-be04c74a2692> {
+<urn:soc:event:00000000-0000-0000-0000-00000000000e> {
   <urn:soc:agent:worker> <https://w3id.org/soc-testbed#role> "worker" .
-  <urn:soc:association:e5f9026e-1cd3-456f-869c-be04c74a2692> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/worker/model-a> .
-  <urn:soc:association:e5f9026e-1cd3-456f-869c-be04c74a2692> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:worker> .
-  <urn:soc:event:e5f9026e-1cd3-456f-869c-be04c74a2692> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
-  <urn:soc:event:e5f9026e-1cd3-456f-869c-be04c74a2692> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateContext> .
-  <urn:soc:event:e5f9026e-1cd3-456f-869c-be04c74a2692> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateDecision> .
-  <urn:soc:event:e5f9026e-1cd3-456f-869c-be04c74a2692> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:e5f9026e-1cd3-456f-869c-be04c74a2692> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:e5f9026e-1cd3-456f-869c-be04c74a2692> .
-  <urn:soc:event:e5f9026e-1cd3-456f-869c-be04c74a2692> <https://w3id.org/soc-testbed#accepted> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-  <urn:soc:event:e5f9026e-1cd3-456f-869c-be04c74a2692> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
-  <urn:soc:event:e5f9026e-1cd3-456f-869c-be04c74a2692> <https://w3id.org/soc-testbed#build> <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> .
-  <urn:soc:event:e5f9026e-1cd3-456f-869c-be04c74a2692> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
-  <urn:soc:event:e5f9026e-1cd3-456f-869c-be04c74a2692> <https://w3id.org/soc-testbed#eventType> "GateDecision" .
-  <urn:soc:event:e5f9026e-1cd3-456f-869c-be04c74a2692> <https://w3id.org/soc-testbed#sequence> "14"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:association:00000000-0000-0000-0000-00000000000e> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/worker/model-a> .
+  <urn:soc:association:00000000-0000-0000-0000-00000000000e> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000e> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000e> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateContext> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000e> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateDecision> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000e> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000e> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:00000000-0000-0000-0000-00000000000e> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000e> <https://w3id.org/soc-testbed#accepted> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000e> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000e> <https://w3id.org/soc-testbed#build> <urn:soc:event:00000000-0000-0000-0000-00000000000d> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000e> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000e> <https://w3id.org/soc-testbed#eventType> "GateDecision" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000e> <https://w3id.org/soc-testbed#sequence> "14"^^<http://www.w3.org/2001/XMLSchema#integer> .
+}
+<urn:soc:event:00000000-0000-0000-0000-00000000000f> {
+  <urn:soc:agent:worker> <https://w3id.org/soc-testbed#role> "worker" .
+  <urn:soc:association:00000000-0000-0000-0000-00000000000f> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/worker/model-small> .
+  <urn:soc:association:00000000-0000-0000-0000-00000000000f> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:worker> .
+  <urn:soc:commitment:D1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#Commitment> .
+  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#authorityClass> "principal" .
+  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#creditor> <urn:soc:agent:reader> .
+  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#debtor> <urn:soc:agent:client> .
+  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#decisionKey> "access token" .
+  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#decisionKind> "term" .
+  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#operation> <urn:soc:operation:toy> .
+  <urn:soc:commitment:D1> <https://w3id.org/soc-testbed#owner> <urn:soc:agent:client> .
+  <urn:soc:decision:00000000-0000-0000-0000-00000000000f/D1> <https://w3id.org/soc-testbed#commitmentId> "D1" .
+  <urn:soc:decision:00000000-0000-0000-0000-00000000000f/D1> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#ChunkBuild> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:00000000-0000-0000-0000-00000000000f> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <http://www.w3.org/ns/prov#used> <urn:soc:version:D1/3> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <https://w3id.org/soc-testbed#buildNumber> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <https://w3id.org/soc-testbed#decision> <urn:soc:decision:00000000-0000-0000-0000-00000000000f/D1> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <https://w3id.org/soc-testbed#eventType> "ChunkBuilt" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <https://w3id.org/soc-testbed#ledgerSnapshot> "10"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <https://w3id.org/soc-testbed#outputRef> "chunk-1-3.json" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <https://w3id.org/soc-testbed#sequence> "15"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000f/cb0> <https://w3id.org/soc-testbed#kind> "term" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000f/cb0> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000f/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000f/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseId> "B1" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000f/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000f/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000f/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000f/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#text> "access token" .
+  <urn:soc:version:D1/3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#CommitmentVersion> .
+  <urn:soc:version:D1/3> <http://www.w3.org/ns/prov#wasRevisionOf> <urn:soc:version:D1/2> .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#antecedent> "access token" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#approver> <urn:soc:agent:client> .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:00000000-0000-0000-0000-00000000000f/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:00000000-0000-0000-0000-00000000000f/cb0> .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#commitment> <urn:soc:commitment:D1> .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#consequent> "erişim jetonu" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#consistency> "SERIAL" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#evidence> "brief:B1" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#evidence> "source:9999-1-s01" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#proposer> <urn:soc:agent:worker> .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#ratifier> <urn:soc:agent:client> .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#rationale> "Scripted semantic audit fixture" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#scope> "access token" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:00000000-0000-0000-0000-00000000000f/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#state> "ratified" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#strength> "must" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#useSite> "9999-1-s01" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#useSite> "9999-1-s03" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#useSite> "9999-2-s01" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#useSite> "9999-2-s03" .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#validFrom> "10"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#version> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
+}
+<urn:soc:event:00000000-0000-0000-0000-000000000010> {
+  <urn:soc:agent:worker> <https://w3id.org/soc-testbed#role> "worker" .
+  <urn:soc:association:00000000-0000-0000-0000-000000000010> <http://www.w3.org/ns/prov#agent> <urn:soc:instance:history/worker/model-a> .
+  <urn:soc:association:00000000-0000-0000-0000-000000000010> <http://www.w3.org/ns/prov#hadRole> <urn:soc:role:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000010> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Activity> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000010> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateContext> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000010> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateDecision> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000010> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000010> <http://www.w3.org/ns/prov#qualifiedAssociation> <urn:soc:association:00000000-0000-0000-0000-000000000010> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000010> <https://w3id.org/soc-testbed#accepted> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000010> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000010> <https://w3id.org/soc-testbed#build> <urn:soc:event:00000000-0000-0000-0000-00000000000f> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000010> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000010> <https://w3id.org/soc-testbed#eventType> "GateDecision" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000010> <https://w3id.org/soc-testbed#finding> <urn:soc:finding:00000000-0000-0000-0000-000000000010/0> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000010> <https://w3id.org/soc-testbed#sequence> "16"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:finding:00000000-0000-0000-0000-000000000010/0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateFinding> .
+  <urn:soc:finding:00000000-0000-0000-0000-000000000010/0> <https://w3id.org/soc-testbed#detail> "Missing model" .
+  <urn:soc:finding:00000000-0000-0000-0000-000000000010/0> <https://w3id.org/soc-testbed#outcome> "held" .
+  <urn:soc:finding:00000000-0000-0000-0000-000000000010/0> <https://w3id.org/soc-testbed#rule> "meaning" .
+  <urn:soc:finding:00000000-0000-0000-0000-000000000010/0> <https://w3id.org/soc-testbed#strength> "must" .
 }
 <urn:soc:graph:comparison-targets> {
-  <urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateDecision> .
-  <urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <https://w3id.org/soc-testbed#accepted> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-  <urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <https://w3id.org/soc-testbed#finding> <urn:soc:finding:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa/0> .
-  <urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateDecision> .
-  <urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> <https://w3id.org/soc-testbed#accepted> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-  <urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> <https://w3id.org/soc-testbed#finding> <urn:soc:finding:58ff9a52-098a-47ff-8677-bf800063c70c/0> .
-  <urn:soc:event:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateDecision> .
-  <urn:soc:event:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> <https://w3id.org/soc-testbed#accepted> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-  <urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateDecision> .
-  <urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <https://w3id.org/soc-testbed#accepted> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-  <urn:soc:event:e5f9026e-1cd3-456f-869c-be04c74a2692> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateDecision> .
-  <urn:soc:event:e5f9026e-1cd3-456f-869c-be04c74a2692> <https://w3id.org/soc-testbed#accepted> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-  <urn:soc:finding:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa/0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateFinding> .
-  <urn:soc:finding:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa/0> <https://w3id.org/soc-testbed#detail> "chunk uses a superseded ruling in the affected scope" .
-  <urn:soc:finding:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa/0> <https://w3id.org/soc-testbed#outcome> "block" .
-  <urn:soc:finding:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa/0> <https://w3id.org/soc-testbed#rule> "impact" .
-  <urn:soc:finding:58ff9a52-098a-47ff-8677-bf800063c70c/0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateFinding> .
-  <urn:soc:finding:58ff9a52-098a-47ff-8677-bf800063c70c/0> <https://w3id.org/soc-testbed#detail> "chunk uses a superseded ruling in the affected scope" .
-  <urn:soc:finding:58ff9a52-098a-47ff-8677-bf800063c70c/0> <https://w3id.org/soc-testbed#outcome> "block" .
-  <urn:soc:finding:58ff9a52-098a-47ff-8677-bf800063c70c/0> <https://w3id.org/soc-testbed#rule> "impact" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000003> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateDecision> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000003> <https://w3id.org/soc-testbed#accepted> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000009> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateDecision> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000009> <https://w3id.org/soc-testbed#accepted> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000009> <https://w3id.org/soc-testbed#finding> <urn:soc:finding:00000000-0000-0000-0000-000000000009/0> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateDecision> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000c> <https://w3id.org/soc-testbed#accepted> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000c> <https://w3id.org/soc-testbed#finding> <urn:soc:finding:00000000-0000-0000-0000-00000000000c/0> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000e> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateDecision> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000e> <https://w3id.org/soc-testbed#accepted> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000010> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateDecision> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000010> <https://w3id.org/soc-testbed#accepted> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+  <urn:soc:finding:00000000-0000-0000-0000-000000000009/0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateFinding> .
+  <urn:soc:finding:00000000-0000-0000-0000-000000000009/0> <https://w3id.org/soc-testbed#detail> "chunk uses a superseded ruling in the affected scope" .
+  <urn:soc:finding:00000000-0000-0000-0000-000000000009/0> <https://w3id.org/soc-testbed#outcome> "block" .
+  <urn:soc:finding:00000000-0000-0000-0000-000000000009/0> <https://w3id.org/soc-testbed#rule> "impact" .
+  <urn:soc:finding:00000000-0000-0000-0000-00000000000c/0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateFinding> .
+  <urn:soc:finding:00000000-0000-0000-0000-00000000000c/0> <https://w3id.org/soc-testbed#detail> "chunk uses a superseded ruling in the affected scope" .
+  <urn:soc:finding:00000000-0000-0000-0000-00000000000c/0> <https://w3id.org/soc-testbed#outcome> "block" .
+  <urn:soc:finding:00000000-0000-0000-0000-00000000000c/0> <https://w3id.org/soc-testbed#rule> "impact" .
 }
 <urn:soc:graph:derived> {
   <urn:soc:commitment:D1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#Commitment> .
@@ -727,41 +727,41 @@
   <urn:soc:epoch:history/worker/4> <https://w3id.org/soc-testbed#executor> <urn:soc:instance:history/worker/model-small> .
   <urn:soc:epoch:history/worker/4> <https://w3id.org/soc-testbed#validFrom> "4"^^<http://www.w3.org/2001/XMLSchema#integer> .
   <urn:soc:graph:derived> <http://www.w3.org/ns/prov#wasDerivedFrom> <urn:soc:run:history> .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> <https://w3id.org/soc-testbed#kind> "term" .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#clauseId> "B1" .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
-  <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> <https://w3id.org/soc-testbed#text> "access token" .
-  <urn:soc:node:b3f2359f-5f91-4b7a-9aa7-01804e07e18c/cb0> <https://w3id.org/soc-testbed#kind> "term" .
-  <urn:soc:node:b3f2359f-5f91-4b7a-9aa7-01804e07e18c/cb0> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
-  <urn:soc:node:b3f2359f-5f91-4b7a-9aa7-01804e07e18c/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
-  <urn:soc:node:b3f2359f-5f91-4b7a-9aa7-01804e07e18c/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseId> "B1" .
-  <urn:soc:node:b3f2359f-5f91-4b7a-9aa7-01804e07e18c/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
-  <urn:soc:node:b3f2359f-5f91-4b7a-9aa7-01804e07e18c/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:node:b3f2359f-5f91-4b7a-9aa7-01804e07e18c/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
-  <urn:soc:node:b3f2359f-5f91-4b7a-9aa7-01804e07e18c/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#text> "access token" .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> <https://w3id.org/soc-testbed#kind> "term" .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#clauseId> "B1" .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
-  <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> <https://w3id.org/soc-testbed#text> "access token" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000001/cb0> <https://w3id.org/soc-testbed#kind> "term" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000001/cb0> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000001/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
+  <urn:soc:node:00000000-0000-0000-0000-000000000001/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseId> "B1" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000001/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
+  <urn:soc:node:00000000-0000-0000-0000-000000000001/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:node:00000000-0000-0000-0000-000000000001/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000001/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> <https://w3id.org/soc-testbed#text> "access token" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> <https://w3id.org/soc-testbed#kind> "term" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#clauseId> "B1" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
+  <urn:soc:node:00000000-0000-0000-0000-000000000005/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> <https://w3id.org/soc-testbed#text> "access token" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> <https://w3id.org/soc-testbed#kind> "term" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> <https://w3id.org/soc-testbed#parameters> "{\"term\": \"access token\"}" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#BriefCitation> .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#clauseId> "B1" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
+  <urn:soc:node:00000000-0000-0000-0000-00000000000a/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> <https://w3id.org/soc-testbed#text> "access token" .
   <urn:soc:version:D1/1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#CommitmentVersion> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#antecedent> "access token" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#approvalPresent> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#approver> <urn:soc:agent:client> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#authorizedVoter> <urn:soc:agent:client> .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:b3f2359f-5f91-4b7a-9aa7-01804e07e18c/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:b3f2359f-5f91-4b7a-9aa7-01804e07e18c/cb0> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:00000000-0000-0000-0000-000000000001/cb99c1375a4de4407927290f09693501f7a68791b6a0b7e1b80f893e37acc0dca2> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:00000000-0000-0000-0000-000000000001/cb0> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#commitment> <urn:soc:commitment:D1> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#consequent> "erişim jetonu" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#consistency> "SERIAL" .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#createdBy> <urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#createdBy> <urn:soc:event:00000000-0000-0000-0000-000000000001> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#evidence> "brief:B1" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#evidence> "source:9999-1-s01" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#hasSites> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
@@ -771,7 +771,7 @@
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#ruleKey> "{\"kind\":\"term\",\"parameters\":{\"term\":\"access token\"}}" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#scope> "access token" .
-  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:b3f2359f-5f91-4b7a-9aa7-01804e07e18c/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> .
+  <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:00000000-0000-0000-0000-000000000001/cbce907d6352dc78f0f561b1d1a51a6fa76a084c2213bc3bc963d4a6eb7d9fd2c> .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#state> "ratified" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#strength> "must" .
   <urn:soc:version:D1/1> <https://w3id.org/soc-testbed#successor> <urn:soc:version:D1/2> .
@@ -788,12 +788,12 @@
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#approvalPresent> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#approver> <urn:soc:agent:client> .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#authorizedVoter> <urn:soc:agent:client> .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:00000000-0000-0000-0000-000000000005/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:00000000-0000-0000-0000-000000000005/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#commitment> <urn:soc:commitment:D1> .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#consequent> "erişim belirteci" .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#consistency> "SERIAL" .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#createdBy> <urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec> .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#createdBy> <urn:soc:event:00000000-0000-0000-0000-000000000005> .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#evidence> "brief:B1" .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#evidence> "source:9999-1-s01" .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#hasSites> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
@@ -803,7 +803,7 @@
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#rendering> "erişim belirteci" .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#ruleKey> "{\"kind\":\"term\",\"parameters\":{\"term\":\"access token\"}}" .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#scope> "access token" .
-  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:bb959936-8228-476e-b4eb-a8a02ee242ec/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> .
+  <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:00000000-0000-0000-0000-000000000005/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#state> "ratified" .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#strength> "must" .
   <urn:soc:version:D1/2> <https://w3id.org/soc-testbed#successor> <urn:soc:version:D1/3> .
@@ -820,12 +820,12 @@
   <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#approvalPresent> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
   <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#approver> <urn:soc:agent:client> .
   <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#authorizedVoter> <urn:soc:agent:client> .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#briefCitation> <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb261ef5c53746db97dd3bd6944758f62c2f13b05a77e73d2163c5672dc215bf0c9> .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#checkableRule> <urn:soc:node:00000000-0000-0000-0000-00000000000a/cb101ad1fab7a58ced172c4894b77c4d735cfe07ef1e899457739eab2f26995930b> .
   <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#commitment> <urn:soc:commitment:D1> .
   <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#consequent> "erişim jetonu" .
   <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#consistency> "SERIAL" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#createdBy> <urn:soc:event:6e14fed7-f5ad-4f6e-9188-adf836abf4a1> .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#createdBy> <urn:soc:event:00000000-0000-0000-0000-00000000000a> .
   <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#evidence> "brief:B1" .
   <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#evidence> "source:9999-1-s01" .
   <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#hasSites> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
@@ -835,7 +835,7 @@
   <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
   <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#ruleKey> "{\"kind\":\"term\",\"parameters\":{\"term\":\"access token\"}}" .
   <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#scope> "access token" .
-  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:6e14fed7-f5ad-4f6e-9188-adf836abf4a1/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> .
+  <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#sourceQuote> <urn:soc:node:00000000-0000-0000-0000-00000000000a/cbc302de8b381bec7b0c20196f957a9527fe7d31a497e82880d3ca16bdea01f069> .
   <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#state> "ratified" .
   <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#strength> "must" .
   <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#useSite> "9999-1-s01" .
@@ -846,102 +846,102 @@
   <urn:soc:version:D1/3> <https://w3id.org/soc-testbed#version> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
 }
 <urn:soc:graph:inputs> {
-  <urn:soc:decision:15412650-d747-481e-b884-61cd9450f49e/D1> <https://w3id.org/soc-testbed#commitmentId> "D1" .
-  <urn:soc:decision:15412650-d747-481e-b884-61cd9450f49e/D1> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
-  <urn:soc:decision:d2d809c4-6fca-4543-8cdb-395e10be1fa0/D1> <https://w3id.org/soc-testbed#commitmentId> "D1" .
-  <urn:soc:decision:d2d809c4-6fca-4543-8cdb-395e10be1fa0/D1> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
-  <urn:soc:decision:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/D1> <https://w3id.org/soc-testbed#commitmentId> "D1" .
-  <urn:soc:decision:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/D1> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#ChunkBuild> .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <http://www.w3.org/ns/prov#used> <urn:soc:version:D1/3> .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <https://w3id.org/soc-testbed#buildNumber> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <https://w3id.org/soc-testbed#decision> <urn:soc:decision:15412650-d747-481e-b884-61cd9450f49e/D1> .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <https://w3id.org/soc-testbed#eventType> "ChunkBuilt" .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <https://w3id.org/soc-testbed#ledgerSnapshot> "10"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <https://w3id.org/soc-testbed#outputRef> "chunk-1-3.json" .
-  <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> <https://w3id.org/soc-testbed#sequence> "15"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateContext> .
-  <urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
-  <urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <https://w3id.org/soc-testbed#build> <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> .
-  <urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
-  <urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <https://w3id.org/soc-testbed#eventType> "GateDecision" .
-  <urn:soc:event:235d5aaa-c7f8-4e62-9d1a-9ad2445b19aa> <https://w3id.org/soc-testbed#sequence> "12"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:2bdb476b-d97e-400c-b52c-1222869e5b31> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:2bdb476b-d97e-400c-b52c-1222869e5b31> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
-  <urn:soc:event:2bdb476b-d97e-400c-b52c-1222869e5b31> <https://w3id.org/soc-testbed#eventType> "ExecutorRebound" .
-  <urn:soc:event:2bdb476b-d97e-400c-b52c-1222869e5b31> <https://w3id.org/soc-testbed#sequence> "4"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateContext> .
-  <urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
-  <urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> <https://w3id.org/soc-testbed#build> <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> .
-  <urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
-  <urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> <https://w3id.org/soc-testbed#eventType> "GateDecision" .
-  <urn:soc:event:58ff9a52-098a-47ff-8677-bf800063c70c> <https://w3id.org/soc-testbed#sequence> "9"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:6e14fed7-f5ad-4f6e-9188-adf836abf4a1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:6e14fed7-f5ad-4f6e-9188-adf836abf4a1> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:client> .
-  <urn:soc:event:6e14fed7-f5ad-4f6e-9188-adf836abf4a1> <https://w3id.org/soc-testbed#eventType> "Revised" .
-  <urn:soc:event:6e14fed7-f5ad-4f6e-9188-adf836abf4a1> <https://w3id.org/soc-testbed#sequence> "10"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateContext> .
-  <urn:soc:event:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
-  <urn:soc:event:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> <https://w3id.org/soc-testbed#build> <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> .
-  <urn:soc:event:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
-  <urn:soc:event:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> <https://w3id.org/soc-testbed#eventType> "GateDecision" .
-  <urn:soc:event:7f73bfa2-c082-4e05-8d0e-15d976ee0e68> <https://w3id.org/soc-testbed#sequence> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateContext> .
-  <urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
-  <urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <https://w3id.org/soc-testbed#build> <urn:soc:event:15412650-d747-481e-b884-61cd9450f49e> .
-  <urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
-  <urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <https://w3id.org/soc-testbed#eventType> "GateDecision" .
-  <urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <https://w3id.org/soc-testbed#sequence> "16"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:client> .
-  <urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c> <https://w3id.org/soc-testbed#eventType> "Ratified" .
-  <urn:soc:event:b3f2359f-5f91-4b7a-9aa7-01804e07e18c> <https://w3id.org/soc-testbed#sequence> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:client> .
-  <urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec> <https://w3id.org/soc-testbed#eventType> "Revised" .
-  <urn:soc:event:bb959936-8228-476e-b4eb-a8a02ee242ec> <https://w3id.org/soc-testbed#sequence> "5"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#ChunkBuild> .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <http://www.w3.org/ns/prov#used> <urn:soc:version:D1/1> .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <https://w3id.org/soc-testbed#buildNumber> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <https://w3id.org/soc-testbed#decision> <urn:soc:decision:d2d809c4-6fca-4543-8cdb-395e10be1fa0/D1> .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <https://w3id.org/soc-testbed#eventType> "ChunkBuilt" .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <https://w3id.org/soc-testbed#ledgerSnapshot> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <https://w3id.org/soc-testbed#outputRef> "chunk-1-2.json" .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <https://w3id.org/soc-testbed#sequence> "13"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> <https://w3id.org/soc-testbed#validUntil> "15"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#ChunkBuild> .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <http://www.w3.org/ns/prov#used> <urn:soc:version:D1/1> .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <https://w3id.org/soc-testbed#buildNumber> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <https://w3id.org/soc-testbed#decision> <urn:soc:decision:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/D1> .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <https://w3id.org/soc-testbed#eventType> "ChunkBuilt" .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <https://w3id.org/soc-testbed#ledgerSnapshot> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <https://w3id.org/soc-testbed#outputRef> "chunk-1-1.json" .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <https://w3id.org/soc-testbed#sequence> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <https://w3id.org/soc-testbed#use> <urn:soc:use:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/0> .
-  <urn:soc:event:d8d328e2-ef18-4395-b124-f9de3fb0a4a2> <https://w3id.org/soc-testbed#validUntil> "13"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:event:e5f9026e-1cd3-456f-869c-be04c74a2692> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateContext> .
-  <urn:soc:event:e5f9026e-1cd3-456f-869c-be04c74a2692> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
-  <urn:soc:event:e5f9026e-1cd3-456f-869c-be04c74a2692> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
-  <urn:soc:event:e5f9026e-1cd3-456f-869c-be04c74a2692> <https://w3id.org/soc-testbed#build> <urn:soc:event:d2d809c4-6fca-4543-8cdb-395e10be1fa0> .
-  <urn:soc:event:e5f9026e-1cd3-456f-869c-be04c74a2692> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
-  <urn:soc:event:e5f9026e-1cd3-456f-869c-be04c74a2692> <https://w3id.org/soc-testbed#eventType> "GateDecision" .
-  <urn:soc:event:e5f9026e-1cd3-456f-869c-be04c74a2692> <https://w3id.org/soc-testbed#sequence> "14"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:use:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#UseSite> .
-  <urn:soc:use:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/0> <http://www.w3.org/ns/prov#used> <urn:soc:version:D1/1> .
-  <urn:soc:use:d8d328e2-ef18-4395-b124-f9de3fb0a4a2/0> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
+  <urn:soc:decision:00000000-0000-0000-0000-000000000002/D1> <https://w3id.org/soc-testbed#commitmentId> "D1" .
+  <urn:soc:decision:00000000-0000-0000-0000-000000000002/D1> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
+  <urn:soc:decision:00000000-0000-0000-0000-00000000000d/D1> <https://w3id.org/soc-testbed#commitmentId> "D1" .
+  <urn:soc:decision:00000000-0000-0000-0000-00000000000d/D1> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
+  <urn:soc:decision:00000000-0000-0000-0000-00000000000f/D1> <https://w3id.org/soc-testbed#commitmentId> "D1" .
+  <urn:soc:decision:00000000-0000-0000-0000-00000000000f/D1> <https://w3id.org/soc-testbed#rendering> "erişim jetonu" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000001> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:client> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000001> <https://w3id.org/soc-testbed#eventType> "Ratified" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000001> <https://w3id.org/soc-testbed#sequence> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#ChunkBuild> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <http://www.w3.org/ns/prov#used> <urn:soc:version:D1/1> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <https://w3id.org/soc-testbed#buildNumber> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <https://w3id.org/soc-testbed#decision> <urn:soc:decision:00000000-0000-0000-0000-000000000002/D1> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <https://w3id.org/soc-testbed#eventType> "ChunkBuilt" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <https://w3id.org/soc-testbed#ledgerSnapshot> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <https://w3id.org/soc-testbed#outputRef> "chunk-1-1.json" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <https://w3id.org/soc-testbed#sequence> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <https://w3id.org/soc-testbed#use> <urn:soc:use:00000000-0000-0000-0000-000000000002/0> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000002> <https://w3id.org/soc-testbed#validUntil> "13"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000003> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateContext> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000003> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000003> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000003> <https://w3id.org/soc-testbed#build> <urn:soc:event:00000000-0000-0000-0000-000000000002> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000003> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000003> <https://w3id.org/soc-testbed#eventType> "GateDecision" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000003> <https://w3id.org/soc-testbed#sequence> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000004> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000004> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000004> <https://w3id.org/soc-testbed#eventType> "ExecutorRebound" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000004> <https://w3id.org/soc-testbed#sequence> "4"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000005> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000005> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:client> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000005> <https://w3id.org/soc-testbed#eventType> "Revised" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000005> <https://w3id.org/soc-testbed#sequence> "5"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000009> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateContext> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000009> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000009> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000009> <https://w3id.org/soc-testbed#build> <urn:soc:event:00000000-0000-0000-0000-000000000002> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000009> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000009> <https://w3id.org/soc-testbed#eventType> "GateDecision" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000009> <https://w3id.org/soc-testbed#sequence> "9"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000a> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000a> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:client> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000a> <https://w3id.org/soc-testbed#eventType> "Revised" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000a> <https://w3id.org/soc-testbed#sequence> "10"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateContext> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000c> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000c> <https://w3id.org/soc-testbed#build> <urn:soc:event:00000000-0000-0000-0000-000000000002> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000c> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000c> <https://w3id.org/soc-testbed#eventType> "GateDecision" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000c> <https://w3id.org/soc-testbed#sequence> "12"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#ChunkBuild> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <http://www.w3.org/ns/prov#used> <urn:soc:version:D1/1> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <https://w3id.org/soc-testbed#buildNumber> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <https://w3id.org/soc-testbed#decision> <urn:soc:decision:00000000-0000-0000-0000-00000000000d/D1> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <https://w3id.org/soc-testbed#eventType> "ChunkBuilt" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <https://w3id.org/soc-testbed#ledgerSnapshot> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <https://w3id.org/soc-testbed#outputRef> "chunk-1-2.json" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <https://w3id.org/soc-testbed#sequence> "13"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000d> <https://w3id.org/soc-testbed#validUntil> "15"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000e> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateContext> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000e> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000e> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000e> <https://w3id.org/soc-testbed#build> <urn:soc:event:00000000-0000-0000-0000-00000000000d> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000e> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000e> <https://w3id.org/soc-testbed#eventType> "GateDecision" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000e> <https://w3id.org/soc-testbed#sequence> "14"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#ChunkBuild> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <http://www.w3.org/ns/prov#used> <urn:soc:version:D1/3> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <https://w3id.org/soc-testbed#buildNumber> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <https://w3id.org/soc-testbed#decision> <urn:soc:decision:00000000-0000-0000-0000-00000000000f/D1> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <https://w3id.org/soc-testbed#eventType> "ChunkBuilt" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <https://w3id.org/soc-testbed#ledgerSnapshot> "10"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <https://w3id.org/soc-testbed#outputRef> "chunk-1-3.json" .
+  <urn:soc:event:00000000-0000-0000-0000-00000000000f> <https://w3id.org/soc-testbed#sequence> "15"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000010> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateContext> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000010> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#LedgerEvent> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000010> <https://w3id.org/soc-testbed#actor> <urn:soc:agent:worker> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000010> <https://w3id.org/soc-testbed#build> <urn:soc:event:00000000-0000-0000-0000-00000000000f> .
+  <urn:soc:event:00000000-0000-0000-0000-000000000010> <https://w3id.org/soc-testbed#chunkId> "chunk-1" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000010> <https://w3id.org/soc-testbed#eventType> "GateDecision" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000010> <https://w3id.org/soc-testbed#sequence> "16"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:use:00000000-0000-0000-0000-000000000002/0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#UseSite> .
+  <urn:soc:use:00000000-0000-0000-0000-000000000002/0> <http://www.w3.org/ns/prov#used> <urn:soc:version:D1/1> .
+  <urn:soc:use:00000000-0000-0000-0000-000000000002/0> <https://w3id.org/soc-testbed#sentenceId> "9999-1-s01" .
 }
 <urn:soc:graph:meta> {
   <https://w3id.org/soc-testbed#> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
@@ -1504,10 +1504,10 @@
   <urn:soc:sentence:9999-2-s04> <https://w3id.org/soc-testbed#text> "The exception applies only to native public clients." .
 }
 <urn:soc:graph:text-inputs> {
-  <urn:soc:event:a45a0198-0feb-4e91-b5c3-cf546e164f9d> <https://w3id.org/soc-testbed#finding> <urn:soc:finding:a45a0198-0feb-4e91-b5c3-cf546e164f9d/0> .
-  <urn:soc:finding:a45a0198-0feb-4e91-b5c3-cf546e164f9d/0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateFinding> .
-  <urn:soc:finding:a45a0198-0feb-4e91-b5c3-cf546e164f9d/0> <https://w3id.org/soc-testbed#detail> "Missing model" .
-  <urn:soc:finding:a45a0198-0feb-4e91-b5c3-cf546e164f9d/0> <https://w3id.org/soc-testbed#outcome> "held" .
-  <urn:soc:finding:a45a0198-0feb-4e91-b5c3-cf546e164f9d/0> <https://w3id.org/soc-testbed#rule> "meaning" .
-  <urn:soc:finding:a45a0198-0feb-4e91-b5c3-cf546e164f9d/0> <https://w3id.org/soc-testbed#strength> "must" .
+  <urn:soc:event:00000000-0000-0000-0000-000000000010> <https://w3id.org/soc-testbed#finding> <urn:soc:finding:00000000-0000-0000-0000-000000000010/0> .
+  <urn:soc:finding:00000000-0000-0000-0000-000000000010/0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/soc-testbed#GateFinding> .
+  <urn:soc:finding:00000000-0000-0000-0000-000000000010/0> <https://w3id.org/soc-testbed#detail> "Missing model" .
+  <urn:soc:finding:00000000-0000-0000-0000-000000000010/0> <https://w3id.org/soc-testbed#outcome> "held" .
+  <urn:soc:finding:00000000-0000-0000-0000-000000000010/0> <https://w3id.org/soc-testbed#rule> "meaning" .
+  <urn:soc:finding:00000000-0000-0000-0000-000000000010/0> <https://w3id.org/soc-testbed#strength> "must" .
 }

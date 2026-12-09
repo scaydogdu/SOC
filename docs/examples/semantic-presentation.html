@@ -1,0 +1,1504 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>SOC semantic evidence — presentation</title><style>body{font:16px/1.5 system-ui,sans-serif;background:#f4f3ef;color:#172b36;margin:0}main{max-width:1250px;margin:auto;padding:36px}h1,h2,h3{color:#163e4b}section,details{background:white;border:1px solid #d1d9d8;border-radius:8px;padding:20px;margin:16px 0}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #d1d9d8;text-align:left;padding:9px;vertical-align:top}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f1f4f4;padding:12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.good{color:#176442}.bad{color:#9e2432}small{color:#52616b}@media(max-width:700px){.pair{grid-template-columns:1fr}main{padding:12px}}
+.headline{font-size:1.3rem}.scroll{overflow-x:auto;max-width:100%}.scroll table{min-width:650px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center}
+.fact{background:#edf4f4;border:1px solid #96b4b8;border-radius:8px;padding:14px;min-width:0}
+.arrow{font-size:2rem;color:#335966}.flow pre{font-size:13px}
+@media(max-width:760px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}}
+</style></head><body><main><h1>SOC semantic evidence — presentation</h1><section id="headline"><h2>Recorded evidence and agreement</h2><p class="headline">11 sources · 31 builds · 41 gate checks · 41 agree</p><p>41 gate checks; 14 involve a stale build; 20 involve a structural block; 1 refusals are driven by text findings taken as input. These populations can overlap.</p><p>Source group: scripted. 41 agree; 41 gate checks; 14 involve a stale build; 20 involve a structural block; 1 refusals are driven by text findings taken as input. These populations can overlap.</p></section><section id="worked-question"><h2>Who approved the governing version, and what evidence supports it?</h2><p>CQ2 joins versions, approval participants and quoted evidence from recorded public artifacts.</p><h3>SPARQL question</h3><pre># Who proposed/approved each version, and what episode text supports it?
+PREFIX soc: &lt;https://w3id.org/soc-testbed#&gt;
+PREFIX prov: &lt;http://www.w3.org/ns/prov#&gt;
+SELECT DISTINCT ?version ?proposer ?approver ?evidence ?sentence ?quote WHERE {
+?version a soc:CommitmentVersion; soc:proposer ?proposer .
+OPTIONAL { ?version soc:approver ?approver }
+OPTIONAL { ?version soc:evidence ?evidence }
+OPTIONAL { ?version soc:sourceQuote ?q . ?q soc:sentenceId ?sentence; soc:text ?quote .
+ ?source a soc:Sentence; soc:sentenceId ?sentence; soc:text ?sourceText . FILTER(CONTAINS(?sourceText, ?quote)) }
+}
+</pre><p>Source: history</p><div class="pair"><div><h3>SPARQL answer</h3><pre>[
+  {
+    &quot;approver&quot;: &quot;urn:soc:agent:client&quot;,
+    &quot;evidence&quot;: &quot;brief:B1&quot;,
+    &quot;proposer&quot;: &quot;urn:soc:agent:worker&quot;,
+    &quot;quote&quot;: &quot;access token&quot;,
+    &quot;sentence&quot;: &quot;9999-1-s01&quot;,
+    &quot;version&quot;: &quot;urn:soc:version:D1/1&quot;
+  },
+  {
+    &quot;approver&quot;: &quot;urn:soc:agent:client&quot;,
+    &quot;evidence&quot;: &quot;source:9999-1-s01&quot;,
+    &quot;proposer&quot;: &quot;urn:soc:agent:worker&quot;,
+    &quot;quote&quot;: &quot;access token&quot;,
+    &quot;sentence&quot;: &quot;9999-1-s01&quot;,
+    &quot;version&quot;: &quot;urn:soc:version:D1/1&quot;
+  },
+  {
+    &quot;approver&quot;: &quot;urn:soc:agent:client&quot;,
+    &quot;evidence&quot;: &quot;brief:B1&quot;,
+    &quot;proposer&quot;: &quot;urn:soc:agent:worker&quot;,
+    &quot;quote&quot;: &quot;access token&quot;,
+    &quot;sentence&quot;: &quot;9999-1-s01&quot;,
+    &quot;version&quot;: &quot;urn:soc:version:D1/2&quot;
+  },
+  {
+    &quot;approver&quot;: &quot;urn:soc:agent:client&quot;,
+    &quot;evidence&quot;: &quot;source:9999-1-s01&quot;,
+    &quot;proposer&quot;: &quot;urn:soc:agent:worker&quot;,
+    &quot;quote&quot;: &quot;access token&quot;,
+    &quot;sentence&quot;: &quot;9999-1-s01&quot;,
+    &quot;version&quot;: &quot;urn:soc:version:D1/2&quot;
+  },
+  {
+    &quot;approver&quot;: &quot;urn:soc:agent:client&quot;,
+    &quot;evidence&quot;: &quot;brief:B1&quot;,
+    &quot;proposer&quot;: &quot;urn:soc:agent:worker&quot;,
+    &quot;quote&quot;: &quot;access token&quot;,
+    &quot;sentence&quot;: &quot;9999-1-s01&quot;,
+    &quot;version&quot;: &quot;urn:soc:version:D1/3&quot;
+  },
+  {
+    &quot;approver&quot;: &quot;urn:soc:agent:client&quot;,
+    &quot;evidence&quot;: &quot;source:9999-1-s01&quot;,
+    &quot;proposer&quot;: &quot;urn:soc:agent:worker&quot;,
+    &quot;quote&quot;: &quot;access token&quot;,
+    &quot;sentence&quot;: &quot;9999-1-s01&quot;,
+    &quot;version&quot;: &quot;urn:soc:version:D1/3&quot;
+  }
+]</pre></div><div><h3>Python answer</h3><pre>[
+  {
+    &quot;approver&quot;: &quot;urn:soc:agent:client&quot;,
+    &quot;evidence&quot;: &quot;brief:B1&quot;,
+    &quot;proposer&quot;: &quot;urn:soc:agent:worker&quot;,
+    &quot;quote&quot;: &quot;access token&quot;,
+    &quot;sentence&quot;: &quot;9999-1-s01&quot;,
+    &quot;version&quot;: &quot;urn:soc:version:D1/1&quot;
+  },
+  {
+    &quot;approver&quot;: &quot;urn:soc:agent:client&quot;,
+    &quot;evidence&quot;: &quot;source:9999-1-s01&quot;,
+    &quot;proposer&quot;: &quot;urn:soc:agent:worker&quot;,
+    &quot;quote&quot;: &quot;access token&quot;,
+    &quot;sentence&quot;: &quot;9999-1-s01&quot;,
+    &quot;version&quot;: &quot;urn:soc:version:D1/1&quot;
+  },
+  {
+    &quot;approver&quot;: &quot;urn:soc:agent:client&quot;,
+    &quot;evidence&quot;: &quot;brief:B1&quot;,
+    &quot;proposer&quot;: &quot;urn:soc:agent:worker&quot;,
+    &quot;quote&quot;: &quot;access token&quot;,
+    &quot;sentence&quot;: &quot;9999-1-s01&quot;,
+    &quot;version&quot;: &quot;urn:soc:version:D1/2&quot;
+  },
+  {
+    &quot;approver&quot;: &quot;urn:soc:agent:client&quot;,
+    &quot;evidence&quot;: &quot;source:9999-1-s01&quot;,
+    &quot;proposer&quot;: &quot;urn:soc:agent:worker&quot;,
+    &quot;quote&quot;: &quot;access token&quot;,
+    &quot;sentence&quot;: &quot;9999-1-s01&quot;,
+    &quot;version&quot;: &quot;urn:soc:version:D1/2&quot;
+  },
+  {
+    &quot;approver&quot;: &quot;urn:soc:agent:client&quot;,
+    &quot;evidence&quot;: &quot;brief:B1&quot;,
+    &quot;proposer&quot;: &quot;urn:soc:agent:worker&quot;,
+    &quot;quote&quot;: &quot;access token&quot;,
+    &quot;sentence&quot;: &quot;9999-1-s01&quot;,
+    &quot;version&quot;: &quot;urn:soc:version:D1/3&quot;
+  },
+  {
+    &quot;approver&quot;: &quot;urn:soc:agent:client&quot;,
+    &quot;evidence&quot;: &quot;source:9999-1-s01&quot;,
+    &quot;proposer&quot;: &quot;urn:soc:agent:worker&quot;,
+    &quot;quote&quot;: &quot;access token&quot;,
+    &quot;sentence&quot;: &quot;9999-1-s01&quot;,
+    &quot;version&quot;: &quot;urn:soc:version:D1/3&quot;
+  }
+]</pre></div></div></section><section id="shadow-picture"><h2>The shadow gate in one picture</h2><p>Source: history. Build and revision facts are recorded inputs; staleness and structural blocks are recomputed by SPARQL. Code is the original Python oracle.</p><div class="flow" role="group" aria-label="Build followed by revision and gate verdicts"><div class="fact"><h3>Build — input</h3><pre>{
+  &quot;chunk&quot;: &quot;chunk-1&quot;,
+  &quot;number&quot;: 1,
+  &quot;sequence&quot;: 2,
+  &quot;uses&quot;: [
+    {
+      &quot;commitment_id&quot;: &quot;D1&quot;,
+      &quot;version&quot;: 1
+    }
+  ]
+}</pre></div><div class="arrow" aria-hidden="true">→</div><div class="fact"><h3>Revision — input</h3><pre>[
+  {
+    &quot;commitment&quot;: &quot;D1&quot;,
+    &quot;rendering&quot;: &quot;erişim belirteci&quot;,
+    &quot;sequence&quot;: 5,
+    &quot;state&quot;: &quot;ratified&quot;,
+    &quot;strength&quot;: &quot;must&quot;,
+    &quot;version&quot;: 2
+  }
+]</pre></div><div class="arrow" aria-hidden="true">→</div><div class="fact"><h3>Gate verdicts</h3><p>SPARQL — recomputed</p><pre>{
+  &quot;accepted&quot;: false,
+  &quot;current_only_stale&quot;: true,
+  &quot;stale&quot;: true,
+  &quot;structural&quot;: [
+    [
+      &quot;impact&quot;,
+      &quot;&quot;,
+      &quot;block&quot;
+    ]
+  ]
+}</pre><p>Python — comparison target</p><pre>{
+  &quot;accepted&quot;: false,
+  &quot;build&quot;: 1,
+  &quot;chunk&quot;: &quot;chunk-1&quot;,
+  &quot;recorded_structural&quot;: [
+    [
+      &quot;impact&quot;,
+      &quot;&quot;,
+      &quot;block&quot;
+    ]
+  ],
+  &quot;sequence&quot;: 9,
+  &quot;stale&quot;: true,
+  &quot;structural&quot;: [
+    [
+      &quot;impact&quot;,
+      &quot;&quot;,
+      &quot;block&quot;
+    ]
+  ],
+  &quot;text_refusal&quot;: false
+}</pre></div></div></section><section id="fault-matrix"><div class="scroll"><h2>Generated fault-injection matrix</h2><p>Each applicable cell records an executed check. Detection credit requires a clean original baseline for the same layer, and shadow-gate credit requires baseline gate observations. Failed or unassessed baselines are retained in the evidence and receive N/A. N/A also covers checks that cannot be exercised for that representation. Store checks are isolated with runtime SHACL disabled in an ephemeral replay. Anonymous SHACL shapes use canonical blank-node identifiers, and runtime findings are sorted by event and shape. No recorded ledger is edited. For RDF-export-only faults, the ledger cannot record them; SHACL-SPARQL names the broken rule if the exported RDF is edited. For faults made by editing a recorded ledger, the hash chain detects every such edit; other layers add which rule broke. Graph-only faults do not receive hash-chain or model credit.</p><table><tr><th>Corruption</th><th>Representation</th><th>pydantic</th><th>store</th><th>hash_chain</th><th>runtime_shacl_core</th><th>analysis_shacl_sparql</th><th>shadow_gate</th></tr><tr><td>Non owner ratifier</td><td>ledger and RDF</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>Overlapping version interval</td><td>RDF export only</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>Gapped version interval</td><td>RDF export only</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>Revision cycle</td><td>RDF export only</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>Revision branch</td><td>RDF export only</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>Unauthorized voter</td><td>ledger and RDF</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>Supporter abstains</td><td>ledger and RDF</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>Quote one character</td><td>ledger and RDF</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>Quote unknown sentence</td><td>ledger and RDF</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>Missing ratified quote</td><td>ledger and RDF</td><td>not caught</td><td>not caught</td><td>caught</td><td>caught</td><td>caught</td><td>not caught</td></tr><tr><td>Missing ratified rule</td><td>ledger and RDF</td><td>not caught</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td></tr><tr><td>Invalid state</td><td>ledger and RDF</td><td>caught</td><td>caught</td><td>caught</td><td>caught</td><td>not caught</td><td>N/A</td></tr><tr><td>Build before used version</td><td>ledger and RDF</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>Unknown use site</td><td>ledger and RDF</td><td>not caught</td><td>caught</td><td>caught</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>Overlapping executor epochs</td><td>RDF export only</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>caught</td><td>not caught</td></tr><tr><td>Remove stale mark</td><td>ledger and RDF</td><td>not caught</td><td>not caught</td><td>caught</td><td>not caught</td><td>not caught</td><td>caught</td></tr><tr><td>Flip recorded acceptance</td><td>ledger and RDF</td><td>not caught</td><td>not caught</td><td>caught</td><td>not caught</td><td>not caught</td><td>caught</td></tr><tr><td>Remove authority binding</td><td>RDF export only</td><td>N/A</td><td>N/A</td><td>N/A</td><td>not caught</td><td>not caught</td><td>caught</td></tr></table><pre>[
+  {
+    &quot;caught_by_any&quot;: 12,
+    &quot;faults&quot;: 12,
+    &quot;representation&quot;: &quot;ledger and RDF&quot;,
+    &quot;tested&quot;: 12
+  },
+  {
+    &quot;caught_by_any&quot;: 6,
+    &quot;faults&quot;: 6,
+    &quot;representation&quot;: &quot;RDF export only&quot;,
+    &quot;tested&quot;: 6
+  }
+]</pre><details><summary>Executed evidence and reasons</summary><pre>[
+  {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
+    &quot;caught_by_any&quot;: true,
+    &quot;fault&quot;: &quot;non-owner-ratifier&quot;,
+    &quot;layers&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: [
+          &quot;https://w3id.org/soc-testbed#AnalysisAuthorityShape&quot;
+        ]
+      },
+      &quot;hash_chain&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: &quot;ValueError: broken sequence/hash chain&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: &quot;AuthorityError: ruling requires verified approval for its operation&quot;
+      }
+    },
+    &quot;representation&quot;: &quot;ledger and RDF&quot;,
+    &quot;source&quot;: &quot;history&quot;,
+    &quot;tested&quot;: true
+  },
+  {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
+    &quot;caught_by_any&quot;: true,
+    &quot;fault&quot;: &quot;overlapping-version-interval&quot;,
+    &quot;layers&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: [
+          &quot;https://w3id.org/soc-testbed#AnalysisIntervalsShape&quot;
+        ]
+      },
+      &quot;hash_chain&quot;: {
+        &quot;caught&quot;: null,
+        &quot;reason&quot;: &quot;Graph-only mutation; ledger not edited&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;caught&quot;: null,
+        &quot;reason&quot;: &quot;Graph-only mutation; no corresponding payload field&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;caught&quot;: null,
+        &quot;reason&quot;: &quot;No writable store API for graph-only fact&quot;
+      }
+    },
+    &quot;representation&quot;: &quot;RDF export only&quot;,
+    &quot;source&quot;: &quot;history&quot;,
+    &quot;tested&quot;: true
+  },
+  {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
+    &quot;caught_by_any&quot;: true,
+    &quot;fault&quot;: &quot;gapped-version-interval&quot;,
+    &quot;layers&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: [
+          &quot;https://w3id.org/soc-testbed#AnalysisIntervalsShape&quot;
+        ]
+      },
+      &quot;hash_chain&quot;: {
+        &quot;caught&quot;: null,
+        &quot;reason&quot;: &quot;Graph-only mutation; ledger not edited&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;caught&quot;: null,
+        &quot;reason&quot;: &quot;Graph-only mutation; no corresponding payload field&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;caught&quot;: null,
+        &quot;reason&quot;: &quot;No writable store API for graph-only fact&quot;
+      }
+    },
+    &quot;representation&quot;: &quot;RDF export only&quot;,
+    &quot;source&quot;: &quot;history&quot;,
+    &quot;tested&quot;: true
+  },
+  {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
+    &quot;caught_by_any&quot;: true,
+    &quot;fault&quot;: &quot;revision-cycle&quot;,
+    &quot;layers&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: [
+          &quot;https://w3id.org/soc-testbed#AnalysisChainShape&quot;,
+          &quot;https://w3id.org/soc-testbed#AnalysisIntervalsShape&quot;
+        ]
+      },
+      &quot;hash_chain&quot;: {
+        &quot;caught&quot;: null,
+        &quot;reason&quot;: &quot;Graph-only mutation; ledger not edited&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;caught&quot;: null,
+        &quot;reason&quot;: &quot;Graph-only mutation; no corresponding payload field&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;caught&quot;: null,
+        &quot;reason&quot;: &quot;No writable store API for graph-only fact&quot;
+      }
+    },
+    &quot;representation&quot;: &quot;RDF export only&quot;,
+    &quot;source&quot;: &quot;history&quot;,
+    &quot;tested&quot;: true
+  },
+  {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
+    &quot;caught_by_any&quot;: true,
+    &quot;fault&quot;: &quot;revision-branch&quot;,
+    &quot;layers&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: [
+          &quot;https://w3id.org/soc-testbed#AnalysisChainShape&quot;,
+          &quot;https://w3id.org/soc-testbed#AnalysisIntervalsShape&quot;
+        ]
+      },
+      &quot;hash_chain&quot;: {
+        &quot;caught&quot;: null,
+        &quot;reason&quot;: &quot;Graph-only mutation; ledger not edited&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;caught&quot;: null,
+        &quot;reason&quot;: &quot;Graph-only mutation; no corresponding payload field&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;caught&quot;: null,
+        &quot;reason&quot;: &quot;No writable store API for graph-only fact&quot;
+      }
+    },
+    &quot;representation&quot;: &quot;RDF export only&quot;,
+    &quot;source&quot;: &quot;history&quot;,
+    &quot;tested&quot;: true
+  },
+  {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 7,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
+    &quot;caught_by_any&quot;: true,
+    &quot;fault&quot;: &quot;unauthorized-voter&quot;,
+    &quot;layers&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: [
+          &quot;https://w3id.org/soc-testbed#AnalysisApprovalBallotsShape&quot;,
+          &quot;https://w3id.org/soc-testbed#AnalysisBallotsShape&quot;
+        ]
+      },
+      &quot;hash_chain&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: &quot;ValueError: broken sequence/hash chain&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: &quot;AuthorityError: triad approvals must match the recorded ballots&quot;
+      }
+    },
+    &quot;representation&quot;: &quot;ledger and RDF&quot;,
+    &quot;source&quot;: &quot;normative&quot;,
+    &quot;tested&quot;: true
+  },
+  {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 7,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
+    &quot;caught_by_any&quot;: true,
+    &quot;fault&quot;: &quot;supporter-abstains&quot;,
+    &quot;layers&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: [
+          &quot;https://w3id.org/soc-testbed#AnalysisApprovalBallotsShape&quot;,
+          &quot;https://w3id.org/soc-testbed#AnalysisBallotsShape&quot;
+        ]
+      },
+      &quot;hash_chain&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: &quot;ValueError: broken sequence/hash chain&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: &quot;AuthorityError: triad approvals must match the recorded ballots&quot;
+      }
+    },
+    &quot;representation&quot;: &quot;ledger and RDF&quot;,
+    &quot;source&quot;: &quot;normative&quot;,
+    &quot;tested&quot;: true
+  },
+  {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
+    &quot;caught_by_any&quot;: true,
+    &quot;fault&quot;: &quot;quote-one-character&quot;,
+    &quot;layers&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: [
+          &quot;https://w3id.org/soc-testbed#AnalysisEvidenceShape&quot;
+        ]
+      },
+      &quot;hash_chain&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: &quot;ValueError: broken sequence/hash chain&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: &quot;ValueError: source quote is not verbatim in the named sentence&quot;
+      }
+    },
+    &quot;representation&quot;: &quot;ledger and RDF&quot;,
+    &quot;source&quot;: &quot;history&quot;,
+    &quot;tested&quot;: true
+  },
+  {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
+    &quot;caught_by_any&quot;: true,
+    &quot;fault&quot;: &quot;quote-unknown-sentence&quot;,
+    &quot;layers&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: [
+          &quot;https://w3id.org/soc-testbed#AnalysisEvidenceShape&quot;
+        ]
+      },
+      &quot;hash_chain&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: &quot;ValueError: broken sequence/hash chain&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: &quot;ValueError: source quote is not verbatim in the named sentence&quot;
+      }
+    },
+    &quot;representation&quot;: &quot;ledger and RDF&quot;,
+    &quot;source&quot;: &quot;history&quot;,
+    &quot;tested&quot;: true
+  },
+  {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
+    &quot;caught_by_any&quot;: true,
+    &quot;fault&quot;: &quot;missing-ratified-quote&quot;,
+    &quot;layers&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: [
+          &quot;https://w3id.org/soc-testbed#AnalysisEvidenceShape&quot;
+        ]
+      },
+      &quot;hash_chain&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: &quot;ValueError: broken sequence/hash chain&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: [
+          {
+            &quot;event&quot;: &quot;urn:soc:event:00000000-0000-0000-0000-000000000001&quot;,
+            &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedQuoteShape&quot;
+          },
+          {
+            &quot;event&quot;: &quot;urn:soc:event:00000000-0000-0000-0000-000000000002&quot;,
+            &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedQuoteShape&quot;
+          },
+          {
+            &quot;event&quot;: &quot;urn:soc:event:00000000-0000-0000-0000-000000000005&quot;,
+            &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedQuoteShape&quot;
+          },
+          {
+            &quot;event&quot;: &quot;urn:soc:event:00000000-0000-0000-0000-000000000007&quot;,
+            &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedQuoteShape&quot;
+          },
+          {
+            &quot;event&quot;: &quot;urn:soc:event:00000000-0000-0000-0000-00000000000d&quot;,
+            &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedQuoteShape&quot;
+          }
+        ]
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
+    &quot;representation&quot;: &quot;ledger and RDF&quot;,
+    &quot;source&quot;: &quot;history&quot;,
+    &quot;tested&quot;: true
+  },
+  {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
+    &quot;caught_by_any&quot;: true,
+    &quot;fault&quot;: &quot;missing-ratified-rule&quot;,
+    &quot;layers&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: &quot;ValueError: broken sequence/hash chain&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: [
+          {
+            &quot;event&quot;: &quot;urn:soc:event:00000000-0000-0000-0000-000000000001&quot;,
+            &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedRuleShape&quot;
+          },
+          {
+            &quot;event&quot;: &quot;urn:soc:event:00000000-0000-0000-0000-000000000002&quot;,
+            &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedRuleShape&quot;
+          },
+          {
+            &quot;event&quot;: &quot;urn:soc:event:00000000-0000-0000-0000-000000000005&quot;,
+            &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedRuleShape&quot;
+          },
+          {
+            &quot;event&quot;: &quot;urn:soc:event:00000000-0000-0000-0000-000000000007&quot;,
+            &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedRuleShape&quot;
+          },
+          {
+            &quot;event&quot;: &quot;urn:soc:event:00000000-0000-0000-0000-00000000000d&quot;,
+            &quot;shape&quot;: &quot;https://w3id.org/soc-testbed#RatifiedRuleShape&quot;
+          }
+        ]
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: [
+          {
+            &quot;agreement&quot;: false,
+            &quot;cause&quot;: &quot;Unresolved mismatch: inspect primitive RDF, query, and code history; no runtime patch applied.&quot;,
+            &quot;code&quot;: {
+              &quot;accepted&quot;: true,
+              &quot;build&quot;: 2,
+              &quot;chunk&quot;: &quot;chunk-1&quot;,
+              &quot;recorded_structural&quot;: [],
+              &quot;sequence&quot;: 14,
+              &quot;stale&quot;: true,
+              &quot;structural&quot;: [
+                [
+                  &quot;impact&quot;,
+                  &quot;&quot;,
+                  &quot;block&quot;
+                ]
+              ],
+              &quot;text_refusal&quot;: false
+            },
+            &quot;event&quot;: &quot;urn:soc:event:00000000-0000-0000-0000-00000000000e&quot;,
+            &quot;sparql&quot;: {
+              &quot;accepted&quot;: true,
+              &quot;current_only_stale&quot;: false,
+              &quot;stale&quot;: false,
+              &quot;structural&quot;: []
+            }
+          }
+        ]
+      },
+      &quot;store&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
+    &quot;representation&quot;: &quot;ledger and RDF&quot;,
+    &quot;source&quot;: &quot;history&quot;,
+    &quot;tested&quot;: true
+  },
+  {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
+    &quot;caught_by_any&quot;: true,
+    &quot;fault&quot;: &quot;invalid-state&quot;,
+    &quot;layers&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: &quot;ValueError: broken sequence/hash chain&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: &quot;ValidationError: 1 validation error for VersionChange\nversion.state\n  Input should be &#x27;proposed&#x27;, &#x27;provisional&#x27;, &#x27;ratified&#x27;, &#x27;contested&#x27;, &#x27;amended&#x27;, &#x27;superseded&#x27; or &#x27;revoked&#x27; [type=literal_error, input_value=&#x27;not-a-state&#x27;, input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: [
+          {
+            &quot;event&quot;: &quot;urn:soc:event:00000000-0000-0000-0000-000000000001&quot;,
+            &quot;shape&quot;: &quot;_:cb1e75f8cf5a0a84c22f760e2c6fd64101baf7302dcfd2f546871a89c9d66ba9b04&quot;
+          },
+          {
+            &quot;event&quot;: &quot;urn:soc:event:00000000-0000-0000-0000-000000000002&quot;,
+            &quot;shape&quot;: &quot;_:cb1e75f8cf5a0a84c22f760e2c6fd64101baf7302dcfd2f546871a89c9d66ba9b04&quot;
+          },
+          {
+            &quot;event&quot;: &quot;urn:soc:event:00000000-0000-0000-0000-000000000005&quot;,
+            &quot;shape&quot;: &quot;_:cb1e75f8cf5a0a84c22f760e2c6fd64101baf7302dcfd2f546871a89c9d66ba9b04&quot;
+          },
+          {
+            &quot;event&quot;: &quot;urn:soc:event:00000000-0000-0000-0000-000000000007&quot;,
+            &quot;shape&quot;: &quot;_:cb1e75f8cf5a0a84c22f760e2c6fd64101baf7302dcfd2f546871a89c9d66ba9b04&quot;
+          },
+          {
+            &quot;event&quot;: &quot;urn:soc:event:00000000-0000-0000-0000-00000000000d&quot;,
+            &quot;shape&quot;: &quot;_:cb1e75f8cf5a0a84c22f760e2c6fd64101baf7302dcfd2f546871a89c9d66ba9b04&quot;
+          }
+        ]
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;caught&quot;: null,
+        &quot;reason&quot;: &quot;Cannot form a gate comparison: 1 validation error for VersionChange\nversion.state\n  Input should be &#x27;proposed&#x27;, &#x27;provisional&#x27;, &#x27;ratified&#x27;, &#x27;contested&#x27;, &#x27;amended&#x27;, &#x27;superseded&#x27; or &#x27;revoked&#x27; [type=literal_error, input_value=&#x27;not-a-state&#x27;, input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error&quot;
+      },
+      &quot;store&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: &quot;ValidationError: 1 validation error for VersionChange\nversion.state\n  Input should be &#x27;proposed&#x27;, &#x27;provisional&#x27;, &#x27;ratified&#x27;, &#x27;contested&#x27;, &#x27;amended&#x27;, &#x27;superseded&#x27; or &#x27;revoked&#x27; [type=literal_error, input_value=&#x27;not-a-state&#x27;, input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error&quot;
+      }
+    },
+    &quot;representation&quot;: &quot;ledger and RDF&quot;,
+    &quot;source&quot;: &quot;history&quot;,
+    &quot;tested&quot;: true
+  },
+  {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
+    &quot;caught_by_any&quot;: true,
+    &quot;fault&quot;: &quot;build-before-used-version&quot;,
+    &quot;layers&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: [
+          &quot;https://w3id.org/soc-testbed#AnalysisBuildSnapshotShape&quot;
+        ]
+      },
+      &quot;hash_chain&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: &quot;ValueError: broken sequence/hash chain&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: &quot;ValueError: chunk refers to a version inactive at its ledger version&quot;
+      }
+    },
+    &quot;representation&quot;: &quot;ledger and RDF&quot;,
+    &quot;source&quot;: &quot;history&quot;,
+    &quot;tested&quot;: true
+  },
+  {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
+    &quot;caught_by_any&quot;: true,
+    &quot;fault&quot;: &quot;unknown-use-site&quot;,
+    &quot;layers&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: [
+          &quot;https://w3id.org/soc-testbed#AnalysisUseSitesShape&quot;
+        ]
+      },
+      &quot;hash_chain&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: &quot;ValueError: broken sequence/hash chain&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: &quot;ValueError: chunk use site is outside the scheduled chunk&quot;
+      }
+    },
+    &quot;representation&quot;: &quot;ledger and RDF&quot;,
+    &quot;source&quot;: &quot;history&quot;,
+    &quot;tested&quot;: true
+  },
+  {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
+    &quot;caught_by_any&quot;: true,
+    &quot;fault&quot;: &quot;overlapping-executor-epochs&quot;,
+    &quot;layers&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: [
+          &quot;https://w3id.org/soc-testbed#AnalysisEpochsShape&quot;
+        ]
+      },
+      &quot;hash_chain&quot;: {
+        &quot;caught&quot;: null,
+        &quot;reason&quot;: &quot;Graph-only mutation; ledger not edited&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;caught&quot;: null,
+        &quot;reason&quot;: &quot;Graph-only mutation; no corresponding payload field&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;caught&quot;: null,
+        &quot;reason&quot;: &quot;No writable store API for graph-only fact&quot;
+      }
+    },
+    &quot;representation&quot;: &quot;RDF export only&quot;,
+    &quot;source&quot;: &quot;history&quot;,
+    &quot;tested&quot;: true
+  },
+  {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
+    &quot;caught_by_any&quot;: true,
+    &quot;fault&quot;: &quot;remove-stale-mark&quot;,
+    &quot;layers&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: &quot;ValueError: broken sequence/hash chain&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: [
+          {
+            &quot;agreement&quot;: false,
+            &quot;cause&quot;: &quot;Unresolved mismatch: inspect primitive RDF, query, and code history; no runtime patch applied.&quot;,
+            &quot;code&quot;: {
+              &quot;accepted&quot;: false,
+              &quot;build&quot;: 1,
+              &quot;chunk&quot;: &quot;chunk-1&quot;,
+              &quot;recorded_structural&quot;: [
+                [
+                  &quot;impact&quot;,
+                  &quot;&quot;,
+                  &quot;block&quot;
+                ]
+              ],
+              &quot;sequence&quot;: 12,
+              &quot;stale&quot;: false,
+              &quot;structural&quot;: [],
+              &quot;text_refusal&quot;: false
+            },
+            &quot;event&quot;: &quot;urn:soc:event:00000000-0000-0000-0000-00000000000c&quot;,
+            &quot;sparql&quot;: {
+              &quot;accepted&quot;: false,
+              &quot;current_only_stale&quot;: false,
+              &quot;stale&quot;: true,
+              &quot;structural&quot;: [
+                [
+                  &quot;impact&quot;,
+                  &quot;&quot;,
+                  &quot;block&quot;
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      &quot;store&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
+    &quot;representation&quot;: &quot;ledger and RDF&quot;,
+    &quot;source&quot;: &quot;history&quot;,
+    &quot;tested&quot;: true
+  },
+  {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
+    &quot;caught_by_any&quot;: true,
+    &quot;fault&quot;: &quot;flip-recorded-acceptance&quot;,
+    &quot;layers&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: &quot;ValueError: broken sequence/hash chain&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: [
+          {
+            &quot;agreement&quot;: false,
+            &quot;cause&quot;: &quot;Unresolved mismatch: inspect primitive RDF, query, and code history; no runtime patch applied.&quot;,
+            &quot;code&quot;: {
+              &quot;accepted&quot;: false,
+              &quot;build&quot;: 1,
+              &quot;chunk&quot;: &quot;chunk-1&quot;,
+              &quot;recorded_structural&quot;: [],
+              &quot;sequence&quot;: 3,
+              &quot;stale&quot;: false,
+              &quot;structural&quot;: [],
+              &quot;text_refusal&quot;: false
+            },
+            &quot;event&quot;: &quot;urn:soc:event:00000000-0000-0000-0000-000000000003&quot;,
+            &quot;sparql&quot;: {
+              &quot;accepted&quot;: true,
+              &quot;current_only_stale&quot;: false,
+              &quot;stale&quot;: false,
+              &quot;structural&quot;: []
+            }
+          }
+        ]
+      },
+      &quot;store&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
+    &quot;representation&quot;: &quot;ledger and RDF&quot;,
+    &quot;source&quot;: &quot;history&quot;,
+    &quot;tested&quot;: true
+  },
+  {
+    &quot;baseline&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;gate_checks&quot;: 5,
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: []
+      },
+      &quot;store&quot;: {
+        &quot;passed&quot;: true,
+        &quot;reason&quot;: &quot;Executed without rejection&quot;
+      }
+    },
+    &quot;caught_by_any&quot;: true,
+    &quot;fault&quot;: &quot;remove-authority-binding&quot;,
+    &quot;layers&quot;: {
+      &quot;analysis_shacl_sparql&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;hash_chain&quot;: {
+        &quot;caught&quot;: null,
+        &quot;reason&quot;: &quot;Graph-only mutation; ledger not edited&quot;
+      },
+      &quot;pydantic&quot;: {
+        &quot;caught&quot;: null,
+        &quot;reason&quot;: &quot;Graph-only mutation; no corresponding payload field&quot;
+      },
+      &quot;runtime_shacl_core&quot;: {
+        &quot;caught&quot;: false,
+        &quot;reason&quot;: []
+      },
+      &quot;shadow_gate&quot;: {
+        &quot;caught&quot;: true,
+        &quot;reason&quot;: [
+          {
+            &quot;agreement&quot;: false,
+            &quot;cause&quot;: &quot;Unresolved mismatch: inspect primitive RDF, query, and code history; no runtime patch applied.&quot;,
+            &quot;code&quot;: {
+              &quot;accepted&quot;: false,
+              &quot;build&quot;: 1,
+              &quot;chunk&quot;: &quot;chunk-1&quot;,
+              &quot;recorded_structural&quot;: [
+                [
+                  &quot;impact&quot;,
+                  &quot;&quot;,
+                  &quot;block&quot;
+                ]
+              ],
+              &quot;sequence&quot;: 9,
+              &quot;stale&quot;: true,
+              &quot;structural&quot;: [
+                [
+                  &quot;impact&quot;,
+                  &quot;&quot;,
+                  &quot;block&quot;
+                ]
+              ],
+              &quot;text_refusal&quot;: false
+            },
+            &quot;event&quot;: &quot;urn:soc:event:00000000-0000-0000-0000-000000000009&quot;,
+            &quot;sparql&quot;: {
+              &quot;accepted&quot;: true,
+              &quot;current_only_stale&quot;: false,
+              &quot;stale&quot;: false,
+              &quot;structural&quot;: []
+            }
+          },
+          {
+            &quot;agreement&quot;: false,
+            &quot;cause&quot;: &quot;Unresolved mismatch: inspect primitive RDF, query, and code history; no runtime patch applied.&quot;,
+            &quot;code&quot;: {
+              &quot;accepted&quot;: false,
+              &quot;build&quot;: 1,
+              &quot;chunk&quot;: &quot;chunk-1&quot;,
+              &quot;recorded_structural&quot;: [
+                [
+                  &quot;impact&quot;,
+                  &quot;&quot;,
+                  &quot;block&quot;
+                ]
+              ],
+              &quot;sequence&quot;: 12,
+              &quot;stale&quot;: true,
+              &quot;structural&quot;: [
+                [
+                  &quot;impact&quot;,
+                  &quot;&quot;,
+                  &quot;block&quot;
+                ]
+              ],
+              &quot;text_refusal&quot;: false
+            },
+            &quot;event&quot;: &quot;urn:soc:event:00000000-0000-0000-0000-00000000000c&quot;,
+            &quot;sparql&quot;: {
+              &quot;accepted&quot;: true,
+              &quot;current_only_stale&quot;: false,
+              &quot;stale&quot;: false,
+              &quot;structural&quot;: []
+            }
+          }
+        ]
+      },
+      &quot;store&quot;: {
+        &quot;caught&quot;: null,
+        &quot;reason&quot;: &quot;No writable store API for graph-only fact&quot;
+      }
+    },
+    &quot;representation&quot;: &quot;RDF export only&quot;,
+    &quot;source&quot;: &quot;history&quot;,
+    &quot;tested&quot;: true
+  }
+]</pre></details></div></section><section id="rq2"><h2>RQ2: descriptive comparison, with no winner implied</h2><p>Sizes exclude blank/comment lines. Python branches share setup, shown separately. Runtime values are measured medians in this report, not general performance claims.</p><div class="scroll"><table><tr><th>Question / source</th><th>Agreement</th><th>SPARQL / Python branch + shared lines</th><th>Existing code</th><th>Cross-artifact</th><th>SPARQL / Python runtime (seconds)</th></tr><tr><td>CQ1 / history</td><td>True</td><td>7 / 10 + 57</td><td>New pairing wrapper over original event models; CQ3 reuses store._needs_refresh; other joins written for this audit.</td><td>False</td><td>0.018046 / 0.000091</td></tr><tr><td>CQ2 / history</td><td>True</td><td>9 / 21 + 57</td><td>New pairing wrapper over original event models; CQ3 reuses store._needs_refresh; other joins written for this audit.</td><td>True</td><td>0.019603 / 0.000111</td></tr><tr><td>CQ3 / history</td><td>True</td><td>23 / 15 + 57</td><td>New pairing wrapper over original event models; CQ3 reuses store._needs_refresh; other joins written for this audit.</td><td>True</td><td>0.045250 / 0.000122</td></tr><tr><td>CQ4 / history</td><td>True</td><td>11 / 29 + 57</td><td>New pairing wrapper over original event models; CQ3 reuses store._needs_refresh; other joins written for this audit.</td><td>False</td><td>0.028590 / 0.000090</td></tr><tr><td>CQ5 / history</td><td>True</td><td>11 / 13 + 57</td><td>New pairing wrapper over original event models; CQ3 reuses store._needs_refresh; other joins written for this audit.</td><td>True</td><td>0.028783 / 0.000123</td></tr><tr><td>CQ6 / history</td><td>True</td><td>7 / 22 + 57</td><td>New pairing wrapper over original event models; CQ3 reuses store._needs_refresh; other joins written for this audit.</td><td>False</td><td>0.016254 / 0.000104</td></tr><tr><td>CQ7 / history</td><td>True</td><td>6 / 12 + 57</td><td>New pairing wrapper over original event models; CQ3 reuses store._needs_refresh; other joins written for this audit.</td><td>False</td><td>0.017610 / 0.000071</td></tr><tr><td>CQ8 / history</td><td>True</td><td>8 / 20 + 57</td><td>New pairing wrapper over original event models; CQ3 reuses store._needs_refresh; other joins written for this audit.</td><td>True</td><td>0.019219 / 0.000113</td></tr><tr><td>CQ9 / history</td><td>True</td><td>6 / 4 + 57</td><td>New pairing wrapper over original event models; CQ3 reuses store._needs_refresh; other joins written for this audit.</td><td>False</td><td>0.014220 / 0.000101</td></tr><tr><td>CQ10 / history</td><td>True</td><td>5 / 12 + 57</td><td>New pairing wrapper over original event models; CQ3 reuses store._needs_refresh; other joins written for this audit.</td><td>True</td><td>0.014864 / 0.000104</td></tr><tr><td>CQ11 / history</td><td>True</td><td>7 / 20 + 57</td><td>New pairing wrapper over original event models; CQ3 reuses store._needs_refresh; other joins written for this audit.</td><td>True</td><td>0.017961 / 0.000067</td></tr><tr><td>CQ12 / history</td><td>True</td><td>21 / 30 + 57</td><td>New pairing wrapper over original event models; CQ3 reuses store._needs_refresh; other joins written for this audit.</td><td>False</td><td>0.027640 / 0.000105</td></tr></table></div></section><section id="limits"><h2>Limits of this evidence</h2><p>Text checks are taken as input after held mapping. The held mapping itself is input, not independently recomputed. Scripted sources are not pilot observations; other recorded origins are not certified by this audit. Source groups above retain their actual labels.</p><p>The pinned RDFLib engine has edge cases: bare literal FILTER expressions can produce incorrect results, so the query CLI refuses them; use an explicit comparison. Named competency questions use the reconciled graph view, while raw union queries can multiply answers. Empty SELECT aggregate bindings also require care. These limits do not change runtime rules.</p><p>RDF-export-only faults cannot be recorded through the ledger API. Their SHACL diagnosis concerns an edited RDF export. Every tested edit of a recorded ledger is detected by its hash chain; other layers explain the broken rule.</p></section></main></body></html>

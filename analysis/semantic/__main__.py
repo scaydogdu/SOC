@@ -10,7 +10,7 @@ from rdflib.compare import to_canonical_graph
 from analysis.semantic.data import export, load, serialize, unchanged
 from analysis.semantic.fixtures import generate
 from analysis.semantic.questions import IDS, sparql_answers, view
-from analysis.semantic.report import corpus, ontology_html, render
+from analysis.semantic.report import corpus, ontology_html, presentation, render
 
 
 def write(path, content, archives=()):
@@ -70,12 +70,14 @@ def main():
         p.add_argument("--out", type=Path, required=True)
         if name == "report":
             p.add_argument("--repeats", type=int, default=3)
+            p.add_argument("--view", choices=("audit", "presentation"), default="audit")
     p = commands.add_parser("corpus")
     p.add_argument("runs", type=Path, nargs="*")
     p.add_argument("--manifest", type=Path)
     p.add_argument("--episode", type=Path)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--repeats", type=int, default=3)
+    p.add_argument("--view", choices=("audit", "presentation"), default="audit")
     p = commands.add_parser("query")
     p.add_argument("dataset", type=Path)
     p.add_argument("question", help="CQ ID or SELECT/ASK/CONSTRUCT/DESCRIBE .rq file")
@@ -142,7 +144,11 @@ def main():
             write(args.out, serialize(export(archives[0])), archives)
         else:
             result = corpus(archives, repeats=args.repeats)
-            write(args.out, render(result), archives)
+            write(
+                args.out,
+                (presentation if args.view == "presentation" else render)(result),
+                archives,
+            )
             write(
                 args.out.with_suffix(".json"),
                 json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
