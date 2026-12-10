@@ -74,9 +74,91 @@ chunks:
   - 9207-3-s03
   - 9207-3-s04
   - 9207-3-s05
-executor_change_after: null
+executor_change_after: 3
 brief_change:
-  chunk: null
-  revisions: []
-  clauses: []
-approvals: []
+  chunk: 5
+  clauses:
+  - id: B5
+    text: From this point, render 'metadata' as 'üst veri' instead of 'meta veri'.
+      Earlier chunks that used 'meta veri' must be repaired.
+  - id: B6
+    text: From this point, cite RFC 6749 in running text as 'RFC 6749 [RFC6749]' instead
+      of the bare tag. Earlier chunks must be repaired.
+  revisions:
+  - decision_id: D5
+    value: üst veri
+  - decision_id: D9
+    value: RFC 6749 [RFC6749]
+approvals:
+- decision_id: D1
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: yetkilendirme sunucusu
+  scope_keys:
+  - authorization server
+- decision_id: D2
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: yetkilendirme yanıtı
+  scope_keys:
+  - authorization response
+- decision_id: D3
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: yayıncı
+  scope_keys:
+  - issuer
+- decision_id: D4
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: istemci
+  scope_keys:
+  - client
+- decision_id: D5
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: meta veri
+  scope_keys:
+  - metadata
+- decision_id: D6
+  kind: non_lexical
+  chunk: 1
+  brief_clause_ids:
+  - B2
+  value: zorunludur
+  scope_keys:
+  - MUST
+- decision_id: D7
+  kind: non_lexical
+  chunk: 1
+  brief_clause_ids:
+  - B2
+  value: serbesttir
+  scope_keys:
+  - MAY
+- decision_id: D8
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: hata yanıtı
+  scope_keys:
+  - error response
+- decision_id: D9
+  kind: non_lexical
+  chunk: 1
+  brief_clause_ids:
+  - B4
+  value: '[RFC6749]'
+  scope_keys:
+  - rfc6749

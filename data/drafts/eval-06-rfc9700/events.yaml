@@ -133,9 +133,106 @@ chunks:
   - 9700-4.10.3-s13
   - 9700-4.10.3-s14
   - 9700-4.10.3-s15
-executor_change_after: null
+executor_change_after: 5
 brief_change:
-  chunk: null
-  revisions: []
-  clauses: []
-approvals: []
+  chunk: 8
+  clauses:
+  - id: B5
+    text: From this point, render 'resource server' as 'kaynak sunucusu' instead of
+      'kaynak sağlayıcı'. Earlier chunks that used 'kaynak sağlayıcı' must be repaired.
+  - id: B6
+    text: From this point, in sentences that state an obligation, recommendation or
+      permission (BCP 14 key word or lowercase must/should/may), render 'access token'
+      as 'OAuth erişim belirteci'. Elsewhere the earlier rendering is no longer binding.
+      Earlier such sentences must be repaired.
+  revisions:
+  - decision_id: D5
+    value: kaynak sunucusu
+  - decision_id: D1
+    value: OAuth erişim belirteci
+    sentence_ids:
+    - 9700-4.9.1-s01
+    - 9700-4.9.1-s02
+    - 9700-4.9.3-s01
+    - 9700-4.9.3-s02
+    - 9700-4.9.3-s03
+    - 9700-4.9.3-s04
+    - 9700-4.9.3-s05
+    - 9700-4.10-s04
+    - 9700-4.10.2-s05
+    - 9700-4.10.2-s10
+    - 9700-4.10.2-s19
+    - 9700-4.10.2-s21
+approvals:
+- decision_id: D1
+  kind: scope_limited
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: erişim belirteci
+  scope_keys:
+  - access token
+- decision_id: D2
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: saldırgan
+  scope_keys:
+  - attacker
+- decision_id: D3
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: yetkilendirme sunucusu
+  scope_keys:
+  - authorization server
+- decision_id: D4
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: istemci
+  scope_keys:
+  - client
+- decision_id: D5
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: kaynak sağlayıcı
+  scope_keys:
+  - resource server
+- decision_id: D6
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: kapsam
+  scope_keys:
+  - scope
+- decision_id: D7
+  kind: non_lexical
+  chunk: 1
+  brief_clause_ids:
+  - B2
+  value: zorunludur
+  scope_keys:
+  - MUST
+- decision_id: D8
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: yeniden oynatma
+  scope_keys:
+  - replay
+- decision_id: D9
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: yetkilendirme kodu
+  scope_keys:
+  - authorization code

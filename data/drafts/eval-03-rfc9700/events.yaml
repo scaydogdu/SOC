@@ -94,9 +94,99 @@ chunks:
   - 9700-4.3.2-s05
   - 9700-4.3.2-s06
   - 9700-4.3.2-s07
-executor_change_after: null
+executor_change_after: 4
 brief_change:
-  chunk: null
-  revisions: []
-  clauses: []
-approvals: []
+  chunk: 7
+  clauses:
+  - id: B5
+    text: From this point, render 'authorization response' as 'yetkilendirme yanıtı'
+      instead of 'yetkilendirme cevabı'. Earlier chunks that used 'yetkilendirme cevabı'
+      must be repaired.
+  - id: B6
+    text: From this point, in sentences that carry a BCP 14 requirement, render 'client'
+      as 'istemci uygulaması' so the obligated party is explicit. Outside requirement
+      sentences the earlier rendering is no longer binding. Earlier requirement sentences
+      must be repaired.
+  revisions:
+  - decision_id: D8
+    value: yetkilendirme yanıtı
+  - decision_id: D4
+    value: istemci uygulaması
+    sentence_ids:
+    - 9700-4.1.3-s09
+    - 9700-4.1.3-s11
+    - 9700-4.2.4-s12
+    - 9700-4.3.2-s05
+approvals:
+- decision_id: D1
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: erişim belirteci
+  scope_keys:
+  - access token
+- decision_id: D2
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: saldırgan
+  scope_keys:
+  - attacker
+- decision_id: D3
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: tarayıcı
+  scope_keys:
+  - browser
+- decision_id: D4
+  kind: scope_limited
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: istemci
+  scope_keys:
+  - client
+- decision_id: D5
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: yetkilendirme kodu
+  scope_keys:
+  - authorization code
+- decision_id: D6
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: yetkilendirme uç noktası
+  scope_keys:
+  - authorization endpoint
+- decision_id: D7
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: yetkilendirme isteği
+  scope_keys:
+  - authorization request
+- decision_id: D8
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: yetkilendirme cevabı
+  scope_keys:
+  - authorization response
+- decision_id: D9
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: yetkilendirme sunucusu
+  scope_keys:
+  - authorization server

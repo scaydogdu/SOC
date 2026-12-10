@@ -1,4 +1,4 @@
-# Completion status — 9 December 2026
+# Completion status — updated 11 December 2026
 
 This records implementation and acceptance separately. Can approved sections B–E
 of `OPEN_QUESTIONS_ANSWERS.md` and bounded reviewer recovery. The decision record is
@@ -9,7 +9,7 @@ of `OPEN_QUESTIONS_ANSWERS.md` and bounded reviewer recovery. The decision recor
 | Approved cooperation policy | Two dimensions, matched Align transfer, participation-only wins, bounded recovery; offline scenarios | Actual Pilot B activation and opportunity coverage |
 | Prompt parity | Provider count archive/preparation tooling and live-route guard tested with mocks | Model-bound provider receipts for real prompt states and measured parity |
 | Meaning flagger | Approved model selected and offline planning costs regenerated | Passing probes, human spot-check, instrument recall and measured cost |
-| Episodes | 12 evaluation and 3 pilot skeletons with source hashes and retained notices | Can's authored seeds, preferences, affected sets, events, review and validation |
+| Episodes | 15 populated Claude-authored drafts pass sealed validation and coverage; source text unchanged | Can reviews every private proposal and public brief/event; independent pre-check required |
 | Evaluation/calibration | Tools and approved thresholds configured | Author calibration labels, judge outputs and instrument threshold reports |
 | Namespace | Vocabulary published; w3id PR #7459 open | Upstream merge; namespace remains provisional |
 | Billing | USD 34.9568 retained; USD 0.1193114 settled; cap USD 40 | Can checks provider billing and reconciles actual amounts under the live brief |
@@ -18,10 +18,10 @@ of `OPEN_QUESTIONS_ANSWERS.md` and bounded reviewer recovery. The decision recor
 
 ## Next execution order
 
-1. Author and review the packages in `data/drafts/`; the current skeletons are
-   deliberately unlaunchable. Follow `data/drafts/README.md`. Can reported no
-   known location for an existing reviewed collection; these drafts do not
-   replace human reference judgments.
+1. Review Claude's populated packages in `data/drafts/` using
+   `AUTHOR_REVIEW_2026-12-10.md` and the private authoring notes. All 15 now pass
+   structural validation, but remain unreviewed and `launchable: false`. The
+   approved matcher gaps were fixed; draft judgments do not replace human labels.
 2. Confirm the retained Gemini reservations against actual console billing. No
    release, settlement or cap change has been made. The live brief assigns real
    campaign settlement/cap changes to Can.
@@ -66,3 +66,28 @@ made. The untracked cooperation draft and any sign-in image remain excluded.
 The approved 9 December review fixes are recorded in `M3_STATUS.md` (private
 episode storage) and `SEMANTIC_STATUS.md` (shadow sensitivity, occupancy, fault
 representation and presentation). The private drafts remain unreviewed.
+
+## 11 December continuation
+
+Can approved the Turkish matcher gap fixes; the 80-test checker suite passed.
+The dated implementation and final check evidence are in `M3_STATUS.md`.
+`data/drafts/VALIDATION_2026-12-11.json` records the 15 structurally valid drafts
+without publishing private answers. No human review or paid-run approval is
+inferred from that structural report.
+
+`UV_CACHE_DIR=/private/tmp/soc-uv-cache ./scripts/check` exited 0:
+
+```text
+Private-content leak check passed.
+All checks passed!
+187 files already formatted
+Success: no issues found in 74 source files
+Contracts: 1 kept, 0 broken.
+688 passed, 3 deselected in 265.73s (0:04:25)
+TOTAL 6705 statements, 114 missed, 2308 branches, 120 partial, 97% coverage
+checker: 126/130 branches (96.9%)
+semantic_analysis: 593/626 branches (94.7%)
+```
+
+All configured branch floors and `git diff --check` passed. The three live tests
+were not run. No paid call or spending mutation occurred.

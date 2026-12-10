@@ -1,3 +1,15 @@
-clauses: []
+clauses:
+- id: B1
+  text: Translate RFC 9449 into Turkish for Turkish OAuth implementers. Preserve meaning,
+    normative force, negation and numbers exactly; do not add or drop requirements.
+- id: B2
+  text: Render BCP 14 key words with the fixed Turkish markers listed in this brief,
+    as a separate word at the end of the requirement, so the requirement level stays
+    visible.
+- id: B3
+  text: Use one Turkish rendering per OAuth term throughout. Approved term renderings
+    are recorded as decisions and must be reused at every later use site.
+- id: B4
+  text: Keep protocol parameter names, header names, claim names, code identifiers,
+    URIs and bracketed reference tags exactly as in the source.
 normative: []
-fixture: false

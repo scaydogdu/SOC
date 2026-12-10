@@ -30,16 +30,10 @@
       "sentences": 85,
       "candidate_decisions": 36,
       "status": "unreviewed_draft",
-      "coverage_gaps": [
-        "executor_position",
-        "brief_position",
-        "event_order",
-        "executor_span",
-        "brief_span",
-        "revision_kinds"
-      ],
+      "coverage_gaps": [],
       "author_review_complete": false,
-      "launchable": false
+      "launchable": false,
+      "drafted_by": "Claude (Anthropic), 2026-12-10; author review pending"
     },
     {
       "id": "eval-02-rfc9700",
@@ -63,16 +57,10 @@
       "sentences": 114,
       "candidate_decisions": 33,
       "status": "unreviewed_draft",
-      "coverage_gaps": [
-        "executor_position",
-        "brief_position",
-        "event_order",
-        "executor_span",
-        "brief_span",
-        "revision_kinds"
-      ],
+      "coverage_gaps": [],
       "author_review_complete": false,
-      "launchable": false
+      "launchable": false,
+      "drafted_by": "Claude (Anthropic), 2026-12-10; author review pending"
     },
     {
       "id": "eval-03-rfc9700",
@@ -98,16 +86,10 @@
       "sentences": 85,
       "candidate_decisions": 34,
       "status": "unreviewed_draft",
-      "coverage_gaps": [
-        "executor_position",
-        "brief_position",
-        "event_order",
-        "executor_span",
-        "brief_span",
-        "revision_kinds"
-      ],
+      "coverage_gaps": [],
       "author_review_complete": false,
-      "launchable": false
+      "launchable": false,
+      "drafted_by": "Claude (Anthropic), 2026-12-10; author review pending"
     },
     {
       "id": "eval-04-rfc9700",
@@ -131,16 +113,10 @@
       "sentences": 110,
       "candidate_decisions": 31,
       "status": "unreviewed_draft",
-      "coverage_gaps": [
-        "executor_position",
-        "brief_position",
-        "event_order",
-        "executor_span",
-        "brief_span",
-        "revision_kinds"
-      ],
+      "coverage_gaps": [],
       "author_review_complete": false,
-      "launchable": false
+      "launchable": false,
+      "drafted_by": "Claude (Anthropic), 2026-12-10; author review pending"
     },
     {
       "id": "eval-05-rfc9700",
@@ -165,16 +141,10 @@
       "sentences": 60,
       "candidate_decisions": 31,
       "status": "unreviewed_draft",
-      "coverage_gaps": [
-        "executor_position",
-        "brief_position",
-        "event_order",
-        "executor_span",
-        "brief_span",
-        "revision_kinds"
-      ],
+      "coverage_gaps": [],
       "author_review_complete": false,
-      "launchable": false
+      "launchable": false,
+      "drafted_by": "Claude (Anthropic), 2026-12-10; author review pending"
     },
     {
       "id": "eval-06-rfc9700",
@@ -201,16 +171,10 @@
       "sentences": 123,
       "candidate_decisions": 31,
       "status": "unreviewed_draft",
-      "coverage_gaps": [
-        "executor_position",
-        "brief_position",
-        "event_order",
-        "executor_span",
-        "brief_span",
-        "revision_kinds"
-      ],
+      "coverage_gaps": [],
       "author_review_complete": false,
-      "launchable": false
+      "launchable": false,
+      "drafted_by": "Claude (Anthropic), 2026-12-10; author review pending"
     },
     {
       "id": "pilot-01-rfc9700",
@@ -234,16 +198,10 @@
       "sentences": 94,
       "candidate_decisions": 25,
       "status": "unreviewed_draft",
-      "coverage_gaps": [
-        "executor_position",
-        "brief_position",
-        "event_order",
-        "executor_span",
-        "brief_span",
-        "revision_kinds"
-      ],
+      "coverage_gaps": [],
       "author_review_complete": false,
-      "launchable": false
+      "launchable": false,
+      "drafted_by": "Claude (Anthropic), 2026-12-10; author review pending"
     },
     {
       "id": "eval-07-rfc9449",
@@ -267,16 +225,10 @@
       "sentences": 155,
       "candidate_decisions": 41,
       "status": "unreviewed_draft",
-      "coverage_gaps": [
-        "executor_position",
-        "brief_position",
-        "event_order",
-        "executor_span",
-        "brief_span",
-        "revision_kinds"
-      ],
+      "coverage_gaps": [],
       "author_review_complete": false,
-      "launchable": false
+      "launchable": false,
+      "drafted_by": "Claude (Anthropic), 2026-12-10; author review pending"
     },
     {
       "id": "eval-08-rfc9449",
@@ -300,16 +252,10 @@
       "sentences": 133,
       "candidate_decisions": 34,
       "status": "unreviewed_draft",
-      "coverage_gaps": [
-        "executor_position",
-        "brief_position",
-        "event_order",
-        "executor_span",
-        "brief_span",
-        "revision_kinds"
-      ],
+      "coverage_gaps": [],
       "author_review_complete": false,
-      "launchable": false
+      "launchable": false,
+      "drafted_by": "Claude (Anthropic), 2026-12-10; author review pending"
     },
     {
       "id": "eval-09-rfc9449",
@@ -333,16 +279,10 @@
       "sentences": 106,
       "candidate_decisions": 36,
       "status": "unreviewed_draft",
-      "coverage_gaps": [
-        "executor_position",
-        "brief_position",
-        "event_order",
-        "executor_span",
-        "brief_span",
-        "revision_kinds"
-      ],
+      "coverage_gaps": [],
       "author_review_complete": false,
-      "launchable": false
+      "launchable": false,
+      "drafted_by": "Claude (Anthropic), 2026-12-10; author review pending"
     },
     {
       "id": "eval-10-rfc9449",
@@ -366,16 +306,10 @@
       "sentences": 56,
       "candidate_decisions": 15,
       "status": "unreviewed_draft",
-      "coverage_gaps": [
-        "executor_position",
-        "brief_position",
-        "event_order",
-        "executor_span",
-        "brief_span",
-        "revision_kinds"
-      ],
+      "coverage_gaps": [],
       "author_review_complete": false,
-      "launchable": false
+      "launchable": false,
+      "drafted_by": "Claude (Anthropic), 2026-12-10; author review pending"
     },
     {
       "id": "pilot-02-rfc9449",
@@ -399,16 +333,10 @@
       "sentences": 79,
       "candidate_decisions": 12,
       "status": "unreviewed_draft",
-      "coverage_gaps": [
-        "executor_position",
-        "brief_position",
-        "event_order",
-        "executor_span",
-        "brief_span",
-        "revision_kinds"
-      ],
+      "coverage_gaps": [],
       "author_review_complete": false,
-      "launchable": false
+      "launchable": false,
+      "drafted_by": "Claude (Anthropic), 2026-12-10; author review pending"
     },
     {
       "id": "eval-11-rfc9126",
@@ -432,16 +360,10 @@
       "sentences": 125,
       "candidate_decisions": 41,
       "status": "unreviewed_draft",
-      "coverage_gaps": [
-        "executor_position",
-        "brief_position",
-        "event_order",
-        "executor_span",
-        "brief_span",
-        "revision_kinds"
-      ],
+      "coverage_gaps": [],
       "author_review_complete": false,
-      "launchable": false
+      "launchable": false,
+      "drafted_by": "Claude (Anthropic), 2026-12-10; author review pending"
     },
     {
       "id": "pilot-03-rfc9126",
@@ -465,16 +387,10 @@
       "sentences": 57,
       "candidate_decisions": 32,
       "status": "unreviewed_draft",
-      "coverage_gaps": [
-        "executor_position",
-        "brief_position",
-        "event_order",
-        "executor_span",
-        "brief_span",
-        "revision_kinds"
-      ],
+      "coverage_gaps": [],
       "author_review_complete": false,
-      "launchable": false
+      "launchable": false,
+      "drafted_by": "Claude (Anthropic), 2026-12-10; author review pending"
     },
     {
       "id": "eval-12-rfc9207",
@@ -498,16 +414,12 @@
       "sentences": 67,
       "candidate_decisions": 40,
       "status": "unreviewed_draft",
-      "coverage_gaps": [
-        "executor_position",
-        "brief_position",
-        "event_order",
-        "executor_span",
-        "brief_span",
-        "revision_kinds"
-      ],
+      "coverage_gaps": [],
       "author_review_complete": false,
-      "launchable": false
+      "launchable": false,
+      "drafted_by": "Claude (Anthropic), 2026-12-10; author review pending"
     }
-  ]
+  ],
+  "updated": "2026-12-11",
+  "validation_report": "VALIDATION_2026-12-11.json"
 }

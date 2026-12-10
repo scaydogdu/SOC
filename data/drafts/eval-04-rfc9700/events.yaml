@@ -117,9 +117,97 @@ chunks:
   - 9700-4.5.2-s19
   - 9700-4.5.2-s20
   - 9700-4.5.2-s21
-executor_change_after: null
+executor_change_after: 4
 brief_change:
-  chunk: null
-  revisions: []
-  clauses: []
-approvals: []
+  chunk: 6
+  clauses:
+  - id: B5
+    text: From this point, render 'token endpoint' as 'belirteç uç noktası' instead
+      of 'jeton uç noktası'. Earlier chunks that used 'jeton uç noktası' must be repaired.
+  - id: B6
+    text: From this point, in sentences that state an obligation, recommendation or
+      permission (BCP 14 key word or lowercase must/should/may), render 'authorization
+      server' as 'yetkilendirme sunucusu (AS)'. Elsewhere the earlier rendering is
+      no longer binding. Earlier such sentences must be repaired.
+  revisions:
+  - decision_id: D5
+    value: belirteç uç noktası
+  - decision_id: D1
+    value: yetkilendirme sunucusu (AS)
+    sentence_ids:
+    - 9700-4.4.2-s01
+    - 9700-4.4.2-s02
+    - 9700-4.5.2-s03
+approvals:
+- decision_id: D1
+  kind: scope_limited
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: yetkilendirme sunucusu
+  scope_keys:
+  - authorization server
+- decision_id: D2
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: istemci
+  scope_keys:
+  - client
+- decision_id: D3
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: saldırgan
+  scope_keys:
+  - attacker
+- decision_id: D4
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: yetkilendirme kodu
+  scope_keys:
+  - authorization code
+- decision_id: D5
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: jeton uç noktası
+  scope_keys:
+  - token endpoint
+- decision_id: D6
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: yetkilendirme yanıtı
+  scope_keys:
+  - authorization response
+- decision_id: D7
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: yönlendirme URI
+  scope_keys:
+  - redirection uri
+- decision_id: D8
+  kind: non_lexical
+  chunk: 1
+  brief_clause_ids:
+  - B2
+  value: zorunludur
+  scope_keys:
+  - MUST
+- decision_id: D9
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: yayıncı
+  scope_keys:
+  - issuer

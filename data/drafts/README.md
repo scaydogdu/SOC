@@ -1,4 +1,4 @@
-# Unreviewed episode drafts — 9 December 2026
+# Unreviewed episode drafts — updated 11 December 2026
 
 This directory contains 12 proposed evaluation packages and 3 proposed pilot
 packages, prepared because no reviewed package collection was available. They
@@ -23,9 +23,15 @@ uv run --locked --offline python -m eval.authoring skeleton SOURCE.xml NEW_DIREC
 `candidate-decisions.json` contains mechanically proposed recurring scope keys
 and their use positions. These are suggestions, not ratified decisions or human
 labels. Each `DRAFT_STATUS.json` records the missing coverage requirements.
-Seeds, affected sets and private preferences are deliberately empty: no author
-judgments or client preferences were fabricated. Event positions are unset, so
-these packages cannot accidentally pass the runtime validator.
+Claude populated the briefs, scope annotations, events and private seed/preference/affected
+drafts on 10 December. The 11 December offline audit verifies all 15 packages
+against their sealed hashes and coverage rules: 553 proposed seeds, 75 proposed
+preferences and 30 affected entries. Public source text and IDs are unchanged.
+These are model-authored proposals; no human reference judgments or author
+calibration labels are claimed. `VALIDATION_2026-12-11.json` records counts and
+manifest hashes, without private answers. All packages remain unreviewed and
+`launchable: false`; structural validity does not authorize a run. See
+`AUTHOR_REVIEW_2026-12-10.md` and each private `AUTHORING_NOTES.md`.
 
 For each proposed package, Can's content review still needs to:
 
@@ -59,8 +65,8 @@ Author public source/brief/events in the package directory. Author `hidden.yaml`
 
 Set `SOC_PRIVATE_EPISODES_ROOT` to configure that root in one place. Episode IDs
 are the unique package directory names; keep the same name when promoting a
-reviewed draft. The root must be outside the repository. The 15 empty draft
-private skeletons were moved there on 9 December. Fresh `skeleton` jobs create
+reviewed draft. The root must be outside the repository. The 15 empty private skeletons were moved there on 9 December and populated as
+unreviewed proposals on 10 December. Fresh `skeleton` jobs create
 public and private directories separately and refuse to overwrite either.
 The toy fixture alone stays tracked with colocated private examples.
 

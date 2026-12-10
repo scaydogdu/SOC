@@ -20,14 +20,8 @@
   "sentences": 94,
   "candidate_decisions": 25,
   "status": "unreviewed_draft",
-  "coverage_gaps": [
-    "executor_position",
-    "brief_position",
-    "event_order",
-    "executor_span",
-    "brief_span",
-    "revision_kinds"
-  ],
+  "coverage_gaps": [],
   "author_review_complete": false,
-  "launchable": false
+  "launchable": false,
+  "drafted_by": "Claude (Anthropic), 2026-12-10; author review pending"
 }

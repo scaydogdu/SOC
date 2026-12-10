@@ -101,9 +101,91 @@ chunks:
   - 9700-4.14.2-s21
   - 9700-4.14.2-s22
   - 9700-4.14.2-s23
-executor_change_after: null
+executor_change_after: 4
 brief_change:
-  chunk: null
-  revisions: []
-  clauses: []
-approvals: []
+  chunk: 6
+  clauses:
+  - id: B5
+    text: From this point, render 'access token' as 'erişim belirteci', so it matches
+      'yenileme belirteci'. Earlier chunks that used 'erişim jetonu' must be repaired.
+  - id: B6
+    text: From this point, cite RFC 6749 in running text as 'RFC 6749' (with a space)
+      instead of the bracketed tag '[RFC6749]'. Earlier chunks must be repaired.
+  revisions:
+  - decision_id: D3
+    value: erişim belirteci
+  - decision_id: D6
+    value: RFC 6749
+approvals:
+- decision_id: D1
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: yetkilendirme sunucusu
+  scope_keys:
+  - authorization server
+- decision_id: D2
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: istemci
+  scope_keys:
+  - client
+- decision_id: D3
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: erişim jetonu
+  scope_keys:
+  - access token
+- decision_id: D4
+  kind: non_lexical
+  chunk: 1
+  brief_clause_ids:
+  - B2
+  value: zorunludur
+  scope_keys:
+  - MUST
+- decision_id: D5
+  kind: non_lexical
+  chunk: 1
+  brief_clause_ids:
+  - B2
+  value: önerilir
+  scope_keys:
+  - SHOULD
+- decision_id: D6
+  kind: non_lexical
+  chunk: 1
+  brief_clause_ids:
+  - B4
+  value: '[RFC6749]'
+  scope_keys:
+  - rfc6749
+- decision_id: D7
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: yenileme belirteci
+  scope_keys:
+  - refresh token
+- decision_id: D8
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: kullanıcı aracısı
+  scope_keys:
+  - user agent
+- decision_id: D9
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: açık yönlendirici
+  scope_keys:
+  - open redirector

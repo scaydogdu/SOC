@@ -113,9 +113,96 @@ chunks:
   - 9449-10.1-s10
   - 9449-10.1-s11
   - 9449-10.1-s12
-executor_change_after: null
+executor_change_after: 3
 brief_change:
-  chunk: null
-  revisions: []
-  clauses: []
-approvals: []
+  chunk: 5
+  clauses:
+  - id: B5
+    text: From this point, render 'token request' as 'belirteç isteği' instead of
+      'jeton isteği'. Earlier chunks that used 'jeton isteği' must be repaired.
+  - id: B6
+    text: From this point, in sentences that state an obligation, recommendation or
+      permission (BCP 14 key word or lowercase must/should/may), render 'authorization
+      server' as 'yetkilendirme sunucusu (AS)'. Elsewhere the earlier rendering is
+      no longer binding. Earlier such sentences must be repaired.
+  revisions:
+  - decision_id: D7
+    value: belirteç isteği
+  - decision_id: D4
+    value: yetkilendirme sunucusu (AS)
+    sentence_ids:
+    - 9449-8-s03
+    - 9449-8-s06
+    - 9449-8-s21
+    - 9449-8.2-s03
+    - 9449-8.2-s07
+    - 9449-9-s09
+    - 9449-9-s10
+    - 9449-10.1-s05
+    - 9449-10.1-s09
+    - 9449-10.1-s10
+approvals:
+- decision_id: D1
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: istemci
+  scope_keys:
+  - client
+- decision_id: D2
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: DPoP kanıtı
+  scope_keys:
+  - dpop proof
+- decision_id: D3
+  kind: non_lexical
+  chunk: 1
+  brief_clause_ids:
+  - B2
+  value: zorunludur
+  scope_keys:
+  - MUST
+- decision_id: D4
+  kind: scope_limited
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: yetkilendirme sunucusu
+  scope_keys:
+  - authorization server
+- decision_id: D5
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: nonce
+  scope_keys:
+  - nonce
+- decision_id: D6
+  kind: non_lexical
+  chunk: 1
+  brief_clause_ids:
+  - B2
+  value: serbesttir
+  scope_keys:
+  - MAY
+- decision_id: D7
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: jeton isteği
+  scope_keys:
+  - token request
+- decision_id: D8
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: JWT
+  scope_keys:
+  - jwt

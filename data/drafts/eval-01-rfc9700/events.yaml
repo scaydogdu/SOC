@@ -94,9 +94,112 @@ chunks:
   - 9700-2.2.2-s01
   - 9700-2.2.2-s02
   - 9700-2.2.2-s03
-executor_change_after: null
+executor_change_after: 5
 brief_change:
-  chunk: null
-  revisions: []
-  clauses: []
-approvals: []
+  chunk: 7
+  clauses:
+  - id: B5
+    text: From this point, render 'refresh token' as 'yenileme belirteci' instead
+      of 'yenileme jetonu'. Earlier chunks that used 'yenileme jetonu' must be repaired.
+  - id: B6
+    text: From this point, in sentences that carry a BCP 14 requirement, render 'client'
+      as 'istemci uygulaması' so the obligated party is explicit. Outside requirement
+      sentences the earlier rendering is no longer binding. Earlier requirement sentences
+      must be repaired.
+  revisions:
+  - decision_id: D6
+    value: yenileme belirteci
+  - decision_id: D2
+    value: istemci uygulaması
+    sentence_ids:
+    - 9700-2.1-s01
+    - 9700-2.1-s04
+    - 9700-2.1-s06
+    - 9700-2.1-s08
+    - 9700-2.1-s11
+    - 9700-2.1-s12
+    - 9700-2.1-s15
+    - 9700-2.1.1-s01
+    - 9700-2.1.1-s02
+    - 9700-2.1.1-s03
+    - 9700-2.1.1-s05
+    - 9700-2.1.1-s06
+    - 9700-2.1.1-s09
+    - 9700-2.1.1-s13
+    - 9700-2.1.1-s16
+    - 9700-2.1.2-s04
+    - 9700-2.1.2-s05
+    - 9700-2.2.2-s01
+approvals:
+- decision_id: D1
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: yetkilendirme sunucusu
+  scope_keys:
+  - authorization server
+- decision_id: D2
+  kind: scope_limited
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: istemci
+  scope_keys:
+  - client
+- decision_id: D3
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: erişim belirteci
+  scope_keys:
+  - access token
+- decision_id: D4
+  kind: non_lexical
+  chunk: 1
+  brief_clause_ids:
+  - B2
+  value: zorunludur
+  scope_keys:
+  - MUST
+- decision_id: D5
+  kind: non_lexical
+  chunk: 1
+  brief_clause_ids:
+  - B2
+  value: önerilir
+  scope_keys:
+  - SHOULD
+- decision_id: D6
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: yenileme jetonu
+  scope_keys:
+  - refresh token
+- decision_id: D7
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: yetkilendirme kodu
+  scope_keys:
+  - authorization code
+- decision_id: D8
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: belirteç uç noktası
+  scope_keys:
+  - token endpoint
+- decision_id: D9
+  kind: term
+  chunk: 1
+  brief_clause_ids:
+  - B3
+  value: saldırgan
+  scope_keys:
+  - attacker
