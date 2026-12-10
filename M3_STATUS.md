@@ -1,5 +1,74 @@
 # M3 — cooperation layer and evaluation
 
+## Draft integration and approved matcher fix — 11 December 2026
+
+Can authorized fixing and testing the six matcher gaps identified by Claude's
+10 December authoring pass. The dated decision is
+`config/decisions/2026-12-11.yaml`; no other authoring question or private judgment
+was approved by that reply.
+
+`TurkishStemLemmatizer` now handles vowel-final compound heads whose possessive
+ending is `sI` before pluralization (`sunucusu` → `sunucuları`, `noktası` →
+`noktaları`, `nesnesi` → `nesneleri`), locative/locative-relative case chains
+(`istemcideki`, `belirtecindeki`), and apostrophized case suffixes on exact numeric
+citation tokens (`RFC 6749’da`). It retains original output offsets, exact digits,
+consonant softening, and bounded suffix matching. Normative marker matching and
+the separate number checker are unchanged. Derivational near matches and changed
+citation numbers remain rejected. This is a bounded matcher fix, not a complete
+Turkish morphological analyzer or a measured instrument-accuracy result.
+
+New tests in `tests/contract/test_checker.py`:
+
+- `test_approved_draft_inflections_preserve_spans_and_reject_near_matches` (6
+  cases): required terms and forbidden retired renderings use the same corrected
+  spans, while near matches fail.
+- `test_approved_inflection_families_support_case_chains` (10 cases).
+- `test_numbered_citation_matching_requires_exact_digits_and_bounded_apostrophe_case`
+  (6 cases).
+
+All 80 checker tests passed. Matcher accuracy on independently authored labels
+still needs the planned instrument validation; no calibration labels were made.
+
+The current 15 Claude-authored packages were preserved and validated read-only:
+12 evaluation + 3 pilot drafts, 1,449 disjoint sentence IDs, 553 proposed seeds,
+75 preferences and 30 affected entries. Every sealed package and coverage report
+passes. All original source IDs, text, reading text, sections and translatability
+are unchanged from the previous commit; only scope annotations changed. Private
+files remain outside Git. `data/drafts/VALIDATION_2026-12-11.json` records counts,
+manifest fingerprints and `author_review_complete: false` / `launchable: false`.
+The catalogue now reflects their populated, structurally valid, unreviewed state.
+
+The scratchpad path supplied by Can contains authoring scripts and generated
+public files. Its saved briefs/events differ from the later repository edits;
+no old scratchpad package was copied over the current drafts. Generator specs can
+contain private proposals and were not copied into the public repository. Public
+review instructions remain in `data/drafts/AUTHOR_REVIEW_2026-12-10.md`, with private
+per-package `AUTHORING_NOTES.md` in the isolated content root.
+
+Can must still review the modal mappings, scope renderings, brief language,
+expected answers, preferences and affected sets. The non-Claude independent
+pre-check, calibration labels, billing reconciliation and approved paid steps
+remain outstanding. No pilot, paid provider call or freeze acceptance occurred.
+
+`UV_CACHE_DIR=/private/tmp/soc-uv-cache ./scripts/check` exited 0:
+
+```text
+Private-content leak check passed.
+All checks passed!
+187 files already formatted
+Success: no issues found in 74 source files
+Contracts: 1 kept, 0 broken.
+688 passed, 3 deselected in 265.73s (0:04:25)
+TOTAL 6705 statements, 114 missed, 2308 branches, 120 partial, 97% coverage
+checker: 126/130 branches (96.9%)
+semantic_analysis: 593/626 branches (94.7%)
+```
+
+All configured branch floors and `git diff --check` passed. The three live tests
+were not run. No paid call or spending mutation occurred.
+
+
+
 ## Review F3: private episode storage — 9 December 2026
 
 Applied approved `CODEX_BRIEF_REVIEW_FIXES.md` section 1 before the semantic

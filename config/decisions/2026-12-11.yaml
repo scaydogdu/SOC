@@ -1,0 +1,20 @@
+id: MATCHER-FIX-2026-12-11
+decided_by: Can
+date: "2026-12-11"
+source: explicit_reply_in_Codex_chat
+approval: fix_and_test_reported_Turkish_matcher_gaps_before_freeze
+scope:
+  - vowel_final_compound_heads_with_sI_possessive_and_plural
+  - locative_and_locative_relative_ki_suffixes
+  - numbered_citations_with_apostrophe_case_suffixes
+preserve:
+  - exact_citation_digits
+  - original_output_offsets
+  - literal_normative_marker_matching
+  - numeric_checker
+not_approved_by_this_decision:
+  - draft_expected_answers_or_preferences
+  - draft_modal_wording_or_brief_language
+  - pilot_acceptance_or_calibration_labels
+  - paid_calls_or_spending_changes
+validation: regression_tests_do_not_replace_instrument_accuracy_validation

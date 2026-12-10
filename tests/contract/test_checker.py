@@ -288,3 +288,74 @@ def test_span_offsets_preserve_original_turkish_output():
     assert lemmatizer.find("görüş", text) == (Span(4, 12),)
     assert lemmatizer.find("Ankara", "Ankara’nın") == (Span(0, 10),)
     assert lemmatizer.find(" ", "Ankara") == ()
+
+
+@pytest.mark.parametrize(
+    ("approved", "inflected", "unrelated"),
+    [
+        ("kaynak sunucusu", "kaynak sunucuları", "kaynak sunucusları"),
+        ("jeton noktası", "jeton noktaları", "jeton noktasları"),
+        ("istemci", "istemcideki", "istemcilik"),
+        ("erişim belirteci", "erişim belirtecindeki", "erişim belirteçsizlik"),
+        ("istemci nesnesi", "istemci nesneleri", "istemci nesnesleri"),
+        ("RFC 6749", "RFC 6749’da", "RFC 67490’da"),
+    ],
+)
+def test_approved_draft_inflections_preserve_spans_and_reject_near_matches(
+    approved, inflected, unrelated
+):
+    matcher = TurkishStemLemmatizer()
+    text = f"Önce {inflected} sonra."
+    assert matcher.find(approved, text) == (Span(5, 5 + len(inflected)),)
+    assert matcher.find(approved, unrelated) == ()
+    # The same morphology governs positive terms and retired renderings.
+    original = source("Use the approved rendering.", scopes=[SCOPE])
+    decision = Decision(DecisionRef("D1", 2), approved, frozenset({SCOPE}), "term")
+    assert CHECKER.check([original], output(text), BRIEF, decisions=[decision]) == ()
+    assert_rule(
+        CHECKER.check([original], output(unrelated), BRIEF, decisions=[decision]),
+        "term",
+    )
+    forbidden = ForbiddenRendering(approved, frozenset({SCOPE}), "D1", "must")
+    findings = CHECKER.check([original], output(text), BRIEF, forbidden=[forbidden])
+    assert_rule(findings, "forbidden")
+    assert findings[0].span == Span(5, 5 + len(inflected))
+    assert (
+        CHECKER.check([original], output(unrelated), BRIEF, forbidden=[forbidden]) == ()
+    )
+
+
+@pytest.mark.parametrize(
+    ("approved", "text"),
+    [
+        ("kaynak sunucusu", "kaynak sunucularını"),
+        ("jeton noktası", "jeton noktalarındaki"),
+        ("istemci nesnesi", "istemci nesnelerinden"),
+        ("istemci", "istemcide"),
+        ("istemci", "istemciden"),
+        ("erişim belirteci", "erişim belirtecinde"),
+        ("belirteç", "belirtecindeki"),
+        ("RFC 6749", "RFC 6749'dan"),
+        ("RFC 6749", "RFC 6749'daki"),
+        ("RFC 6749", "RFC 6749'un"),
+    ],
+)
+def test_approved_inflection_families_support_case_chains(approved, text):
+    assert TurkishStemLemmatizer().find(approved, text) == (Span(0, len(text)),)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "RFC 6749da",
+        "RFC 6749’si",
+        "RFC 6749'lık",
+        "RFC 6749'daydı",
+        "RFC 6749’abc",
+        "RFC 6748’da",
+    ],
+)
+def test_numbered_citation_matching_requires_exact_digits_and_bounded_apostrophe_case(
+    text,
+):
+    assert TurkishStemLemmatizer().find("RFC 6749", text) == ()

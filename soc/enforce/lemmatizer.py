@@ -10,13 +10,16 @@ _WORD = r"[\w\u0300-\u036f]+"
 _TOKEN = re.compile(rf"{_WORD}(?:['’]{_WORD})?|[^\w\s]")
 _VOWELS = "aeıioöuü"
 _SOFTENED = {"p": "b", "t": "d", "ç": "c", "k": "ğg"}
+_CASE = r"(?:[yn]?[aeıiuü]|n?[dt][ae](?:ki|n)?|n?[ıiuü]n|y?l[ae])"
+_NUMERIC_CASE = re.compile(_CASE)
 _INFLECTION = re.compile(
     r"(?:l[ae]r)?"
     r"(?:[ıiuü]m(?:[ıiuü]z)?|[ıiuü]n(?:[ıiuü]z)?|m(?:[ıiuü]z)?|n(?:[ıiuü]z)?"
-    r"|s?[ıiuü]|l[ae]r[ıi])?"
-    r"(?:[yn]?[aeıiuü]|[dt][ae]n?|n?[ıiuü]n|y?l[ae])?"
+    r"|s?[ıiuü]|l[ae]r[ıi])?" + _CASE + "?"
 )
-_COMPOUND_PLURAL = re.compile(r"l[ae]r[ıi](?:n[aeıiuü]|n[dt][ae]n?|n[ıiuü]n|yl[ae])?")
+_COMPOUND_PLURAL = re.compile(
+    r"l[ae]r[ıi](?:n[aeıiuü]|n[dt][ae](?:ki|n)?|n[ıiuü]n|yl[ae])?"
+)
 _TURKISH_CASE = str.maketrans({"I": "ı", "İ": "i"})
 
 
@@ -56,6 +59,13 @@ def _softenings(word: str) -> Iterator[str]:
 def _inflected(base: str, word: str, *, compound: bool) -> bool:
     if base == word:
         return True
+    if base.isdecimal():
+        # Numbered citations retain their exact digits and need an explicit
+        # apostrophe before a case suffix; never accept arbitrary ID extensions.
+        prefix = base + "'"
+        return word.startswith(prefix) and bool(
+            _NUMERIC_CASE.fullmatch(word[len(prefix) :])
+        )
     if len(base) < 2 or not base.isalpha():
         return False
     plain = word
@@ -70,7 +80,8 @@ def _inflected(base: str, word: str, *, compound: bool) -> bool:
                 return True
     # A noun compound may pluralize the head before its possessive ending.
     if compound and len(base) >= 4 and base[-1] in "ıiuü":
-        head = base[:-1]
+        # After a vowel the possessive is sI (sunucu-su, nokta-sı), not I.
+        head = base[:-2] if base[-2] == "s" and base[-3] in _VOWELS else base[:-1]
         stems = {head} | {
             head[:-1] + hard for hard, soft in _SOFTENED.items() if head[-1] in soft
         }

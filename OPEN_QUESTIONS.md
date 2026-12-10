@@ -1,5 +1,15 @@
 # Open questions for Can
 
+## Matcher decision — 11 December 2026
+
+Can approved fixing and testing the six Turkish matcher gaps reported in
+`data/drafts/AUTHOR_REVIEW_2026-12-10.md`. The dated record is
+`config/decisions/2026-12-11.yaml`. This is a pre-freeze mechanism fix; private
+labels, experiment arms and primary measures are unchanged. The other authoring
+questions in that review remain open, and all 15 populated drafts await Can's
+review. Structural validation is not author approval or pilot acceptance.
+
+
 ## Current decisions — 9 December 2026
 
 Can approved sections B–E of `OPEN_QUESTIONS_ANSWERS.md` and one bounded
