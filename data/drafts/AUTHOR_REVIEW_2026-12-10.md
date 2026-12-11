@@ -135,3 +135,13 @@ or overlapping sentence IDs. Counts and sealed manifest hashes are in
 `VALIDATION_2026-12-11.json`. Human author review and an independent non-Claude
 pre-check remain required. A passing matcher regression suite does not establish
 the instrument's accuracy threshold on independently labelled occurrences.
+
+## Private reading aid — 11 December 2026
+
+Codex prepared a private read-only review page using `eval.review_packet`. It
+shows all seed proposals with English source context, preferences and aliases,
+and affected sites with the public revision. A full source/chunk map also supports
+checking excluded sites. Use the pilot links first. The page is under the isolated
+private root, not this repository; the CLI and `docs/author-review.md` explain how
+to generate and verify it. It records no approval, calibration label or prediction.
+Continue editing the canonical files and follow the author checklist above.

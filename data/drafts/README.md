@@ -94,3 +94,14 @@ The pre-study tracked-file guard remains active: changing public Git publication
 policy after the study requires an explicit release decision. Do not force-add
 private files during authoring. Do not publish pre-check predictions or labels
 merely to make a package portable.
+
+## Read the proposals in context
+
+`python -m eval.review_packet data/drafts/eval-* data/drafts/pilot-*` prepares a
+private, read-only HTML review aid for all 15 packages. The command prints the
+private path; no answers are printed or copied into this directory. Start with
+the pilot packages via its episode navigation. Every seed has source context;
+prefs, aliases, affected sites and a full chunk/source map are included. Edit
+canonical files, reseal and regenerate after corrections. See
+`docs/author-review.md` for snapshot verification and privacy boundaries. Reading
+this aid does not approve a draft or create calibration labels.

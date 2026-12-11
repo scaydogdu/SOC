@@ -1,5 +1,67 @@
 # M3 — cooperation layer and evaluation
 
+## Private author-review reading aid — 11 December 2026
+
+The next authoring dependency is human review of 553 seed proposals, 75 private
+preferences and 30 affected entries. Added `eval.review_packet`, an offline reading
+aid over the existing sealed-package validator and canonical package fingerprint.
+It does not replace `eval.author_review`, define a new approval/label schema,
+change runtime behaviour or adjudicate any private proposal.
+
+The private page contains proposed answers beside English source context;
+preferences/aliases beside their public clauses; approval/revision details and
+proposed repair/apply sites; and a full source/chunk map to check omissions.
+Original RFC notices are retained from each package. Everything is escaped.
+The page has no scripts, forms, network resources or
+approval controls. Navigation uses local fragment links. No private contents are
+printed by the CLI or written to public artifacts.
+
+The page is stored only below the configured external private root, in
+`review-packets/<page-sha256>/author-label-review.html` (0600 file, 0700 snapshot
+directory). The filename is protected by the existing tracked-file guard. Symlink
+and outside-root targets/check paths are rejected. Identical content reuses the
+same file without rewriting; edited pages are preserved and rejected. Changed
+sealed content creates a separate snapshot. `--check PRIVATE_PACKET.html` refuses
+stale or altered content against the current sealed packages. Checking a snapshot
+is not human review, authentication, calibration or pilot acceptance.
+
+Prepared the actual private page for all 15 current drafts. The page SHA-256 is
+`fe51bbbce6476159edaa1dcc7d91f0941741b1da45825d12783adaa9c48b00bd`.
+It contains no newly authored expected answers or labels. Canonical files, review
+flags and all public episode manifests remain unchanged.
+
+New tests in `tests/contract/test_review_packet.py`:
+
+- `test_private_review_packet_has_source_context_and_escaped_proposals_without_networks`
+- `test_packet_snapshots_are_deterministic_private_and_refuse_edited_or_stale_content`
+- `test_packet_rejects_duplicate_packages_and_outputs_or_symlinks_outside_private_root`
+- `test_private_review_packet_cli_never_prints_proposals_or_records_approval`
+- `test_packet_accepts_multiple_packages_in_stable_order`
+- `test_private_review_packet_retains_notices_and_refuses_symlinked_notice`
+
+The focused suite passed six tests; the new module has 99% combined coverage in that run. It is included in the existing author-review branch floor.
+No provider call, spending change, author approval, calibration label, pilot or
+freeze artifact was made. The cooperation draft remains untouched.
+
+`UV_CACHE_DIR=/private/tmp/soc-uv-cache ./scripts/check` exited 0:
+
+```text
+Private-content leak check passed.
+All checks passed!
+189 files already formatted
+Success: no issues found in 75 source files
+Contracts: 1 kept, 0 broken.
+694 passed, 3 deselected in 265.57s (0:04:25)
+TOTAL 6808 statements, 115 missed, 2344 branches, 121 partial, 97% coverage
+author_review: 68/70 branches (97.1%)
+semantic_analysis: 593/626 branches (94.7%)
+```
+
+All configured branch floors and `git diff --check` passed. The three live tests
+were not run. No model call, spending mutation or study acceptance occurred.
+
+
+
 ## Draft integration and approved matcher fix — 11 December 2026
 
 Can authorized fixing and testing the six matcher gaps identified by Claude's

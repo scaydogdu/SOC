@@ -109,3 +109,47 @@ The pre-study tracked-file guard remains active: changing public Git publication
 policy after the study requires an explicit release decision. Do not force-add
 private files during authoring. Do not publish pre-check predictions or labels
 merely to make a package portable.
+
+## Private read-only review page
+
+Before an independent pre-check, prepare a readable review aid without making a
+provider call or creating labels:
+
+```sh
+uv run --locked --offline python -m eval.review_packet data/drafts/eval-* data/drafts/pilot-*
+```
+
+This creates one private HTML page for all supplied packages under
+`SOC_PRIVATE_EPISODES_ROOT/review-packets/<page-sha256>/author-label-review.html`.
+The default root remains `~/Library/Application Support/SOC/private/episodes/`.
+The filename is covered by the tracked-private-file leak guard. The page and its
+snapshot directory are created with permissions 0600 and 0700. No copy goes into
+the repository, reports, model prompts, registration or generated public pages.
+
+The page is an offline, script-free reading aid: each proposed seed answer has
+its source context, each private preference has its aliases and referenced
+public clauses, and each affected set has its approval/revision and proposed
+repair/apply sites. Each package's source notice is retained. A collapsible full
+source/chunk map lets the author inspect
+omitted sites too. Use the episode navigation to start with the pilot packages.
+The page displays the canonical sealed-package fingerprints. Its contents include
+private answers: do not publish it or supply it to workers or judges.
+
+Review and edit the canonical private/public package files, not this HTML. The
+page has no editable form, saved checkbox or approval action. After any edit,
+reseal the package and generate a new page; the previous snapshot is preserved.
+This command checks whether an earlier snapshot still matches all current sealed
+files (supply exactly the same package set):
+
+```sh
+uv run --locked --offline python -m eval.review_packet data/drafts/eval-* data/drafts/pilot-* --check PRIVATE_PACKET.html
+```
+
+An invalid package, edited page or stale package binding fails. Identical inputs
+reuse the existing page without rewriting it; changed content gets a new snapshot
+path. Output and check paths must stay inside the resolved private root; symlinks
+below that root are rejected. The CLI prints only the output path and a reminder that
+review/acceptance remain unrecorded. Opening or checking the page does not change
+`author_review_complete`, expected answers, author labels, pre-check results or
+pilot readiness. The independent pre-check and bound disposition workflow above
+remain required.
