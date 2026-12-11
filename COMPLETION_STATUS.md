@@ -11,7 +11,7 @@ of `OPEN_QUESTIONS_ANSWERS.md` and bounded reviewer recovery. The decision recor
 | Meaning flagger | Approved model selected and offline planning costs regenerated | Passing probes, human spot-check, instrument recall and measured cost |
 | Episodes | 15 populated Claude-authored drafts pass sealed validation and coverage; source text unchanged | Can reviews every private proposal and public brief/event; independent pre-check required |
 | Evaluation/calibration | Tools and approved thresholds configured | Author calibration labels, judge outputs and instrument threshold reports |
-| Namespace | Vocabulary published; w3id PR #7459 open | Upstream merge; namespace remains provisional |
+| Namespace | w3id PR #7459 merged; live Turtle/HTML redirects verified on 11 December | Registration dependency closed; keep redirect targets available |
 | Billing | USD 34.9568 retained; USD 0.1193114 settled; cap USD 40 | Can checks provider billing and reconciles actual amounts under the live brief |
 | Reviews | Local automated checks recorded | Re-review of the new fixes; prior audit visual review closed by Claude |
 | M4–M6 | Not accepted or certified | Pilot evidence, all go/no-go checks, freeze/registration, then registered runs |
@@ -91,3 +91,33 @@ semantic_analysis: 593/626 branches (94.7%)
 
 All configured branch floors and `git diff --check` passed. The three live tests
 were not run. No paid call or spending mutation occurred.
+
+## Private review aid — 11 December 2026
+
+`eval.review_packet` now prepares a private, hash-bound, read-only HTML page for
+all 15 packages, with source context and proposed private answers. The actual
+snapshot is under the external private content root; it is not committed. This
+reduces raw-file review work but does not record author review or calibration.
+Use `docs/author-review.md` for generation/check commands. Final verification is
+recorded in `M3_STATUS.md`.
+
+Namespace registration is now verified live; see
+`docs/reference/namespace-verification-2026-12-11.json`. This closes that dependency
+without changing the ontology or the study's human-review/pilot gates.
+
+`UV_CACHE_DIR=/private/tmp/soc-uv-cache ./scripts/check` exited 0:
+
+```text
+Private-content leak check passed.
+All checks passed!
+189 files already formatted
+Success: no issues found in 75 source files
+Contracts: 1 kept, 0 broken.
+694 passed, 3 deselected in 265.57s (0:04:25)
+TOTAL 6808 statements, 115 missed, 2344 branches, 121 partial, 97% coverage
+author_review: 68/70 branches (97.1%)
+semantic_analysis: 593/626 branches (94.7%)
+```
+
+All configured branch floors and `git diff --check` passed. The three live tests
+were not run. No model call, spending mutation or study acceptance occurred.

@@ -1,0 +1,47 @@
+{
+  "verified_date": "2026-12-11",
+  "namespace": "https://w3id.org/soc-testbed#",
+  "upstream_pr": "https://github.com/perma-id/w3id.org/pull/7459",
+  "upstream_state": "MERGED",
+  "merged_at": "2026-12-09T17:29:22Z",
+  "checks": [
+    {
+      "accept": "text/turtle",
+      "redirect_chain": [
+        {
+          "url": "https://w3id.org/soc-testbed",
+          "status": 301,
+          "location": "https://w3id.org/soc-testbed/"
+        },
+        {
+          "url": "https://w3id.org/soc-testbed/",
+          "status": 303,
+          "location": "https://scaydogdu.github.io/SOC/ontology.ttl"
+        }
+      ],
+      "final_url": "https://scaydogdu.github.io/SOC/ontology.ttl",
+      "status": 200,
+      "content_type": "text/turtle; charset=utf-8",
+      "triples": 475,
+      "isomorphic_to_repository": true
+    },
+    {
+      "accept": "text/html",
+      "redirect_chain": [
+        {
+          "url": "https://w3id.org/soc-testbed",
+          "status": 301,
+          "location": "https://w3id.org/soc-testbed/"
+        },
+        {
+          "url": "https://w3id.org/soc-testbed/",
+          "status": 303,
+          "location": "https://scaydogdu.github.io/SOC/"
+        }
+      ],
+      "final_url": "https://scaydogdu.github.io/SOC/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    }
+  ]
+}

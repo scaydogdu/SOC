@@ -1,5 +1,15 @@
 # Open questions for Can
 
+## Namespace verification — 11 December 2026
+
+The approved w3id request #7459 merged on 9 December. Live verification on
+11 December confirms Turtle and HTML content negotiation through the namespace
+root (301 to slash, then 303 to the published resource). The Turtle endpoint
+returns the same 475-triple graph as the repository. Namespace registration is
+no longer a pending dependency; this does not certify ontology design or study
+acceptance. Evidence: `docs/reference/namespace-verification-2026-12-11.json`.
+
+
 ## Matcher decision — 11 December 2026
 
 Can approved fixing and testing the six Turkish matcher gaps reported in

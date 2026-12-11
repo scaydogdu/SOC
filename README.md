@@ -229,7 +229,7 @@ uv run --locked --offline python -m eval.brief_gap /path/to/soc-run \
 
 ## Live M2 preparation
 
-Proposed conditions are under `config/m2-live/`. They cover cross-examination at low and high effort, plus open discussion and principal-only at provisional low effort. The shared Form effort awaits confirmation.
+Proposed conditions are under `config/m2-live/`. They cover cross-examination at low and high effort, plus open discussion and principal-only at provisional low effort. The approved 9 December decision selects low effort for Form and Align; the archived M2 preparation configurations are retained for reproduction.
 
 Exercise those conditions with scripted providers and generate a cost estimate.
 
@@ -384,3 +384,9 @@ wholly-unbound SELECT limitations, recorded in `OPEN_QUESTIONS.md`. Its validate
 SELECT iteration remains in use; a raw-binding workaround creates false empty
 aggregate rows. Project a bound marker if a non-aggregate demo intentionally
 needs unbound variables. The runtime dependency is unchanged.
+
+The vocabulary namespace `https://w3id.org/soc-testbed#` was registered through
+[w3id PR #7459](https://github.com/perma-id/w3id.org/pull/7459). Live Turtle/HTML
+redirects were verified on 11 December 2026, with the remote 475-triple vocabulary
+matching the repository graph. Evidence is in
+[namespace verification](docs/reference/namespace-verification-2026-12-11.json).

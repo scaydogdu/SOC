@@ -4,6 +4,26 @@ Can requested implementation of the 4 December semantic-layer design on
 5 December. That request authorizes approach B despite the source document's
 retained "draft" header. The design document is preserved unchanged.
 
+## Namespace registration verified — 11 December 2026
+
+The approved [w3id request #7459](https://github.com/perma-id/w3id.org/pull/7459)
+merged on 9 December. Verified live HTTP responses on 11 December:
+
+- `Accept: text/turtle`: namespace root → 301 slash redirect → 303 vocabulary
+  redirect → HTTP 200, `text/turtle; charset=utf-8`.
+- `Accept: text/html`: same root/slash chain → 303 HTML redirect → HTTP 200,
+  `text/html; charset=utf-8`.
+- The fetched Turtle graph has 475 triples and is isomorphic to the current
+  repository vocabulary.
+
+The current namespace is `https://w3id.org/soc-testbed#`; its registration is no
+longer provisional/pending. The dated source evidence is
+`docs/reference/namespace-verification-2026-12-11.json`. Earlier dated sections
+retain their then-pending status. No ontology terms, runtime code, redirect
+configuration or registered measure changed in this verification. Maintaining the
+public redirect targets remains necessary; this does not certify study acceptance.
+
+
 ## Review F1/F2/F4/F5 hand-back — 9 December 2026
 
 Applied approved `CODEX_BRIEF_REVIEW_FIXES.md` sections 2–4 before freeze. No
