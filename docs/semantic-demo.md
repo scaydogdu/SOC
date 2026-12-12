@@ -4,6 +4,9 @@ Run these commands from the repository root. They use the committed scripted
 TriG dataset and the locked environment. No model, API key, private answer key,
 external SPARQL store or paid call is needed.
 
+For a six-minute ontology talk with a local Fuseki query tab, use the
+[presentation runbook](ontology-presentation.md).
+
 ## 1. Show the artifact boundary
 
 Open `docs/examples/semantic-presentation.html` for the presentation, or
@@ -107,9 +110,9 @@ preselected claim that one representation always wins.
 ## Verification limits
 
 The report is self-contained and contains no scripts or external resource loads.
-Automated static checks passed, but the builder's browser tool blocked local-file
-preview. Actual visual inspection remains a human review step. No independent
-Claude review or live-campaign validation is claimed.
+Claude visually reviewed the original audit view on 5 December. Automated checks
+cover the separate presentation view. The report evidence comes from scripted
+histories and tests.
 
 ## Boolean and RDF graph answers
 

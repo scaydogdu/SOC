@@ -1,0 +1,14 @@
+# Show each version's final validity interval without mixing event snapshots.
+PREFIX soc: <https://w3id.org/soc-testbed#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+SELECT ?version ?rendering ?start ?end ?previous WHERE {
+  GRAPH <urn:soc:graph:derived> {
+    ?version a soc:CommitmentVersion ;
+        soc:rendering ?rendering ;
+        soc:validFrom ?start .
+    OPTIONAL { ?version soc:validUntil ?end }
+    OPTIONAL { ?version prov:wasRevisionOf ?previous }
+  }
+}
+ORDER BY ?start

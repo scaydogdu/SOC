@@ -1,0 +1,69 @@
+#!/usr/bin/env sh
+set -eu
+
+if [ "$#" -ne 1 ] || [ ! -x "$1" ]; then
+    printf '%s\n' 'Usage: sh scripts/fuseki-demo /path/to/apache-jena-fuseki/fuseki-server' >&2
+    exit 2
+fi
+launcher=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
+repo=$(cd "$(dirname "$0")/.." && pwd)
+port=${SOC_FUSEKI_PORT:-3030}
+cd "$repo"
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/soc-fuseki-demo.XXXXXX")
+pid=
+cleanup() {
+    if [ -n "$pid" ]; then
+        kill "$pid" 2>/dev/null || true
+        wait "$pid" 2>/dev/null || true
+    fi
+    rm -rf "$work"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+uv run --locked --offline python - "$work" <<'PY'
+from pathlib import Path
+import sys
+
+from rdflib import Dataset
+
+from analysis.semantic.questions import view
+
+work = Path(sys.argv[1]).resolve()
+dataset_path = work / "presentation.trig"
+dataset = Dataset()
+dataset.parse("docs/examples/semantic-history.trig", format="trig")
+# Keep the event and audit graphs available for explicit GRAPH queries. The
+# default graph uses the exact audited view instead of a union of raw snapshots.
+for triple in view(dataset).triples((None, None, None)):
+    dataset.default_graph.add(triple)
+dataset.serialize(destination=dataset_path, format="trig")
+(work / "config.ttl").write_text(
+    f"""
+@prefix fuseki: <http://jena.apache.org/fuseki#> .
+@prefix ja: <http://jena.hpl.hp.com/2005/11/Assembler#> .
+
+[] a fuseki:Server ;
+   ja:context [ ja:cxtName "arq:httpServiceAllowed" ; ja:cxtValue "false" ] .
+
+<#soc> a fuseki:Service ;
+    fuseki:name "soc" ;
+    fuseki:endpoint [ fuseki:operation fuseki:query ; fuseki:name "sparql" ] ;
+    fuseki:endpoint [ fuseki:operation fuseki:query ; fuseki:name "query" ] ;
+    fuseki:dataset <#data> .
+
+<#data> a ja:MemoryDataset ;
+    ja:data <{dataset_path.as_uri()}> .
+""",
+    encoding="utf-8",
+)
+PY
+
+printf 'Fuseki query UI: http://localhost:%s/#/dataset/soc/query\n' "$port"
+printf 'SPARQL endpoint: http://localhost:%s/soc/sparql\n' "$port"
+FUSEKI_HOME=$(dirname "$launcher") FUSEKI_BASE="$work/run" JVM_ARGS=-Xmx512m MAIN=serverUI \
+    "$launcher" --localhost --port="$port" --config="$work/config.ttl" &
+pid=$!
+wait "$pid"

@@ -1,5 +1,14 @@
 # Open questions for Can
 
+## Ontology domain review — 12 December 2026
+
+The presentation uses explicit RDF facts. Reproduced an entailment issue on the
+reconciled demo graph: RDFS closure increased `soc:ChunkBuild` classifications
+from 3 to 13. The export reuses `soc:chunkId` on source chunks and gates, while
+the ontology declares its domain as `soc:ChunkBuild`. If we enable RDFS or OWL
+in a later revision, review shared predicate domains and test inferred class
+counts first. See the [project audit](PROJECT_AUDIT_2026-12-12.md).
+
 ## Namespace verification — 11 December 2026
 
 The approved w3id request #7459 merged on 9 December. Live verification on

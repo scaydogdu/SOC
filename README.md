@@ -1,8 +1,14 @@
 # Semantic Operation Continuity testbed
 
-M0 builds the foundations for testing whether a task-owned ledger preserves translation decisions across model replacement and brief changes. The milestone brief is in [CODEX_BRIEF_M0.md](CODEX_BRIEF_M0.md).
+SOC studies how approved translation decisions survive an agent handover and
+a brief change. The ontology links approvals and source evidence to the exact
+commitment versions each build used. Start with the
+[presentation report](docs/examples/semantic-presentation.html), the
+[ontology and Fuseki walkthrough](docs/ontology-presentation.md), or the
+[full project audit](PROJECT_AUDIT_2026-12-12.md). The original milestone brief is
+[CODEX_BRIEF_M0.md](CODEX_BRIEF_M0.md).
 
-The [draft catalogue](data/drafts/README.md) contains 12 unreviewed evaluation skeletons and 3 unreviewed pilot skeletons with disjoint source selections. They are not accepted study episodes. [NOTICE.md](NOTICE.md) records the approved licensing scope and retained RFC attribution.
+The [draft catalogue](data/drafts/README.md) contains 12 populated evaluation drafts and three populated pilot drafts with disjoint source selections. All 15 await author review. [NOTICE.md](NOTICE.md) records the approved licensing scope and retained RFC attribution.
 
 Approved provider measurements use [pinned count archives](docs/provider-counts.md), with an explicit preparation command and offline runtime lookup. `config/m3-live.yaml` selects the shared meaning flagger; the legacy M1 config remains unchanged for replay. Billing/probe/calibration gates still apply.
 
@@ -361,10 +367,13 @@ Committed examples: [audit report](docs/examples/semantic-audit.html),
 [queryable TriG](docs/examples/semantic-history.trig),
 [ontology reference](docs/reference/soc-ontology.html), and
 [existing-corpus evidence](docs/reference/semantic-corpus-evidence.json).
-Open the HTML files locally; they have no external resources. Visual inspection
-was blocked in the builder's browser tooling and remains a review step.
+Open the self-contained HTML files locally. Claude completed a visual review
+of the original audit view, and automated checks cover the presentation view.
 
-A short, fully offline walkthrough is in [the semantic demo guide](docs/semantic-demo.md).
+The [ontology presentation runbook](docs/ontology-presentation.md) includes a
+local Fuseki demo and an offline fallback. The [semantic demo guide](docs/semantic-demo.md)
+covers the broader audit, and the [project audit](PROJECT_AUDIT_2026-12-12.md)
+records study readiness.
 
 
 Custom query output follows the SPARQL result form:
