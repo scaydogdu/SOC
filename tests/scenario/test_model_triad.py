@@ -682,7 +682,20 @@ def test_normative_dissent_escalates_and_offline_audit_counts_votes_on_brief_gap
     assert calls.count(("Ballot", recognized)) == 0
 
 
-def test_model_cross_examination_receives_ledger_revision_on_next_step(tmp_path):
+@pytest.mark.parametrize(
+    ("first_worker", "challenge_worker", "responding_worker"),
+    [
+        ("executor", "peer", "peer"),
+        ("executor", "first", "executor"),
+        ("executor", "second", "peer"),
+        ("second", "second", "second"),
+        ("executor", "First", None),
+        ("executor", "reviewer", None),
+    ],
+)
+def test_model_cross_examination_routes_challenge_and_receives_ledger_revision(
+    tmp_path, first_worker, challenge_worker, responding_worker
+):
     from soc.ledger.models import DecisionSubject, RulingApproval
     from soc.memory import ChunkInput
     from soc.orchestrator.ledger_runner import ChunkTask, WorkerDraft
@@ -742,6 +755,7 @@ def test_model_cross_examination_receives_ledger_revision_on_next_step(tmp_path)
                         "manifest": [],
                     }
                 elif stage == "ReviewReply" and not body["turns"]:
+                    assert body["draft_workers"] == [first_worker, "peer"]
                     assert body["revision_hints"] == []
                     assert body["commitments"][0]["ref"]["version"] == 1
                     revision_seq = ledger.transition(
@@ -757,11 +771,19 @@ def test_model_cross_examination_receives_ledger_revision_on_next_step(tmp_path)
                     ).seq
                     answer = {
                         "challenge": {
-                            "worker": "peer",
+                            "worker": challenge_worker,
                             "question": "Which ruling applies?",
                         }
                     }
                 elif stage == "ResponseReply":
+                    assert responding_worker is not None
+                    assert body["challenge"]["worker"] == responding_worker
+                    if responding_worker == first_worker:
+                        assert request.model == SPEC.initial_model
+                        assert body["your_draft"] == "first"
+                    else:
+                        assert request.model == TEAM.peer_model
+                        assert body["your_draft"] == "second"
                     assert body["revision_hints"] == [
                         {
                             "used": {"commitment_id": identity.id, "version": 1},
@@ -831,7 +853,7 @@ def test_model_cross_examination_receives_ledger_revision_on_next_step(tmp_path)
                     chunk_id="chunk-1",
                     chunk=ChunkInput(1, (episode.source[0],)),
                     actor=Actor(
-                        agent="executor", model=SPEC.initial_model, role="executor"
+                        agent=first_worker, model=SPEC.initial_model, role="executor"
                     ),
                     ledger_version=first.seq,
                     brief=episode.brief,
@@ -845,7 +867,10 @@ def test_model_cross_examination_receives_ledger_revision_on_next_step(tmp_path)
                 ),
             )
         )
-        assert isinstance(result, WorkerDraft)
-        assert revision_seq is not None and result.ledger_version >= revision_seq
-        assert result.draft.output.sentences[0].text == replacement
+        if responding_worker is None:
+            assert result is Outcome.PARSE_FAILED
+        else:
+            assert isinstance(result, WorkerDraft)
+            assert revision_seq is not None and result.ledger_version >= revision_seq
+            assert result.draft.output.sentences[0].text == replacement
         assert ledger.verify() is None

@@ -133,9 +133,9 @@ brief_change:
   - decision_id: D5
     value: belirteç uç noktası
   - decision_id: D1
+    release_removed_sites: true
     value: yetkilendirme sunucusu (AS)
     sentence_ids:
-    - 9700-4.4.2-s01
     - 9700-4.4.2-s02
     - 9700-4.5.2-s03
 approvals:

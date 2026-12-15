@@ -271,6 +271,9 @@ class Checker:
     ) -> list[Finding]:
         scopes = set(sentence.scope_keys)
         findings = []
+        current_matches: dict[str, list[tuple[frozenset[str], tuple[Span, ...]]]] = (
+            defaultdict(list)
+        )
         for decision in decisions:
             if (
                 decision.sentence_ids is not None
@@ -299,7 +302,10 @@ class Checker:
                 BCP14.fullmatch(key) for key in applicable
             ):
                 continue
-            if not self.find_rendering(decision.value, text):
+            spans = self.find_rendering(decision.value, text)
+            if spans:
+                current_matches[decision.ref.decision_id].append((applicable, spans))
+            else:
                 findings.append(
                     Finding(
                         "term",
@@ -311,18 +317,34 @@ class Checker:
                     )
                 )
         for rule in forbidden:
-            if rule.scope_keys & scopes and (
-                rule.sentence_ids is None or sentence.id in rule.sentence_ids
+            applicable = rule.scope_keys & scopes
+            if not applicable or (
+                rule.sentence_ids is not None and sentence.id not in rule.sentence_ids
             ):
-                findings.extend(
-                    Finding(
-                        "forbidden",
-                        sentence.id,
-                        f"Forbidden rendering {rule.rendering!r}",
-                        span=span,
-                        decision_id=rule.decision_id,
-                        strength=rule.strength,
-                    )
-                    for span in self.find_rendering(rule.rendering, text)
+                continue
+            current_spans = [
+                span
+                for keys, spans in current_matches.get(rule.decision_id, ())
+                if keys & applicable
+                for span in spans
+            ]
+            # An approved extension can contain its own retired rendering.
+            # Equal spans and any standalone use remain violations.
+            findings.extend(
+                Finding(
+                    "forbidden",
+                    sentence.id,
+                    f"Forbidden rendering {rule.rendering!r}",
+                    span=span,
+                    decision_id=rule.decision_id,
+                    strength=rule.strength,
                 )
+                for span in self.find_rendering(rule.rendering, text)
+                if not any(
+                    current.start <= span.start
+                    and span.end <= current.end
+                    and current != span
+                    for current in current_spans
+                )
+            )
         return findings

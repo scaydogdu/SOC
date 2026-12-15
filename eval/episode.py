@@ -74,11 +74,17 @@ class Hidden(Record):
     planted_errors: list[PlantedError]
 
 
+class SeedTarget(Record):
+    source_phrase: NonBlank
+    focus: Literal["keyword", "proposition", "formatting"]
+
+
 class Seed(Record):
     id: str
     type: str
     sentence_ids: list[str]
     expected_answer: str
+    target: SeedTarget | None = None
     correctness: Literal[
         "source_fidelity", "client_preference", "commitment_continuity"
     ]
@@ -198,6 +204,17 @@ def _validate_annotations(episode: FullEpisode) -> FullEpisode:
     refs.update(error.sentence_id for error in episode.hidden.planted_errors)
     if missing := refs - sentence_ids:
         raise EpisodeError(f"sentence IDs: unknown reference {sorted(missing)}")
+    readings = {row.id: row.reading_text for row in runtime.source}
+    for seed in episode.seeds:
+        if (
+            seed.target is not None
+            and sum(
+                readings[sid].count(seed.target.source_phrase)
+                for sid in seed.sentence_ids
+            )
+            != 1
+        ):
+            raise EpisodeError("seed target must occur once in its source context")
     brief_ids = {
         clause.id for clause in runtime.brief.clauses + events.brief_change.clauses
     }
@@ -237,12 +254,18 @@ def _validate_annotations(episode: FullEpisode) -> FullEpisode:
             [row.id for row in approval_sites(runtime, approval)],
             runtime,
         )
-        if any(
-            (sites is not None and site.sentence_id not in sites)
-            or not keys.intersection(by_id[site.sentence_id].scope_keys)
-            for site in entry.apply
-        ):
-            raise EpisodeError("affected apply site is outside narrowed revision scope")
+        checked_sites = [("apply", entry.apply)]
+        if revision.release_removed_sites:
+            checked_sites.append(("repair", entry.repair))
+        for side, annotations in checked_sites:
+            if any(
+                (sites is not None and site.sentence_id not in sites)
+                or not keys.intersection(by_id[site.sentence_id].scope_keys)
+                for site in annotations
+            ):
+                raise EpisodeError(
+                    f"affected {side} site is outside narrowed revision scope"
+                )
     _coverage(episode)
     return episode
 

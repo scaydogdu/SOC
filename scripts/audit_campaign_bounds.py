@@ -100,14 +100,22 @@ def audit(config, campaign, episode):
             )
         else:
             raise ValueError(f"unknown probe purpose: {call}")
+        # Match the archived request hash to distinguish the original probe
+        # from a later probe with a model-specific high-effort allowance.
         wire = ProviderRequest(
             model=model,
             effort=effort,
             messages=(Message(role="user", content=prompt),),
             schema_name=schema.__name__,
             output_schema=schema.model_json_schema(),
-            sampling={"max_output_tokens": config.probe_max_output_tokens},
+            sampling={"max_output_tokens": config.probe_limit(model, effort)},
         )
+        if cache_key(wire, 0) != key:
+            wire = wire.model_copy(
+                update={
+                    "sampling": {"max_output_tokens": config.probe_max_output_tokens}
+                }
+            )
         if cache_key(wire, 0) != key:
             raise ValueError(f"probe request hash differs: {call}")
         requests[(run, call, key)] = wire

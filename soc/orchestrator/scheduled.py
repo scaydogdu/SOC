@@ -92,9 +92,17 @@ def record_revisions(ledger: Ledger, principal: Actor, episode: Episode) -> None
             keys, sites = revision_scope(
                 revision, base.scope, base.sentence_ids, episode
             )
+            released_sites = (
+                sorted(set(base.sentence_ids) - sites)
+                if revision.release_removed_sites
+                and base.sentence_ids is not None
+                and sites is not None
+                else None
+            )
             if (
                 current.rendering != revision.value
                 or set(current.scope) != keys
+                or current.released_sentence_ids != released_sites
                 or (
                     None
                     if current.sentence_ids is None
@@ -110,7 +118,13 @@ def record_revisions(ledger: Ledger, principal: Actor, episode: Episode) -> None
             revision, current.scope, current.sentence_ids, episode
         )
         data = current.model_dump(
-            exclude={"commitment_id", "version", "valid_from", "valid_until"}
+            exclude={
+                "commitment_id",
+                "version",
+                "valid_from",
+                "valid_until",
+                "released_sentence_ids",
+            }
         )
         data.update(
             rendering=revision.value,
@@ -134,6 +148,7 @@ def record_revisions(ledger: Ledger, principal: Actor, episode: Episode) -> None
             approval=RulingApproval(
                 operation=authority.operation, approvers=[principal.agent]
             ),
+            release_removed_sites=revision.release_removed_sites,
         )
         if event.type != "Revised":
             raise ValueError(

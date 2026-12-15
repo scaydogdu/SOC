@@ -1,0 +1,37 @@
+{
+  "insert-earlier-body-use": {
+    "s0": "Hizmet için bir hizmet seviyesi anlaşması (SLA) geçerlidir.",
+    "s1": "Yanıt süresini SLA belirler.",
+    "s2": "Ekip her ay SLA için bir inceleme yapar."
+  },
+  "move-later-body-use-earlier": {
+    "s2": "İki saatlik bir kurtarma süresi hedefi (RTO) kabul edilebilir.",
+    "s1": "Hedef süreyi RTO belirtir."
+  },
+  "promote-heading-to-body": {
+    "s1": "Her hizmet için bir hizmet seviyesi hedefi (SLO) vardır.",
+    "s2": "Panoda SLO görünür.",
+    "s3": "Ekip her hafta SLO için bir inceleme yapar."
+  },
+  "turn-first-use-into-protected-quotation": {
+    "s2": "Grafik, hizmetler arasında ortalama onarım süresi (MTTR) değerini karşılaştırır.",
+    "s3": "Ekip her ay MTTR değerini kaydeder."
+  },
+  "delete-original-first-use": {
+    "s2": "İstemciler raporlama için uygulama programlama arayüzü (API) kullanır.",
+    "s3": "Zamanlanmış raporları API destekler."
+  },
+  "insert-protected-heading-control": {
+    "s1": "Ekip arşiv için bir kurtarma noktası hedefi (RPO) belirler.",
+    "s2": "Grafik RPO değerini gösterir."
+  },
+  "swap-later-mentions-control": {
+    "s1": "Ekip kalite için bir temel performans göstergesi (KPI) tanımlar.",
+    "s3": "Rapor KPI hakkında bilgi verir.",
+    "s2": "Panoda KPI görünür."
+  },
+  "literal-revision-with-protected-quote-control": {
+    "s1": "Her girdiye bir kayıt tanımlayıcısı atanır.",
+    "s2": "Raporda her kayıt tanımlayıcısı görünür."
+  }
+}

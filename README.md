@@ -170,13 +170,13 @@ Set `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, and either `GEMINI_API_KEY` or `GOOGL
 
 ```sh
 uv run --locked python -m soc.orchestrator.live probe --output /path/to/m1-campaign
-uv run --locked --extra embeddings python -m soc.orchestrator.live toy --output /path/to/m1-campaign
-uv run --locked --offline --extra embeddings python -m soc.orchestrator.live replay --output /path/to/m1-campaign
+uv run --locked --extra embeddings python -m soc.orchestrator.live toy --config config/m3-live.yaml --output /path/to/m1-campaign
+uv run --locked --offline --extra embeddings python -m soc.orchestrator.live replay --config config/m3-live.yaml --output /path/to/m1-campaign
 ```
 
-Keep the campaign directory to reuse its SQLite response cache and spend ledger. Live commands reuse recorded responses for matching model, effort, messages, schema, sampling settings and replicate. They make provider calls on cache misses and can retry previous rate-limit, server or budget failures. Use `replay` to reproduce the saved toy with zero provider calls and no API keys. Replay requires an exact recorded run, call ID and request key and takes the code revision from the recorded run.
+Keep the campaign directory to reuse its SQLite response cache and spend ledger. Live commands reuse recorded responses for matching model, effort, messages, schema, sampling settings and replicate. They make provider calls on cache misses and can retry previous rate-limit, server or budget failures. `probe` uses `config/m3-live.yaml`, whose Google flagship is Gemini 4 Carbon. For a toy replay, pass the exact recording configuration. The `toy` and `replay` commands default to `config/m1-live.yaml` for M1 records. Replay needs the exact recorded run, call ID and request key, and runs with zero provider calls and no API keys.
 
-`config/m1-live.yaml` sets a shared USD 40 ceiling on standard text-generation charges. Each physical attempt reserves the UTF-8 byte length of its provider JSON body at the input rate and the explicit request output limit at the output rate. The output limit includes reasoning tokens for all three provider adapters. The per-model limits validate each request. Reported usage settles the reservation at the configured price ceilings. A usage overrun trips the campaign guard and an attempt with unknown usage retains its reservation.
+`config/m3-live.yaml` sets a shared USD 40 ceiling on standard text-generation charges. Each physical attempt reserves the UTF-8 byte length of its provider JSON body at the input rate and the explicit request output limit at the output rate. The output limit includes reasoning tokens for all three provider adapters. The per-model limits validate each request. Reported usage settles the reservation at the configured price ceilings. A usage overrun trips the campaign guard and an attempt with unknown usage retains its reservation.
 
 Run the spend tools against the existing campaign directory.
 
@@ -211,7 +211,7 @@ uv run --locked python -m soc.orchestrator.live soc \
   --run-dir /path/to/recorded-run
 ```
 
-Use `soc-replay` with the same campaign, condition, episode and principal key and a fresh run directory for cache-only replay. For deterministic replay from an empty ledger, configure `max_in_flight: 1`. Reopening the original run directory retains prepared call prompts, restores recorded token use and resumes saved work.
+`soc` and `soc-replay` default to `config/m3-live.yaml`. For cache-only replay, use `soc-replay` with the recording configuration, campaign, condition, episode and principal key, and a fresh run directory. When an approved revision gets a separate answer key, use `--principal-cache PATH` to share the revised answer cache across conditions and replay. For deterministic replay from an empty ledger, configure `max_in_flight: 1`. Reopening the original run directory retains prepared call prompts, restores recorded token use and resumes saved work.
 
 ## Paired RAG and SOC runs
 

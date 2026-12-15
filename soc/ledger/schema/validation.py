@@ -103,6 +103,8 @@ def version_nodes(
         record["approver"] = [_agent(agent) for agent in approval.approvers]
     if version.sentence_ids is not None:
         record["useSite"] = list(version.sentence_ids)
+    if version.released_sentence_ids is not None:
+        record[f"{NAMESPACE}releasedSentenceId"] = list(version.released_sentence_ids)
     if brief_citations:
         record["briefCitation"] = [
             {

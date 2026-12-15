@@ -81,13 +81,13 @@ brief_change:
   - decision_id: D1
     value: yetkilendirme sunucusu
   - decision_id: D3
+    release_removed_sites: true
     value: istemci uygulaması
     sentence_ids:
     - 9126-4-s05
     - 9126-4-s10
     - 9126-4-s12
     - 9126-5-s07
-    - 9126-6-s04
     - 9126-7.2-s02
 approvals:
 - decision_id: D1

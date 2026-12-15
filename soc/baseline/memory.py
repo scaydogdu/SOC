@@ -141,7 +141,7 @@ class RAGMemory:
         self._append(
             Note(current, rationale or "Approved revision under the active brief.")
         )
-        return DecisionChange(previous, current)
+        return DecisionChange(previous, current, revision.release_removed_sites)
 
     def decisions_for(self, chunk: ChunkInput) -> tuple[Decision, ...]:
         scope_keys = chunk.scope_keys
@@ -175,10 +175,15 @@ class RAGMemory:
             and change.previous.sentence_ids == change.current.sentence_ids
         ):
             return ()
+        sites = change.repair_sites
         return tuple(
             position
             for position, sentences in sorted(self._outputs.items())
-            if any(self._checker.find_rendering(old, item.text) for item in sentences)
+            if any(
+                (sites is None or item.sentence_id in sites)
+                and self._checker.find_rendering(old, item.text)
+                for item in sentences
+            )
         )
 
     def executor_change(self, brief: Brief) -> PromptContext:

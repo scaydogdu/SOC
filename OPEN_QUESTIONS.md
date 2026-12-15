@@ -1,5 +1,51 @@
 # Open questions for Can
 
+## Pilot A measurement notes — 15 December 2026
+
+Can adopted the Claude proposals in bulk. The [scoring record](M2_STATUS.md#pilot-a-scoring-with-author-adopted-labels)
+keeps one unknown term reference and two numeric misses. The current
+numeric checker detects missing values and missed repetitions. A translation
+that adds a status code while keeping the source code can still pass.
+The existing checker met the pilot target and was left unchanged.
+Any change to surplus-number handling should retain this baseline and
+report a separate validation run.
+
+The current Turkish stem matcher met the accuracy target. Keep it for the
+pilot. Depth eight with dense weight 0.5 retrieved 74/74 required versions,
+tying depth eight with weight zero. The exploratory pair used that setting. The
+registered study still needs a final retrieval choice.
+
+## Evaluation content and registration — 15 December 2026
+
+Can approved the 421-item content packet for all 12 evaluation episodes
+including the BCP 14 treatment and scope clarifications. The earlier 468-item
+version remains archived. See the [review record](data/drafts/AUTHOR_REVIEW_2026-12-10.md).
+Can clarified seven criteria and retained all 213 Astra wording differences.
+The first two high-effort Gemini checks stopped after two 4,096-token
+cutoffs. The author approved two retries and one matched pilot under the
+existing USD 40 campaign ceiling. Retrying with 16,384 tokens at high effort
+returned two answers. All 218 remaining prompts received in-session Codex
+responses without additional API charges. This is a supplemental review.
+The [updated report](output/pdf/SOC-Pilot-and-Evaluation.pdf) covers its limits.
+
+Can approved three corrections to private criteria, which have been
+applied and rechecked. The private worksheet lists 206 other differences.
+Its 37 highlighted items include a diagram marked nontranslatable, three
+previously clarified quotation cases, and 33 scope or wording issues.
+The remaining 169 are exact-text differences without a specific concern
+from the second reading. No decision is inferred for any of the 206.
+Decide whether to amend the formal pre-check method or complete its
+remaining flagship checks before main-study registration.
+
+Before full validation, specify how the production workflow should preserve
+whitespace-only source rows and set a defensible token limit. Both reduced
+runs exceeded the current 100,000-token threshold. A 450,000-token threshold
+applied to this pilot only. The production configuration is unchanged.
+
+The [preregistration draft](docs/preregistration-draft.md) identifies the
+proposed analysis settings, outstanding scoring choices and evidence required
+before publication. No decisions have been recorded from these proposals.
+
 ## Ontology domain review — 12 December 2026
 
 The presentation uses explicit RDF facts. Reproduced an entailment issue on the
@@ -54,7 +100,7 @@ rubber-stamped reviews per chunk, with dated ID
 - **Decided 2026-12-04, A6:** revisions may narrow keys or sentence sites; widening is deferred until after freeze.
 - Decided by Can on 24 November: keep the toy episode explicitly exempt as a fixture. `brief.yaml` now records `fixture: true`. This exempts configuration preflight only; runtime `must` unknowns are still held and cannot pass final acceptance. Evaluation episodes require approved modal mappings in their public brief.
 - Choose the shared meaning-check model from the configured roster before live held resolution, then rerun the cost estimate with that model. `experiment.meaning_model` defaults to `None`; unconfigured resolution publishes `unverified` and makes no model calls. The previous estimate does not include meaning calls.
-- Resolve the Gemini 4 Argon rate limit and Gemini 3.8 Flash server errors, then verify both effort levels for each model. The completed preflight and live toy are recorded in the [M1 exit checklist](M1_STATUS.md#m1-exit-checklist).
+- Gemini 3.8 Flash and Gemini 4 Carbon passed both effort levels on 15 December. Can chose Carbon after Gemini 4 Argon returned HTTP 404. See the [live probe record](M2_STATUS.md#carbon-checks-and-pilot-a-preparation--15-december-2026).
 
 - **Decided 2026-12-04, A5:** maximum two repair rounds per chunk in both arms; report first-pass and final violations.
 - **Decided 2026-12-04, A4:** ALL covers force, polarity and numbers only; terms/style use QUORUM and brief gaps/changes SERIAL.
@@ -75,7 +121,7 @@ rubber-stamped reviews per chunk, with dated ID
 - **Decided 2026-12-04, A10:** two or three normalized aliases per private preference; no main-run model fallback; unmatched requests receive “No stated preference; follow the brief”, logged as client workload.
 
 - Reconcile the five open Gemini reservations in the existing campaign against the Google billing console. The operator records confirmed amounts before the roster re-probe.
-- Select the final shared Form/Align effort after Pilot A. The prepared M2 smoke conditions retain low effort for the two other modes.
+- The approved B6 decision on 9 December sets shared Form/Align effort to low. The high-effort instruction on 15 December concerns independent evaluation checks.
 
 - The continuation approval in `M2_STATUS.md` covers the four prepared M2 conditions, provisional low effort for the two other modes, external toy principal wording and proposed USD 15 incremental budget. Operator reconciliation and passing provider probes remain required before live launch; the existing cap and reservations are unchanged.
 

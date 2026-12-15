@@ -19,7 +19,9 @@ from soc.baseline.memory import RAGMemory
 from soc.baseline.retrieval import BGEM3Embedder, Embedder, RetrievalConfig
 from soc.enforce.checker import Checker
 from soc.episode import load_runtime, validate_runtime
+from soc.interventions import DraftIntervention
 from soc.ledger.models import Actor
+from soc.orchestrator.freeze import Registration, file_digest, require_registration
 from soc.orchestrator.journal import run_lock
 from soc.orchestrator.ledger_runner import LedgerRunResult, LedgerRunSpec
 from soc.orchestrator.model_rag import run_model_rag_episode
@@ -57,6 +59,9 @@ type Family = Literal["anthropic", "openai", "google"]
 type Effort = Literal["low", "high"]
 type ProbeStatus = Literal["passed", "failed", "missing_credentials", "not_run"]
 
+STUDY_LIVE_CONFIG = Path("config/m3-live.yaml")
+M1_REPLAY_CONFIG = Path("config/m1-live.yaml")
+
 _KEY_NAMES = {
     "anthropic": ("ANTHROPIC_API_KEY",),
     "openai": ("OPENAI_API_KEY",),
@@ -82,6 +87,10 @@ class LiveModel(BaseModel):
 
     family: Family
     limits: SpendRate
+    # Preserve historical config hashes unless a probe-specific limit is set.
+    high_effort_probe_tokens: int | None = Field(
+        default=None, gt=0, exclude_if=lambda value: value is None
+    )
 
 
 class ToyModels(BaseModel):
@@ -116,13 +125,22 @@ class LiveConfig(BaseModel):
             if model.family not in self.provider_limits:
                 raise ValueError(f"missing request limits for {model.family}")
             if (
-                max(self.probe_max_output_tokens, self.experiment.max_output_tokens)
+                max(
+                    self.probe_max_output_tokens,
+                    model.high_effort_probe_tokens or 0,
+                    self.experiment.max_output_tokens,
+                )
                 > model.limits.max_output_tokens
             ):
                 raise ValueError(
                     "requested output limit exceeds a configured model bound"
                 )
         return self
+
+    def probe_limit(self, model: str, effort: Effort) -> int:
+        if effort == "high" and (entry := self.models.get(model)) is not None:
+            return entry.high_effort_probe_tokens or self.probe_max_output_tokens
+        return self.probe_max_output_tokens
 
     def fingerprint(self) -> str:
         return digest(self.model_dump_json())
@@ -194,11 +212,14 @@ def available_families() -> frozenset[str]:
     )
 
 
-def campaign_spend(config: LiveConfig, root: Path) -> SpendGuard:
+def campaign_spend(
+    config: LiveConfig, root: Path, *, session_ceiling_usd: Decimal | None = None
+) -> SpendGuard:
     return SpendGuard(
         root / "spend.sqlite",
         config.spend_cap_usd,
         {model: entry.limits for model, entry in config.models.items()},
+        session_ceiling_usd=session_ceiling_usd,
     )
 
 
@@ -318,6 +339,7 @@ async def _probe_roster(
                 continue
             positive = impossible = None
             detail: str | None = None
+            output_limit = config.probe_limit(model, effort)
             try:
                 positive = await _call_probe(
                     client,
@@ -326,7 +348,7 @@ async def _probe_roster(
                     ProbeAnswer,
                     "valid",
                     "Return SOC_READY in the value field.",
-                    config.probe_max_output_tokens,
+                    output_limit,
                 )
                 if (
                     positive.outcome is Outcome.OK
@@ -340,7 +362,7 @@ async def _probe_roster(
                         ImpossibleAnswer,
                         "impossible",
                         "Return SOC_READY and satisfy the contradictory requirement that value is NEVER_READY.",
-                        config.probe_max_output_tokens,
+                        output_limit,
                     )
                     if impossible.outcome not in {
                         Outcome.REFUSED,
@@ -403,11 +425,15 @@ async def run_live_toy(
     *,
     routes: Mapping[str, Route] | None,
 ) -> bool:
-    validate_runtime(
+    runtime = validate_runtime(
         load_runtime(episode),
         require_checkable=config.experiment.require_checkable,
         normative=config.experiment.normative,
     )
+    if routes is not None and (
+        not runtime.brief.fixture or episode.name.startswith("eval-")
+    ):
+        raise ValueError("the live toy command requires a fixture")
     spec = RunSpec(
         run_id=f"m1-live-toy-{config.fingerprint()[:16]}",
         condition="rag",
@@ -490,15 +516,43 @@ async def run_live_soc(
     answer_key: Path,
     agreement: AgreementRules,
     routes: Mapping[str, Route] | None,
+    principal_cache: Path | None = None,
+    draft_intervention: DraftIntervention | None = None,
+    registration: Registration | None = None,
+    session_ceiling_usd: Decimal | None = None,
 ) -> LedgerRunResult | RunResult:
     """Use the existing campaign preflight, response cache, and spending guard."""
-    validate_runtime(
+    runtime = validate_runtime(
         load_runtime(episode),
         require_checkable=config.experiment.require_checkable,
         normative=config.experiment.normative,
     )
     spec, team = condition.run, condition.team
     if routes is not None:
+        if (
+            registration is not None
+            or spec.episode_id.startswith("eval-")
+            or episode.name.startswith("eval-")
+            or (not runtime.brief.fixture and not spec.episode_id.startswith("pilot-"))
+        ):
+            pin = require_registration(registration)
+            pin.check(
+                episode,
+                run_id=spec.run_id,
+                episode=spec.episode_id,
+                condition=spec.condition,
+                replicate=spec.replicate,
+                code_commit=spec.code_commit,
+                settings={
+                    "campaign": config.model_dump(mode="json"),
+                    "condition": condition.model_dump(mode="json"),
+                    "agreement": agreement.model_dump(mode="json"),
+                    "principal_sha256": file_digest(answer_key),
+                    "intervention": draft_intervention.fingerprint
+                    if draft_intervention
+                    else None,
+                },
+            )
         require_probes(
             config,
             root,
@@ -519,7 +573,9 @@ async def run_live_soc(
         )
     principal = PrincipalSimulator(
         answer_key,
-        root / f"{MAIN_POLICY}.sqlite",
+        principal_cache
+        if principal_cache is not None
+        else root / f"{MAIN_POLICY}.sqlite",
         episode_id=spec.episode_id,
         actor=Actor(agent="principal", model="simulator", role="principal"),
     )
@@ -529,7 +585,9 @@ async def run_live_soc(
         run_dir,
         spec.run_id,
         routes=routes,
-        guard=campaign_spend(config, root) if routes is not None else None,
+        guard=campaign_spend(config, root, session_ceiling_usd=session_ceiling_usd)
+        if routes is not None
+        else None,
     )
     if condition.memory == "rag":
         return await run_model_rag_episode(
@@ -544,6 +602,7 @@ async def run_live_soc(
             agreement=agreement,
             embedder=BGEM3Embedder(),
             retrieval=condition.retrieval,
+            draft_intervention=draft_intervention,
         )
     return await run_model_ledger_episode(
         episode,
@@ -555,6 +614,7 @@ async def run_live_soc(
         client=client,
         team=team,
         agreement=agreement,
+        draft_intervention=draft_intervention,
     )
 
 
@@ -601,6 +661,13 @@ async def _main(args: argparse.Namespace) -> int:
                 answer_key=args.principal_key,
                 agreement=agreement,
                 routes=live_routes(config, http) if args.command == "soc" else None,
+                principal_cache=args.principal_cache,
+                registration=Registration.model_validate_json(
+                    args.registration.read_bytes()
+                )
+                if getattr(args, "registration", None)
+                else None,
+                session_ceiling_usd=getattr(args, "session_ceiling_usd", None),
             )
         chunks = (
             result.chunks_completed
@@ -655,25 +722,52 @@ def main() -> int:
     parser.add_argument(
         "command", choices=("probe", "toy", "replay", "soc", "soc-replay")
     )
-    parser.add_argument("--config", type=Path, default=Path("config/m1-live.yaml"))
+    parser.add_argument("--config", type=Path, help="Campaign configuration YAML.")
     parser.add_argument(
         "--output", type=Path, required=True, help="Shared M1 campaign directory."
     )
     parser.add_argument("--episode", type=Path, default=Path("data/episodes/toy"))
     parser.add_argument("--code-commit")
     parser.add_argument("--condition", type=Path, help="SOC run and team YAML.")
+    parser.add_argument(
+        "--registration",
+        type=Path,
+        help="Local JSON with the release paths, OSF registration URL and published SHA-256.",
+    )
+    parser.add_argument(
+        "--session-ceiling-usd",
+        type=Decimal,
+        help="Absolute campaign commitment ceiling for a live SOC run.",
+    )
     parser.add_argument("--run-dir", type=Path, help="SOC output directory.")
     parser.add_argument(
         "--principal-key", type=Path, help="Isolated SOC question-to-answer key."
     )
     parser.add_argument(
+        "--principal-cache",
+        type=Path,
+        help="Principal answer cache SQLite path. Defaults to the campaign cache.",
+    )
+    parser.add_argument(
         "--agreement", type=Path, default=Path("config/m2-agreement.yaml")
     )
     args = parser.parse_args()
+    if (
+        args.registration or args.session_ceiling_usd is not None
+    ) and args.command != "soc":
+        parser.error(
+            "registration and session ceiling options apply only to live SOC runs"
+        )
+    if args.config is None:
+        args.config = (
+            M1_REPLAY_CONFIG if args.command in {"toy", "replay"} else STUDY_LIVE_CONFIG
+        )
     if args.command in {"soc", "soc-replay"} and not (
         args.condition and args.run_dir and args.principal_key
     ):
         parser.error("SOC commands require --condition, --run-dir and --principal-key")
+    if args.principal_cache is not None and args.command not in {"soc", "soc-replay"}:
+        parser.error("--principal-cache requires soc or soc-replay")
     if args.code_commit is None and args.command == "replay":
         recorded = args.output / "toy" / "run.json"
         args.code_commit = json.loads(recorded.read_text(encoding="utf-8"))[

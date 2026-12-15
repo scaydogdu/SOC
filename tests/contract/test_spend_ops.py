@@ -137,3 +137,84 @@ def test_spend_status_refuses_missing_campaign_without_creating_one(tmp_path, ca
         spend_main(["status", "--output", str(missing)])
     assert "unable to open" in capsys.readouterr().err
     assert not missing.exists()
+
+
+def test_run_budget_counts_settled_and_held_spend_across_reopened_guards(tmp_path):
+    path = tmp_path / "spend.sqlite"
+    guard = SpendGuard(path, Decimal("1.10"), {"m": RATE})
+    guard.register_run_budget("m2", Decimal("0.80"), {"m2-first", "m2-second"})
+    first = guard.reserve("m2-first", "first", "m", input_bound=300, output_bound=400)
+    assert first is not None
+
+    reopened = SpendGuard(path, Decimal("1.10"), {"m": RATE})
+    assert (
+        reopened.reserve("m2-second", "blocked", "m", input_bound=100, output_bound=100)
+        is None
+    )
+    reopened.settle(
+        first,
+        "m",
+        Reply(
+            outcome=Outcome.OK, input_tokens=100, output_tokens=100, usage_reported=True
+        ),
+    )
+    second = reopened.reserve(
+        "m2-second", "second", "m", input_bound=300, output_bound=300
+    )
+    assert second is not None
+    assert (
+        guard.reserve("m2-first", "blocked", "m", input_bound=1, output_bound=1) is None
+    )
+    guard.settle(
+        second,
+        "m",
+        Reply(
+            outcome=Outcome.OK, input_tokens=50, output_tokens=50, usage_reported=True
+        ),
+    )
+    assert (
+        guard.reserve("m2-unlisted", "other", "m", input_bound=300, output_bound=300)
+        is not None
+    )
+    assert (
+        guard.reserve("m2-first", "shared-cap", "m", input_bound=100, output_bound=200)
+        is None
+    )
+    assert spend_status(tmp_path)["cap_usd"] == 1.10
+
+
+def test_run_budget_registration_is_immutable_and_rejects_existing_overcommit(tmp_path):
+    guard = SpendGuard(tmp_path / "spend.sqlite", Decimal("3"), {"m": RATE})
+    assert guard.reserve("m2-first", "older", "m", input_bound=300, output_bound=300)
+    with pytest.raises(ValueError, match="committed run spend"):
+        guard.register_run_budget("m2", Decimal("0.59"), {"m2-first", "m2-second"})
+    guard.register_run_budget("m2", Decimal("0.6"), ["m2-first", "m2-second"])
+    guard.register_run_budget("m2", Decimal("0.60"), ["m2-second", "m2-first"])
+    with pytest.raises(ValueError, match="immutable"):
+        guard.register_run_budget("m2", Decimal("0.61"), {"m2-first", "m2-second"})
+    with pytest.raises(ValueError, match="immutable"):
+        guard.register_run_budget("m2", Decimal("0.6"), {"m2-first", "m2-third"})
+    with pytest.raises(ValueError, match="another budget"):
+        guard.register_run_budget("other", Decimal("1"), {"m2-first", "available"})
+    guard.register_run_budget("other", Decimal("0.8"), {"available"})
+    assert (
+        guard.reserve("m2-second", "blocked", "m", input_bound=1, output_bound=1)
+        is None
+    )
+
+
+@pytest.mark.parametrize(
+    ("label", "cap", "members", "error"),
+    [
+        (" ", "1", {"run"}, "label"),
+        ("m2", "1", set(), "run IDs"),
+        ("m2", "1", {" "}, "run IDs"),
+        ("m2", "1", "run", "run IDs"),
+        ("m2", "NaN", {"run"}, "positive finite"),
+        ("m2", "0.0000000001", {"run"}, "whole nanodollars"),
+    ],
+)
+def test_run_budget_rejects_invalid_registration(tmp_path, label, cap, members, error):
+    guard = SpendGuard(tmp_path / "spend.sqlite", Decimal("3"), {"m": RATE})
+    with pytest.raises(ValueError, match=error):
+        guard.register_run_budget(label, Decimal(cap), members)

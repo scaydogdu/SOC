@@ -8,6 +8,7 @@ import httpx
 import pytest
 from pydantic import BaseModel, ValidationError
 
+from soc.orchestrator.model_triad import DraftReply
 from soc.providers.anthropic import AnthropicProvider
 from soc.providers.cache import ResponseCache
 from soc.providers.client import ModelClient, Price, ProviderLimits, Route, RunLimits
@@ -117,10 +118,11 @@ def generate(provider: type[Provider], request: ProviderRequest, handler: Callab
 
 
 @pytest.mark.parametrize(
-    "provider", [OpenAIProvider, AnthropicProvider, GeminiProvider]
+    ("provider", "model"),
+    [*MODELS.items(), (GeminiProvider, "gemini-4-carbon")],
 )
 @pytest.mark.parametrize("effort", ["low", "high"])
-def test_wire_contract(provider, effort):
+def test_wire_contract(provider, model, effort):
     def handler(request):
         data = json.loads(request.content)
         assert request.method == "POST"
@@ -162,7 +164,7 @@ def test_wire_contract(provider, effort):
             schema = output["schema"]
             assert schema["required"] == ["rows"]
         else:
-            assert request.url.path == "/v1beta/models/gemini-3.8-flash:generateContent"
+            assert request.url.path == f"/v1beta/models/{model}:generateContent"
             assert request.headers["x-goog-api-key"] == "synthetic-gemini"
             assert data["systemInstruction"] == {
                 "parts": [{"text": MESSAGES[0].content}]
@@ -183,7 +185,9 @@ def test_wire_contract(provider, effort):
         assert "default" not in schema["properties"]["rationale"]
         return httpx.Response(200, json=SUCCESS[provider])
 
-    result = generate(provider, wire_request(provider, effort=effort), handler)
+    result = generate(
+        provider, wire_request(provider, model=model, effort=effort), handler
+    )
     assert (result.outcome, result.input_tokens, result.output_tokens) == (
         Outcome.OK,
         11,
@@ -191,6 +195,114 @@ def test_wire_contract(provider, effort):
     )
     assert result.raw_text == RAW
     assert Answer.model_validate_json(result.raw_text).rows[0].value == "erişim"
+
+
+def test_anthropic_draft_schema_preserves_references_and_local_validation():
+    original = DraftReply.model_json_schema()
+    request = wire_request(
+        AnthropicProvider, schema_name="DraftReply", output_schema=original
+    )
+    schema = AnthropicProvider.request_payload(request)["output_config"]["format"][
+        "schema"
+    ]
+    assert schema["required"] == ["sentences", "manifest"]
+    assert schema["additionalProperties"] is False
+    assert schema["properties"]["manifest"]["items"] == {"$ref": "#/$defs/DecisionUse"}
+    definitions = schema["$defs"]
+    assert definitions["DecisionUse"]["additionalProperties"] is False
+    assert definitions["DecisionUse"]["properties"]["ref"] == {
+        "$ref": "#/$defs/VersionRef"
+    }
+    sentence_id = definitions["DecisionUse"]["properties"]["sentence_id"]
+    version_ref = definitions["VersionRef"]["properties"]
+    for field in (sentence_id, version_ref["commitment_id"]):
+        assert field["pattern"] == r"\S"
+        assert "minLength" not in field
+        assert "Minimum text length in characters is 1." in field["description"]
+    assert "minimum" not in version_ref["version"]
+    assert "at least 1" in version_ref["version"]["description"]
+    assert request.output_schema == original
+    assert original["$defs"]["VersionRef"]["properties"]["version"]["minimum"] == 1
+    assert (
+        original["$defs"]["DecisionUse"]["properties"]["sentence_id"]["minLength"] == 1
+    )
+    with pytest.raises(ValidationError) as error:
+        DraftReply.model_validate(
+            {
+                "sentences": [],
+                "manifest": [
+                    {"ref": {"commitment_id": "  ", "version": 0}, "sentence_id": ""}
+                ],
+            }
+        )
+    assert {row["type"] for row in error.value.errors()} == {
+        "greater_than_equal",
+        "string_pattern_mismatch",
+        "string_too_short",
+    }
+
+
+def test_anthropic_schema_explains_unsupported_constraints_and_keeps_supported_bounds():
+    request = wire_request(
+        AnthropicProvider,
+        output_schema={
+            "type": "object",
+            "properties": {
+                "minimum": {
+                    "type": "number",
+                    "description": "Measure the interval.",
+                    "minimum": 1,
+                    "maximum": 8,
+                    "exclusiveMinimum": 1,
+                    "exclusiveMaximum": 8,
+                },
+                "text": {"type": "string", "maxLength": 5, "pattern": "^a"},
+                "empty_allowed": {"type": "array", "minItems": 0},
+                "single_allowed": {"type": "array", "minItems": 1},
+                "many": {
+                    "anyOf": [
+                        {
+                            "type": "array",
+                            "minItems": 2,
+                            "maxItems": 4,
+                            "uniqueItems": True,
+                            "items": {"type": "number", "multipleOf": 2},
+                        },
+                        {"type": "null"},
+                    ]
+                },
+            },
+        },
+    )
+    schema = AnthropicProvider.request_payload(request)["output_config"]["format"][
+        "schema"
+    ]
+    fields = schema["properties"]
+    assert fields["minimum"] == {
+        "type": "number",
+        "description": (
+            "Measure the interval.\nValue must be at least 1.\nValue must be at most 8.\n"
+            "Value must be greater than 1.\nValue must be less than 8."
+        ),
+    }
+    assert fields["text"] == {
+        "type": "string",
+        "pattern": "^a",
+        "description": "Maximum text length in characters is 5.",
+    }
+    assert fields["empty_allowed"]["minItems"] == 0
+    assert fields["single_allowed"]["minItems"] == 1
+    array, null = fields["many"]["anyOf"]
+    assert array == {
+        "type": "array",
+        "items": {"type": "number", "description": "Value must be a multiple of 2."},
+        "description": (
+            "Array must contain at most 4 items.\n"
+            "Array must contain at least 2 items.\n"
+            "Array items must be distinct."
+        ),
+    }
+    assert null == {"type": "null"}
 
 
 @pytest.mark.parametrize(

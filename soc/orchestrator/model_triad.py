@@ -279,6 +279,7 @@ class TriadMemoryView:
     revision_hints: Callable[[str], list[dict[str, object]]]
     answer: Callable[[str, str], Awaitable[str]]
     flag: Callable[[Difference], None]
+    draft_revision_hints: list[dict[str, object]] | None = None
 
 
 class ModelTriad:
@@ -665,6 +666,15 @@ class ModelTriad:
 
         async def draft(actor: Actor) -> Draft:
             handover = task.handover if actor == task.actor else None
+            revision_hints = [
+                hint.current.model_dump(mode="json") for hint in task.hints
+            ]
+            if not revision_hints:
+                revision_hints = (
+                    memory.revision_hints(source[0].id)
+                    if memory.draft_revision_hints is None
+                    else memory.draft_revision_hints
+                )
             reply = await ask(
                 actor,
                 f"draft/{actor.agent}",
@@ -682,10 +692,7 @@ class ModelTriad:
                     "gate_findings": [
                         row.model_dump(mode="json") for row in task.findings
                     ],
-                    "repair_hints": [
-                        hint.current.model_dump(mode="json") for hint in task.hints
-                    ]
-                    or memory.revision_hints(source[0].id),
+                    "repair_hints": revision_hints,
                     "handover": None
                     if handover is None
                     else {
@@ -750,12 +757,15 @@ class ModelTriad:
                 | _examination(Examination(difference, history))
                 | {"draft_workers": [first.worker, second.worker]},
             )
-            if reply.challenge is not None and reply.challenge.worker not in {
-                first.worker,
-                second.worker,
-            }:
+            challenge = reply.challenge
+            if challenge is None or challenge.worker in (first.worker, second.worker):
+                return challenge
+            worker = {"first": first.worker, "second": second.worker}.get(
+                challenge.worker
+            )
+            if worker is None:
                 raise TriadCallFailed(Outcome.PARSE_FAILED)
-            return reply.challenge
+            return challenge.model_copy(update={"worker": worker})
 
         response_rounds: dict[str, int] = {}
 

@@ -1,5 +1,5 @@
 # USD ceilings for standard direct, text-only requests. No tools or explicit caching.
-# Approved M3 settings, 9 December 2026. Legacy M1 config is preserved for replay.
+# Approved M3 settings with the 15 December 2026 Google flagship update.
 spend_cap_usd: "40.00"
 token_cap_per_run: 100000
 probe_max_output_tokens: 4096
@@ -22,9 +22,11 @@ models:
   gpt-6-luna:
     family: openai
     limits: {max_input_tokens: 1100000, max_output_tokens: 131072, input_per_million: 0.4, output_per_million: 1.5}
-  gemini-4-argon:
+  gemini-4-carbon:
     family: google
-    limits: {max_input_tokens: 1100000, max_output_tokens: 1100000, input_per_million: 4, output_per_million: 20}
+    # Only the high-effort roster probe. The 4096-token contradiction check cut off.
+    high_effort_probe_tokens: 16384
+    limits: {max_input_tokens: 1048576, max_output_tokens: 65536, input_per_million: 4, output_per_million: 20}
   gemini-3.8-flash:
     family: google
     limits: {max_input_tokens: 1100000, max_output_tokens: 131072, input_per_million: 1.5, output_per_million: 7.5}

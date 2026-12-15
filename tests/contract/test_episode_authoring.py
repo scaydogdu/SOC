@@ -9,7 +9,7 @@ import yaml
 
 from eval.authoring import draft_coverage, generate_skeleton, seal
 from eval.episode import FILES, EpisodeError, validate
-from eval.precheck import check_episode
+from eval.precheck import _affected_prompt, _seed_prompt, check_episode
 from eval.private import PUBLIC_FILES, private_directory
 from soc.providers.cache import ResponseCache
 from soc.providers.client import ModelClient, Price, ProviderLimits, Route, RunLimits
@@ -184,3 +184,51 @@ def test_precheck_hides_answer_keys_and_reports_seed_and_affected_disagreements(
     assert {
         path.name: path.read_bytes() for path in TOY.iterdir() if path.is_file()
     } == before
+
+
+def test_scope_release_validates_repair_sites_and_limits_precheck_to_retained_scope(
+    tmp_path,
+):
+    directory = tmp_path / "episode"
+    shutil.copytree(TOY, directory)
+    original = validate(directory)
+    original_prompt = _affected_prompt(original, original.affected[0])
+    assert hashlib.sha256(original_prompt.encode()).hexdigest() == (
+        "778ba61e12741b90d97bb61dc75cc5dcfb867f4d2d4a03c29336b59024782034"
+    )
+
+    events_path = directory / "events.yaml"
+    schedule = yaml.safe_load(events_path.read_text())
+    revision = schedule["brief_change"]["revisions"][0]
+    revision["sentence_ids"] = ["9999-1-s03", "9999-2-s03"]
+    events_path.write_text(yaml.safe_dump(schedule))
+    legacy = seal(directory)
+    assert legacy.affected[0].repair[0].sentence_id == "9999-2-s01"
+    assert "Exclude released sites" not in _affected_prompt(legacy, legacy.affected[0])
+
+    revision["release_removed_sites"] = True
+    events_path.write_text(yaml.safe_dump(schedule))
+    with pytest.raises(EpisodeError, match="affected repair site"):
+        seal(directory)
+
+    annotations_path = directory / "affected.jsonl"
+    annotations = [
+        json.loads(line) for line in annotations_path.read_text().splitlines()
+    ]
+    annotations[0]["repair"] = [{"chunk": 2, "sentence_id": "9999-1-s03"}]
+    annotations_path.write_text("".join(json.dumps(row) + "\n" for row in annotations))
+    released = seal(directory)
+    affected = _affected_prompt(released, released.affected[0])
+    assert "Exclude released sites from both lists" in affected
+    payload = json.loads(affected.split("\n", 1)[1])
+    assert payload["revision"]["release_removed_sites"] is True
+    assert "repair" not in payload and "apply" not in payload
+    assert _affected_prompt(released, released.affected[1]) == _affected_prompt(
+        legacy, legacy.affected[1]
+    )
+    seed = legacy.seeds[0]
+    assert _seed_prompt(released, seed) == _seed_prompt(legacy, seed)
+    continuity_seed = seed.model_copy(update={"correctness": "commitment_continuity"})
+    assert _seed_prompt(released, continuity_seed) != _seed_prompt(
+        legacy, continuity_seed
+    )

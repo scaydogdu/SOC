@@ -122,16 +122,25 @@ class _RAGTriad:
         )
         answers: list[PrincipalAnswered] = []
         usage: list[tuple[int, int, float]] = []
-        revisions: list[dict[str, object]] = [
-            {
-                "used": {
-                    "commitment_id": row.previous.ref.decision_id,
-                    "version": row.previous.ref.version,
-                },
-                "current_rendering": row.current.value,
-            }
-            for row in request.revisions
-        ]
+
+        def revision_hints(sentence_ids: set[str]) -> list[dict[str, object]]:
+            hints: list[dict[str, object]] = []
+            for row in request.revisions:
+                sites = row.repair_sites
+                hint: dict[str, object] = {
+                    "used": {
+                        "commitment_id": row.previous.ref.decision_id,
+                        "version": row.previous.ref.version,
+                    },
+                    "current_rendering": row.current.value,
+                }
+                if sites is not None:
+                    retained = sites & sentence_ids
+                    if not retained:
+                        continue
+                    hint["sentence_ids"] = sorted(retained)
+                hints.append(hint)
+            return hints
 
         async def answer(question_id: str, question: str) -> str:
             result = await self.triad.principal.resolve(question_id, question)
@@ -146,9 +155,14 @@ class _RAGTriad:
                 task,
                 TriadMemoryView(
                     lambda: (request.brief, notes),
-                    lambda _sid: revisions,
+                    lambda sid: revision_hints({sid}),
                     answer,
                     lambda _flag: None,
+                    draft_revision_hints=revision_hints(
+                        {sentence.id for sentence in chunk.sentences}
+                    )
+                    if any(row.release_removed_sites for row in request.revisions)
+                    else None,
                 ),
                 usage,
             )

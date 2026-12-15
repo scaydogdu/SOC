@@ -3,6 +3,7 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from pathlib import Path
+from unittest.mock import AsyncMock, sentinel
 
 import pytest
 import yaml
@@ -350,6 +351,47 @@ def test_soc_launch_requires_effort_probe_before_opening_run_or_spend(tmp_path):
     assert not root.exists() and not run_dir.exists()
 
 
+@pytest.mark.parametrize(
+    ("memory", "runner"),
+    [("soc", "run_model_ledger_episode"), ("rag", "run_model_rag_episode")],
+)
+def test_soc_launch_forwards_the_draft_intervention(
+    tmp_path, monkeypatch, memory, runner
+):
+    from soc.episode import read_yaml
+    from soc.orchestrator import live
+    from soc.triad.agreement import AgreementRules
+
+    config = read_yaml(ROOT / "config/m1-live.yaml", LiveConfig)
+    condition = read_yaml(
+        ROOT / "config/m2-live/cross-examination-low.yaml", live.SOCCondition
+    ).model_copy(update={"memory": memory})
+    agreement = read_yaml(ROOT / "config/m2-agreement.yaml", AgreementRules)
+    key = tmp_path / "principal.yaml"
+    key.write_text("answers: {}\n")
+    dispatch = AsyncMock(return_value=sentinel.result)
+    monkeypatch.setattr(live, "BGEM3Embedder", HashEmbedder)
+    monkeypatch.setattr(live, runner, dispatch)
+
+    result = asyncio.run(
+        live.run_live_soc(
+            config,
+            tmp_path / "campaign",
+            TOY,
+            tmp_path / "run",
+            condition=condition,
+            answer_key=key,
+            agreement=agreement,
+            routes=None,
+            draft_intervention=sentinel.intervention,
+        )
+    )
+
+    assert result is sentinel.result
+    dispatch.assert_awaited_once()
+    assert dispatch.await_args.kwargs["draft_intervention"] is sentinel.intervention
+
+
 def test_roster_request_bounds_support_three_outstanding_reservations(tmp_path):
     from soc.orchestrator.model_triad import DraftReply
     from soc.providers.anthropic import AnthropicProvider
@@ -444,3 +486,75 @@ def test_usage_over_one_bound_trips_guard_even_below_total_reservation(tmp_path)
     assert (
         guard.reserve("triad", "next", MODEL, input_bound=100, output_bound=50) is None
     )
+
+
+def test_high_effort_probe_limit_is_local_to_one_model_and_invalidates_old_receipt(
+    tmp_path,
+):
+    config = campaign()
+    initial = config.model_dump(mode="json")
+    assert "high_effort_probe_tokens" not in initial["models"][MODEL]
+    initial["models"][MODEL]["high_effort_probe_tokens"] = 101
+    with pytest.raises(ValueError, match="configured model bound"):
+        LiveConfig.model_validate(initial)
+    initial["models"][MODEL]["limits"]["max_output_tokens"] = 150
+    updated = LiveConfig.model_validate(initial)
+    previous = updated.model_dump(mode="json")
+    previous["models"][MODEL].pop("high_effort_probe_tokens")
+    original = LiveConfig.model_validate(previous)
+    assert original.probe_fingerprint() != updated.probe_fingerprint()
+    assert updated.experiment == original.experiment
+    assert updated.probe_max_output_tokens == 100
+    requests = []
+
+    class Metered:
+        async def generate(self, request):
+            requests.append(
+                (request.model, request.effort, request.sampling["max_output_tokens"])
+            )
+            return Reply(
+                outcome=Outcome.OK,
+                raw_text='{"value":"SOC_READY"}',
+                input_tokens=8,
+                output_tokens=2,
+                usage_reported=True,
+            )
+
+    routes = {model: Route("openai", Metered()) for model in config.models}
+    asyncio.run(probe_roster(original, tmp_path, routes))
+    assert len(requests) == 12
+    requests.clear()
+    report = asyncio.run(probe_roster(updated, tmp_path, routes))
+    assert requests == [(MODEL, "high", 101)] * 3
+    assert all(row.status == "passed" for row in report.results)
+
+
+def test_session_ceiling_counts_past_and_parallel_reservations_without_persisting(
+    tmp_path,
+):
+    ledger = tmp_path / "spend.sqlite"
+    rates = {MODEL: RATE}
+    existing = SpendGuard(ledger, Decimal("40"), rates)
+    old = existing.reserve("prior", "p", MODEL, input_bound=900, output_bound=100)
+    assert old is not None
+
+    def attempt(i):
+        scoped = SpendGuard(
+            ledger, Decimal("40"), rates, session_ceiling_usd=Decimal("2")
+        )
+        return scoped.reserve(
+            "evaluation", str(i), MODEL, input_bound=900, output_bound=100
+        )
+
+    with ThreadPoolExecutor(2) as workers:
+        assert sum(r is not None for r in workers.map(attempt, range(2))) == 1
+    assert attempt(2) is None
+    assert (
+        SpendGuard(ledger, Decimal("40"), rates).reserve(
+            "evaluation", "next", MODEL, input_bound=900, output_bound=100
+        )
+        is not None
+    )
+    for value in ("0", "41", "NaN"):
+        with pytest.raises(ValueError, match="session ceiling"):
+            SpendGuard(ledger, Decimal("40"), rates, session_ceiling_usd=Decimal(value))

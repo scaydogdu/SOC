@@ -5,20 +5,39 @@ SELECT DISTINCT ?build ?used ?new WHERE {
 
 ?build a soc:ChunkBuild; prov:used ?used .
 ?used soc:commitment ?identity; soc:version ?uv; soc:rendering ?ur; soc:ruleKey ?uk; soc:strength ?us; soc:hasSites ?hasSites .
-?new soc:commitment ?identity; soc:version ?nv; soc:rendering ?nr; soc:ruleKey ?nk; soc:strength ?ns; soc:state ?state .
-FILTER(?nv > ?uv)
+?new soc:commitment ?identity; soc:version ?nv .
+?check soc:commitment ?identity; soc:version ?cv; soc:rendering ?nr; soc:ruleKey ?nk; soc:strength ?ns; soc:state ?state .
+FILTER(?cv > ?uv && ?cv <= ?nv)
+OPTIONAL {
+ ?build soc:use ?use . ?use prov:used ?used; soc:sentenceId ?sid .
+}
+# Ordinary uses compare with the target version. Releases require a site-level
+# comparison through history so a later release cannot erase an earlier violation.
+BIND(BOUND(?sid) && EXISTS {
+ ?new prov:wasRevisionOf+ ?used .
+ ?release soc:commitment ?identity; soc:version ?rv; soc:releasedSentenceId ?sid .
+ FILTER(?rv > ?uv && ?rv <= ?nv)
+} AS ?hasRelease)
+FILTER(?hasRelease || ?cv = ?nv)
+FILTER(!?hasRelease || NOT EXISTS {
+ ?release soc:commitment ?identity; soc:version ?rv; soc:releasedSentenceId ?sid .
+ FILTER(?rv > ?uv && ?rv <= ?cv)
+ FILTER NOT EXISTS {
+   ?reset soc:commitment ?identity; soc:version ?resetVersion; soc:hasSites ?resetHasSites .
+   FILTER(?resetVersion > ?rv && ?resetVersion <= ?cv)
+   FILTER(!?resetHasSites || EXISTS { ?reset soc:useSite ?sid })
+ }
+})
 FILTER(
  ?ur != ?nr || ?uk != ?nk || ?us != ?ns || ?state = "revoked" ||
  (?hasSites && EXISTS {
-   ?used soc:useSite ?removed . FILTER NOT EXISTS { ?new soc:useSite ?removed }
-   FILTER(EXISTS { ?build soc:use ?site . ?site prov:used ?used; soc:sentenceId ?removed }
-       || NOT EXISTS { ?build soc:use ?any . ?any prov:used ?used })
+   ?used soc:useSite ?removed . FILTER NOT EXISTS { ?check soc:useSite ?removed }
+   FILTER(!BOUND(?sid) || ?sid = ?removed)
  }) ||
  (!?hasSites && EXISTS {
-   ?used soc:scope ?removedKey . FILTER NOT EXISTS { ?new soc:scope ?removedKey }
-   FILTER(NOT EXISTS { ?build soc:use ?any . ?any prov:used ?used }
-     || EXISTS { ?build soc:use ?site . ?site prov:used ?used; soc:sentenceId ?sid .
-                 ?sentence a soc:Sentence; soc:sentenceId ?sid; soc:scope ?removedKey })
+   ?used soc:scope ?removedKey . FILTER NOT EXISTS { ?check soc:scope ?removedKey }
+   FILTER(!BOUND(?sid) || NOT EXISTS { ?sentence a soc:Sentence; soc:sentenceId ?sid }
+     || EXISTS { ?sentence a soc:Sentence; soc:sentenceId ?sid; soc:scope ?removedKey })
  })
 )
 }

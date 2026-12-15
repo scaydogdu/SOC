@@ -129,6 +129,7 @@ brief_change:
   - decision_id: D7
     value: belirteç isteği
   - decision_id: D4
+    release_removed_sites: true
     value: yetkilendirme sunucusu (AS)
     sentence_ids:
     - 9449-8-s03

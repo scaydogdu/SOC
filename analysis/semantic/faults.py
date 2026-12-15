@@ -304,18 +304,13 @@ def replay_store(archive, events):
                     if raw["new_version"] is not None:
                         change = VersionChange.model_validate(d)
                         v = change.version
+                        released = v.released_sentence_ids
+                        if released is not None and (
+                            kind != "Revised" or not raw["base_version"]
+                        ):
+                            raise ValueError("only a revision can release prior sites")
                         ruling = Ruling.model_validate(
-                            {
-                                k: value
-                                for k, value in v.model_dump(mode="json").items()
-                                if k
-                                not in {
-                                    "version",
-                                    "commitment_id",
-                                    "valid_from",
-                                    "valid_until",
-                                }
-                            }
+                            v.model_dump(include=set(Ruling.model_fields))
                         )
                         ballots = tuple(
                             RulingBallot(
@@ -346,15 +341,25 @@ def replay_store(archive, events):
                                 **kwargs,
                             )
                         else:
-                            ledger.transition(
+                            applied = ledger.transition(
                                 kind,
                                 actor,
                                 change.commitment.id,
                                 raw["base_version"],
                                 ruling,
                                 change.reason,
+                                release_removed_sites=released is not None,
                                 **kwargs,
                             )
+                            if released is not None and (
+                                applied.payload["data"]["version"].get(
+                                    "released_sentence_ids"
+                                )
+                                != released
+                            ):
+                                raise ValueError(
+                                    "released sites differ from the narrowed ruling"
+                                )
                     elif kind == "ChunkBuilt":
                         data = deepcopy(d)
                         snapshot = data["ledger_version"]

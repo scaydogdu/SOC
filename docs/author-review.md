@@ -153,3 +153,41 @@ review/acceptance remain unrecorded. Opening or checking the page does not chang
 `author_review_complete`, expected answers, author labels, pre-check results or
 pilot readiness. The independent pre-check and bound disposition workflow above
 remain required.
+
+## Distinguishing criteria at the same source sentence
+
+A private seed can specify a `target` object with a `source_phrase` occurring
+exactly once in its referenced reading texts and a `focus` of `keyword`,
+`proposition` or `formatting`. The independent pre-check includes the literal
+excerpt and an instruction specific to that focus. The author packet displays
+both alongside the proposal. Review the excerpt against the original source.
+Do not put a proposed answer or hints in the excerpt.
+
+The evaluation pre-check prepares the complete prompt set before dispatch.
+Identical prompts with different normalized answer keys stop the run for
+author correction. Adding a seed ID alone would leave the task ambiguous.
+Existing untargeted pilot records retain their original input for replay.
+
+## Limiting a pre-check session
+
+Pass `--session-ceiling-usd` to `eval.precheck` to enforce a lower limit for
+that invocation. The value is the maximum total of all ledger charges and
+outstanding reservations. It includes amounts committed before the invocation.
+The ledger checks this value inside the same transaction that reserves a
+physical attempt, including any retry. The stored campaign cap and existing
+per-run budgets still apply. A new invocation needs its own session limit.
+
+The campaign guard reserves each request's upper bound before dispatch, so
+some headroom can remain when a request no longer fits. Budget-exhausted
+comparisons remain unavailable. Reusing the same package, probe settings,
+campaign and model allows the recorder to reuse earlier successful responses
+and retry the outstanding requests under an approved budget. The CLI checks
+the existing report against the run and the sealed package before dispatch.
+It preserves the report when comparisons are unchanged, even if other runs
+have since changed the campaign total. For current balances use the ledger.
+
+When new results fill gaps, the CLI keeps the prior report alongside the new
+one as `report-<precheck_sha256>.json`. It refuses to replace an available
+comparison with a changed or missing result. Check the final fingerprint
+before recording dispositions. A review of a partial report remains bound
+to that exact report.

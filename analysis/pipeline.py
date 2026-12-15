@@ -9,7 +9,7 @@ import hashlib
 import json
 from collections.abc import Sequence
 from pathlib import Path
-from typing import Literal, Self
+from typing import Literal, Protocol, Self
 
 from pydantic import Field, model_validator
 
@@ -97,8 +97,15 @@ def normalize_counts(rows: Sequence[MetricCount]) -> list[MetricScore]:
     return scores
 
 
+class SourceEvidence(Protocol):
+    """Byte provenance shared by scored rows and unscored pilot references."""
+
+    source_ref: str
+    source_sha256: str
+
+
 def verify_count_sources(
-    rows: Sequence[MetricCount], root: Path
+    rows: Sequence[SourceEvidence], root: Path
 ) -> list[dict[str, str]]:
     """Verify referenced bytes under an explicit root, not assessment validity."""
     root = root.resolve()

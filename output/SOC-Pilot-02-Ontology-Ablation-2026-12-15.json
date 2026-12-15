@@ -1,0 +1,204 @@
+{
+  "method": {
+    "title": "Pilot 02 offline semantic audit ablation",
+    "date": "2026-12-15",
+    "unit": "One retained SOC ledger from the completed Pilot 02 run",
+    "inputs_held_fixed": [
+      "episode",
+      "recorded events and versions",
+      "translations",
+      "repair history"
+    ],
+    "model_calls": 0,
+    "competency_checks": "Compare exact normalized answers to the 12 shipped competency questions, using prepared SPARQL on the reconciled RDF view and the existing Python event-model comparators.",
+    "sqlite_check": "Load ledger version facts and declared build use sites into SQLite in memory. Compare exact chunk, build, sentence, version and status tuples for revised commitments against a SPARQL query on the reconciled RDF view. Superseded/current refers to whether a successor version exists at the end of the retained history.",
+    "declared_ontology_check": "Remove the Turtle ontology declarations alone from the RDF metadata graph in memory, preserving explicit instance facts and disabling inference. Re-run SPARQL competency queries, trace query, and shadow gate.",
+    "validation_check": "Apply four matched data mutations to copies of the event and RDF representations, then compare binary detections from the paired Python and SHACL Authority/Evidence checks, conditional on clean baselines.",
+    "gate_check": "Compare SPARQL staleness and blocks with the procedural projection and its acceptance result with the recorded gate verdict. All 19 recorded verdicts were acceptances.",
+    "timing_check": "After one warmup per arm, time the complete 12-question suite over 11 runs per arm, alternating order and including materialization of normalized results. RDF graph export and preparation of the view and queries are timed separately. The existing Python wrapper reconstructs event models and indexes per call. These timings characterize the local implementations.",
+    "scope": "Read-only audit. The existing translation and repair outcomes were held fixed, so this design cannot measure changes in live translation quality, provider usage, or the effect of enabling entailment."
+  },
+  "ledger_sha256": "55a8e414664e716a4153d59f3ff9b4575b2c10d38fdc05e9530acfd5b85a14a2",
+  "python": "3.12.9",
+  "platform": "Darwin arm64",
+  "rdflib": "7.6.0",
+  "sqlite": "3.55.0",
+  "events": 210,
+  "competency": {
+    "CQ1": {
+      "rdf_rows": 28,
+      "python_rows": 28,
+      "equal": true,
+      "equal_without_declarations": true
+    },
+    "CQ2": {
+      "rdf_rows": 22,
+      "python_rows": 22,
+      "equal": true,
+      "equal_without_declarations": true
+    },
+    "CQ3": {
+      "rdf_rows": 3,
+      "python_rows": 3,
+      "equal": true,
+      "equal_without_declarations": true
+    },
+    "CQ4": {
+      "rdf_rows": 3,
+      "python_rows": 3,
+      "equal": true,
+      "equal_without_declarations": true
+    },
+    "CQ5": {
+      "rdf_rows": 9,
+      "python_rows": 9,
+      "equal": true,
+      "equal_without_declarations": true
+    },
+    "CQ6": {
+      "rdf_rows": 0,
+      "python_rows": 0,
+      "equal": true,
+      "equal_without_declarations": true
+    },
+    "CQ7": {
+      "rdf_rows": 0,
+      "python_rows": 0,
+      "equal": true,
+      "equal_without_declarations": true
+    },
+    "CQ8": {
+      "rdf_rows": 40,
+      "python_rows": 40,
+      "equal": true,
+      "equal_without_declarations": true
+    },
+    "CQ9": {
+      "rdf_rows": 11,
+      "python_rows": 11,
+      "equal": true,
+      "equal_without_declarations": true
+    },
+    "CQ10": {
+      "rdf_rows": 4,
+      "python_rows": 4,
+      "equal": true,
+      "equal_without_declarations": true
+    },
+    "CQ11": {
+      "rdf_rows": 0,
+      "python_rows": 0,
+      "equal": true,
+      "equal_without_declarations": true
+    },
+    "CQ12": {
+      "rdf_rows": 0,
+      "python_rows": 0,
+      "equal": true,
+      "equal_without_declarations": true
+    }
+  },
+  "trace": {
+    "rdf": {
+      "superseded": 3,
+      "current": 6
+    },
+    "sqlite": {
+      "superseded": 3,
+      "current": 6
+    },
+    "exact_equal": true,
+    "without_declarations_equal": true,
+    "revised_commitments": 2
+  },
+  "gates": {
+    "total": 19,
+    "recorded_and_rdf_agreements": 19,
+    "all_acceptances": true,
+    "schema_knockout_equal": true
+  },
+  "clean_controls": {
+    "Authority": {
+      "rdf_flags": 0,
+      "python_flags": 0
+    },
+    "Evidence": {
+      "rdf_flags": 0,
+      "python_flags": 0
+    }
+  },
+  "paired_mutations": {
+    "non-owner-ratifier": {
+      "rdf": true,
+      "python": true
+    },
+    "quote-one-character": {
+      "rdf": true,
+      "python": true
+    },
+    "quote-unknown-sentence": {
+      "rdf": true,
+      "python": true
+    },
+    "missing-ratified-quote": {
+      "rdf": true,
+      "python": true
+    }
+  },
+  "ontology_declarations_removed": 480,
+  "timings_ms": {
+    "export_once": 217.823,
+    "view_and_compile_once": 199.339,
+    "repetitions": 11,
+    "median_prepared_rdf_suite": 341.773,
+    "median_python_suite": 2.952,
+    "samples_prepared_rdf_suite": [
+      344.816,
+      344.919,
+      352.091,
+      339.645,
+      336.874,
+      339.819,
+      336.031,
+      336.574,
+      343.466,
+      342.548,
+      341.773
+    ],
+    "samples_python_suite": [
+      3.11,
+      2.795,
+      2.952,
+      2.711,
+      3.128,
+      2.7,
+      3.069,
+      2.835,
+      3.187,
+      2.876,
+      3.198
+    ]
+  },
+  "code_fingerprint_sha256": {
+    "analysis/semantic/data.py": "cb132f8f56f9e8d9662117fc556952e2fb1a16f5b38eaf718deca6d8a58628c5",
+    "analysis/semantic/questions.py": "4ba8f23f381e0356255ab5b696b37cebb16d4308b408ad70ae48c7ad8439ef2f",
+    "analysis/semantic/shadow.py": "c58a580eee101e17cf41a2a19dea40256eb8e574a062cd2494eec60f5ede19b4",
+    "analysis/semantic/faults.py": "bd5cf58c11140f7d6a3b6cbfc5a45091d10bf89fe6e6dfd2844f4721960bf2bd",
+    "analysis/semantic/rules.py": "883b753ea9d77cf06813d3eaaeb83830d0e854150684529645ba5d107422061c",
+    "analysis/semantic/lifecycle.py": "b7e2c52c71dea010787edd07e85d471377025e6353099a5c753bfd724dc6f3db",
+    "analysis/semantic/shapes.ttl": "3cd058fff0f72cb5054b93acb684071202106834d9255d08c1ece8ba5a6e2c72",
+    "soc/ledger/schema/ontology.ttl": "28ad3fa48ddee9db680496d87724289cf25c87a0ddc433cecfd472269993a98b",
+    "analysis/semantic/queries/CQ1.rq": "f473a5b43326c609637384153ec4c14fee894f7e44090cceb9ad9d01937833a6",
+    "analysis/semantic/queries/CQ10.rq": "39e56e4a04b09c6d32655472709bf4e4f94a0e924a52d7c1e6073a230e6978f2",
+    "analysis/semantic/queries/CQ11.rq": "06220f402b5b6a9974de714432b451f62d2e3a0cede03c64df27c41c5d10e75f",
+    "analysis/semantic/queries/CQ12.rq": "dfc8e0d65096b3f63da25798f3b42201434d596387ec0ed42f048b21c8cb5629",
+    "analysis/semantic/queries/CQ2.rq": "9af049ff3137553f584c2fa518ecd9d0ee9d441f58bf8beb65a77f3922a04aff",
+    "analysis/semantic/queries/CQ3.rq": "6b3ca2df3953e56a16307631eb4893313c7e0a880728c7cbe6e7af994f1e4a5c",
+    "analysis/semantic/queries/CQ4.rq": "34c8e5826da47bc3ae35a879ceca084f42b922690c13c3a2c62d3a0da10d6305",
+    "analysis/semantic/queries/CQ5.rq": "6bc2aafadbdd0e5cdbc8e73c9d70112ecee7bfd2159d23a964a9ecfd7a3d878a",
+    "analysis/semantic/queries/CQ6.rq": "acd0fef03073cc2c1512bcd4c0c074bdee1bcdd05226abddfddb457a3b927174",
+    "analysis/semantic/queries/CQ7.rq": "c197ab8147e0a8cf48236a7ea35db72ec25d85dfd2801cd01731c080ca109194",
+    "analysis/semantic/queries/CQ8.rq": "2310674b39669fa918b2bdd52d9603e858a11450377f96957bed723654b59293",
+    "analysis/semantic/queries/CQ9.rq": "97e242d67662bf1da0d89b924d7907c02581dcfd99e5027e82d374ff25295eea"
+  }
+}

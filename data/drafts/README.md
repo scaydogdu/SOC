@@ -1,12 +1,24 @@
-# Unreviewed episode drafts — updated 11 December 2026
+# Episode drafts — updated 15 December 2026
+
+The three pilot seals have recorded reviews and adjudicated pre-checks.
+Pilot 03 includes the approved release of cases outside D3’s narrowed scope.
+Can reviewed all twelve evaluation packages. All 445 evaluation questions
+have responses, including 218 supplemental in-session checks. Can retained
+213 criteria and corrected three. A further 205 wording comparisons and
+one affected set await author review. The formal flagship checks remain open.
+The current drafts contain
+421 evaluation items and 85 pilot items. The earlier count of 553 below
+predates the approved decision to preserve four repeated BCP 14 definitions
+verbatim. See the [15 December record](AUTHOR_REVIEW_2026-12-10.md)
+for the source targeting, scope changes and recorded clarifications.
 
 This directory contains 12 proposed evaluation packages and 3 proposed pilot
 packages, prepared because no reviewed package collection was available. They
-are **not reviewed episodes, calibration labels or launch-ready inputs**. They
-remain outside `data/episodes/`. The toy there remains an exempt fixture only.
+remain draft inputs outside `data/episodes/` while authoring and independent
+checks are in progress. The toy there remains an exempt fixture only.
 
 `catalogue.json` records role, RFC source URL/hash, section range, sentence count,
-coverage gaps and explicit unreviewed/launchable status. Every package contains
+coverage gaps, review status and launch eligibility. Every package contains
 8–11 nonempty source sections. All 1,449 selected sentence IDs are disjoint across
 the 15 drafts, so pilot and evaluation selections do not overlap. RFC 9700, 9449,
 9126 and 9207 are the four proposed source documents. The original XML and notices
@@ -22,18 +34,19 @@ uv run --locked --offline python -m eval.authoring skeleton SOURCE.xml NEW_DIREC
 
 `candidate-decisions.json` contains mechanically proposed recurring scope keys
 and their use positions. These are suggestions, not ratified decisions or human
-labels. Each `DRAFT_STATUS.json` records the missing coverage requirements.
+labels. Each `DRAFT_STATUS.json` records the current package status.
 Claude populated the briefs, scope annotations, events and private seed/preference/affected
 drafts on 10 December. The 11 December offline audit verifies all 15 packages
 against their sealed hashes and coverage rules: 553 proposed seeds, 75 proposed
 preferences and 30 affected entries. Public source text and IDs are unchanged.
-These are model-authored proposals; no human reference judgments or author
-calibration labels are claimed. `VALIDATION_2026-12-11.json` records counts and
-manifest hashes, without private answers. All packages remain unreviewed and
-`launchable: false`; structural validity does not authorize a run. See
+The catalogue records content review separately from the human reference
+judgments needed for instrument calibration. `VALIDATION_2026-12-11.json` records counts and
+manifest hashes, without private answers. The catalogue tracks author reviews
+after that audit. All packages remain `launchable: false` pending independent
+review and pilot prerequisites. See
 `AUTHOR_REVIEW_2026-12-10.md` and each private `AUTHORING_NOTES.md`.
 
-For each proposed package, Can's content review still needs to:
+The authoring workflow for each package is as follows.
 
 1. Confirm the selected source sections and candidate decisions. Replace a draft
    if its source cannot support the five decisions used across the executor event.

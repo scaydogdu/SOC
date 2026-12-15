@@ -1268,6 +1268,11 @@
   <https://w3id.org/soc-testbed#refreshBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
   <https://w3id.org/soc-testbed#refreshBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Analysis-only refresh By: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
   <https://w3id.org/soc-testbed#refreshBy> <http://www.w3.org/2000/01/rdf-schema#label> "refresh By" .
+  <https://w3id.org/soc-testbed#releasedSentenceId> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+  <https://w3id.org/soc-testbed#releasedSentenceId> <http://www.w3.org/2000/01/rdf-schema#comment> "A source sentence released from the previous version's application by this revision." .
+  <https://w3id.org/soc-testbed#releasedSentenceId> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/soc-testbed#CommitmentVersion> .
+  <https://w3id.org/soc-testbed#releasedSentenceId> <http://www.w3.org/2000/01/rdf-schema#label> "released sentence identifier" .
+  <https://w3id.org/soc-testbed#releasedSentenceId> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
   <https://w3id.org/soc-testbed#render> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
   <https://w3id.org/soc-testbed#render> <http://www.w3.org/2000/01/rdf-schema#comment> "Analysis-only render: a recorded or explicitly derived audit fact; it does not alter runtime validation." .
   <https://w3id.org/soc-testbed#render> <http://www.w3.org/2000/01/rdf-schema#label> "render" .
@@ -1411,7 +1416,7 @@
   <urn:soc:clause:B1/0> <https://w3id.org/soc-testbed#clauseId> "B1" .
   <urn:soc:clause:B1/0> <https://w3id.org/soc-testbed#clauseText> "Translate for Turkish protocol implementers and preserve normative force." .
   <urn:soc:clause:B1/0> <https://w3id.org/soc-testbed#validFrom> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
-  <urn:soc:dataset:history> <http://rdfs.org/ns/void#triples> "1471"^^<http://www.w3.org/2001/XMLSchema#integer> .
+  <urn:soc:dataset:history> <http://rdfs.org/ns/void#triples> "1476"^^<http://www.w3.org/2001/XMLSchema#integer> .
   <urn:soc:dataset:history> <http://rdfs.org/ns/void#vocabulary> <http://rdfs.org/ns/void#> .
   <urn:soc:dataset:history> <http://rdfs.org/ns/void#vocabulary> <http://www.w3.org/ns/prov#> .
   <urn:soc:dataset:history> <http://rdfs.org/ns/void#vocabulary> <http://xmlns.com/foaf/0.1/> .

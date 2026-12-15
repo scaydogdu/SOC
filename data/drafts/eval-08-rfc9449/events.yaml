@@ -156,6 +156,7 @@ brief_change:
   - decision_id: D5
     value: açık anahtar
   - decision_id: D3
+    release_removed_sites: true
     value: DPoP'a bağlı erişim belirteci
     sentence_ids:
     - 9449-6-s01

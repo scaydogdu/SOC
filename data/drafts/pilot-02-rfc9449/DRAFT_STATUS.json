@@ -19,9 +19,13 @@
   ],
   "sentences": 79,
   "candidate_decisions": 12,
-  "status": "unreviewed_draft",
+  "status": "author_reviewed_precheck_adjudicated",
   "coverage_gaps": [],
-  "author_review_complete": false,
+  "author_review_complete": true,
   "launchable": false,
-  "drafted_by": "Claude (Anthropic), 2026-12-10; author review pending"
+  "drafted_by": "Claude (Anthropic), 2026-12-10",
+  "author_review_date": "2026-12-15",
+  "author_review_package_sha256": "35ff4411ca29e581fb7f12d8398f68f25a5617e4b6f40dd4628297824c935cad",
+  "precheck_review_complete": true,
+  "precheck_report_sha256": "81fbac803445ed63b03e93febcbde64f98ce3653de73e896f18c0d3a3c582e47"
 }

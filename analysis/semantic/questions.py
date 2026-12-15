@@ -165,6 +165,7 @@ def python_answers(archive, question):
                     )
                 )
     elif number == 3:
+        history = {ref: change.version for ref, (_, change) in by_ref.items()}
         for event, build in builds:
             for ref in build.uses:
                 item = by_ref.get((ref.commitment_id, ref.version))
@@ -176,7 +177,11 @@ def python_answers(archive, question):
                         later.seq > event.seq
                         and change.commitment.id == ref.commitment_id
                         and _needs_refresh(
-                            used, change.version, build.use_sites, scopes
+                            used,
+                            change.version,
+                            build.use_sites,
+                            scopes,
+                            versions=history,
                         )
                     ):
                         rows.append((en(event), vn(used), vn(change.version)))

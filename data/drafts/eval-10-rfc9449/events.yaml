@@ -79,6 +79,7 @@ brief_change:
   - decision_id: D6
     value: yeniden oynatma
   - decision_id: D1
+    release_removed_sites: true
     value: DPoP kanıt JWT'si
     sentence_ids:
     - 9449-11.1-s02

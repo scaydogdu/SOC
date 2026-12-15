@@ -36,6 +36,12 @@ soc:useSite a owl:DatatypeProperty ;
   rdfs:label "use site" ;
   rdfs:comment "The stable identifier of a source sentence to which this version applies." .
 
+soc:releasedSentenceId a owl:DatatypeProperty ;
+  rdfs:domain soc:CommitmentVersion ;
+  rdfs:range xsd:string ;
+  rdfs:label "released sentence identifier" ;
+  rdfs:comment "A source sentence released from the previous version's application by this revision." .
+
 soc:ExecutorEpoch a owl:Class ;
   rdfs:subClassOf prov:Entity ;
   rdfs:label "Executor epoch" ;

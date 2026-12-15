@@ -10,6 +10,7 @@ groups = {
     "principal": ("soc/principal/", "eval/principal_keys.py"),
     "paired_analysis": (
         "analysis/paired.py",
+        "analysis/pilot_b.py",
         "analysis/validation.py",
         "analysis/pipeline.py",
     ),

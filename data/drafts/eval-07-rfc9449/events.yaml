@@ -178,6 +178,7 @@ brief_change:
   - decision_id: D3
     value: DPoP kanıtı
   - decision_id: D1
+    release_removed_sites: true
     value: DPoP'a bağlı erişim belirteci
     sentence_ids:
     - 9449-3-s19

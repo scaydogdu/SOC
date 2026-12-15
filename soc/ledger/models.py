@@ -2,7 +2,15 @@
 
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, JsonValue, StringConstraints
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    JsonValue,
+    SerializerFunctionWrapHandler,
+    StringConstraints,
+    model_serializer,
+)
 
 Text = Annotated[str, StringConstraints(min_length=1, pattern=r"\S")]
 Version = Annotated[int, Field(ge=1)]
@@ -107,6 +115,16 @@ class CommitmentVersion(Ruling):
     version: Version
     valid_from: Version
     valid_until: Version | None = None
+    released_sentence_ids: Annotated[list[Text], Field(min_length=1)] | None = None
+
+    @model_serializer(mode="wrap")
+    def omit_absent_release(
+        self, handler: SerializerFunctionWrapHandler
+    ) -> dict[str, object]:
+        data: dict[str, object] = handler(self)
+        if self.released_sentence_ids is None:
+            data.pop("released_sentence_ids", None)
+        return data
 
 
 class BriefCitation(Record):

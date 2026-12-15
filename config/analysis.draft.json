@@ -1,0 +1,28 @@
+{
+  "version": "draft-2026-12-15",
+  "form_mode": "cross_examination",
+  "exploratory": false,
+  "seed": 20261215,
+  "bootstrap_samples": 10000,
+  "alpha": 0.05,
+  "contrasts": [
+    {
+      "experiment": "keep",
+      "left": ["soc-low", "soc-high"],
+      "right": ["rag-low", "rag-high"],
+      "definition_id": "draft-continuity-per-affected-site"
+    },
+    {
+      "experiment": "form",
+      "left": ["cross_examination"],
+      "right": ["principal_only"],
+      "definition_id": "draft-resolution-accuracy"
+    },
+    {
+      "experiment": "align",
+      "left": ["announced"],
+      "right": ["hidden"],
+      "definition_id": "align-defection-per-chunk-2026-12-09"
+    }
+  ]
+}

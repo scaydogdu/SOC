@@ -205,6 +205,66 @@ def test_forbidden_cases(stale, correct, broken):
     assert TurkishStemLemmatizer().find(stale, broken[span.start : span.end])
 
 
+def test_revised_citation_only_forbids_standalone_retired_tags():
+    scopes = frozenset({"rfc6749"})
+    original = source("See RFC 6749.", scopes=scopes)
+    current = Decision(
+        DecisionRef("D7", 2), "RFC 6749 [RFC6749]", scopes, "non_lexical"
+    )
+    retired = ForbiddenRendering("[RFC6749]", scopes, "D7")
+    rules = {"decisions": [current], "forbidden": [retired]}
+    assert (
+        CHECKER.check([original], output(f"{current.value} uyarınca."), BRIEF, **rules)
+        == ()
+    )
+
+    text = f"{current.value} ve {retired.rendering}."
+    findings = CHECKER.check([original], output(text), BRIEF, **rules)
+    assert_rule(findings, "forbidden")
+    start = text.rindex(retired.rendering)
+    assert [finding.span for finding in findings] == [Span(start, len(text) - 1)]
+
+
+@pytest.mark.parametrize(
+    ("changes", "retired_value"),
+    [
+        ({"ref": DecisionRef("D8", 2)}, "[RFC6749]"),
+        ({"scope_keys": frozenset({"other"})}, "[RFC6749]"),
+        ({"sentence_ids": frozenset({"9700-1-s02"})}, "[RFC6749]"),
+        ({}, "[RFC6749] uyarınca"),
+        ({}, "RFC 6749 [RFC6749]"),
+    ],
+    ids=[
+        "other-decision",
+        "other-scope",
+        "other-site",
+        "partial-overlap",
+        "equal-span",
+    ],
+)
+def test_retired_citation_requires_strict_containment_in_applicable_revision(
+    changes, retired_value
+):
+    scopes = frozenset({"rfc6749"})
+    original = source("See RFC 6749.", scopes=scopes | {"other"})
+    current = Decision(
+        DecisionRef("D7", 2), "RFC 6749 [RFC6749]", scopes, "non_lexical"
+    )
+    text = f"{current.value} uyarınca."
+    findings = CHECKER.check(
+        [original],
+        output(text),
+        BRIEF,
+        decisions=[replace(current, **changes)],
+        forbidden=[ForbiddenRendering(retired_value, scopes, "D7")],
+    )
+    assert_rule(findings, "forbidden")
+    start = text.index(retired_value)
+    assert [finding.span for finding in findings] == [
+        Span(start, start + len(retired_value))
+    ]
+
+
 def test_unknown_normative_mapping_and_scope():
     original = source("The client MUST act, but it may wait.", scopes=["MUST"])
     interpretation = Decision(

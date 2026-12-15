@@ -116,6 +116,14 @@ def render(
                 + esc(seed.correctness)
                 + "; type: "
                 + esc(seed.type)
+                + (
+                    " · "
+                    + esc(seed.target.focus)
+                    + " · "
+                    + esc(seed.target.source_phrase)
+                    if seed.target is not None
+                    else ""
+                )
                 + '</p><div class="pair"><div><h4>Source context</h4>'
                 + context(source, seed.sentence_ids)
                 + '</div><div><h4>Proposed expected answer</h4><p class="proposal">'

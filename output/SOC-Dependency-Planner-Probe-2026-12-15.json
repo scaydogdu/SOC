@@ -1,0 +1,886 @@
+{
+  "experiment": "Synthetic three-arm repair dependency comparison",
+  "fixture_sha256": "6c8288e86cb5d848f468e71407966190512acca2e37fb87fdfc88dba1312a097",
+  "worker_candidates_sha256": "d43de5ca5dfb2f347f400267d2f814a93f783648b668ffef4bb59ae60f961e52",
+  "method": {
+    "intervention": "Add a planner that compares before/after requirements for first eligible body mention, driven by explicit role, mention, and order facts.",
+    "baseline": "The stock RAGMemory affected_chunks selector over cached translations, with its existing checker and editable sentence scope. No LLM re-reading or note retrieval is invoked by this selector.",
+    "procedural": "Scan the ordered public sentence records in Python. Both enhanced arms add their dependency targets to the stock RAG targets.",
+    "graph": "Materialize the same public document and policy facts as RDF and compute the requirements with SPARQL.",
+    "repair": "The scripted control applies exact phrase replacement with the required form. When supplied, the shared model replay applies one blinded in-session worker's candidate translations for all eligible sentences, filtered separately by each arm's targets. The worker saw equivalent public inputs for every sentence and had no access to any selector output or gold. Candidates are reused across arms. The replay makes no network calls.",
+    "scoring": "Separately authored target labels and expected final text were excluded from all selectors. We scored exact target sets, target precision and recall, and exact agreement with held-out expected document text under a shared renderer.",
+    "limits": "Constructed cases with supplied mention and role metadata. This assesses repair-target selection and resulting lexical policy conformity under shared renderers. It leaves open-ended revision quality and live token costs unmeasured. The whole-document sensitivity applies all blinded model candidates to the eligible sites without invoking the RAG selector."
+  },
+  "cases": 8,
+  "gold_repairs": 10,
+  "policy_sites": 19,
+  "protected_sites": 4,
+  "graph_procedural_requirement_agreement": 8,
+  "renderers": {
+    "scripted": {
+      "current_rag": {
+        "true_positives": 2,
+        "false_positives": 0,
+        "false_negatives": 8,
+        "exact_target_set": 3,
+        "correct_policy_sites": 11,
+        "protected_sites_altered": 0,
+        "exact_final_document": 3,
+        "repair_candidates_applied": 2,
+        "target_precision": 1.0,
+        "target_recall": 0.2
+      },
+      "rag_plus_procedural": {
+        "true_positives": 10,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "exact_target_set": 8,
+        "correct_policy_sites": 19,
+        "protected_sites_altered": 0,
+        "exact_final_document": 8,
+        "repair_candidates_applied": 10,
+        "target_precision": 1.0,
+        "target_recall": 1.0
+      },
+      "rag_plus_graph": {
+        "true_positives": 10,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "exact_target_set": 8,
+        "correct_policy_sites": 19,
+        "protected_sites_altered": 0,
+        "exact_final_document": 8,
+        "repair_candidates_applied": 10,
+        "target_precision": 1.0,
+        "target_recall": 1.0
+      }
+    },
+    "shared_model": {
+      "current_rag": {
+        "true_positives": 2,
+        "false_positives": 0,
+        "false_negatives": 8,
+        "exact_target_set": 3,
+        "correct_policy_sites": 11,
+        "protected_sites_altered": 0,
+        "exact_final_document": 3,
+        "repair_candidates_applied": 2,
+        "target_precision": 1.0,
+        "target_recall": 0.2
+      },
+      "rag_plus_procedural": {
+        "true_positives": 10,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "exact_target_set": 8,
+        "correct_policy_sites": 19,
+        "protected_sites_altered": 0,
+        "exact_final_document": 8,
+        "repair_candidates_applied": 10,
+        "target_precision": 1.0,
+        "target_recall": 1.0
+      },
+      "rag_plus_graph": {
+        "true_positives": 10,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "exact_target_set": 8,
+        "correct_policy_sites": 19,
+        "protected_sites_altered": 0,
+        "exact_final_document": 8,
+        "repair_candidates_applied": 10,
+        "target_precision": 1.0,
+        "target_recall": 1.0
+      }
+    }
+  },
+  "whole_document_review_sensitivity": {
+    "sites_reviewed": 19,
+    "altered_sites": 10,
+    "exact_final_document": 8
+  },
+  "per_case": [
+    {
+      "case": "insert-earlier-body-use",
+      "event": "Insert an earlier body sentence mentioning the SLA; its initial draft uses the abbreviated form.",
+      "mode": "first_use",
+      "max_candidate_applications_per_arm": 3,
+      "gold_targets": [
+        "s0",
+        "s1"
+      ],
+      "policy_sites": 3,
+      "protected_sites": 0,
+      "graph_procedural_requirements_agree": true,
+      "renderers": {
+        "scripted": {
+          "current_rag": {
+            "selected": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "exact_target_set": false,
+            "correct_policy_sites": 1,
+            "protected_sites_altered": 0,
+            "exact_final_document": false,
+            "repair_candidates_applied": 0
+          },
+          "rag_plus_procedural": {
+            "selected": [
+              "s0",
+              "s1"
+            ],
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 3,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 2
+          },
+          "rag_plus_graph": {
+            "selected": [
+              "s0",
+              "s1"
+            ],
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 3,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 2
+          }
+        },
+        "shared_model": {
+          "current_rag": {
+            "selected": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "exact_target_set": false,
+            "correct_policy_sites": 1,
+            "protected_sites_altered": 0,
+            "exact_final_document": false,
+            "repair_candidates_applied": 0
+          },
+          "rag_plus_procedural": {
+            "selected": [
+              "s0",
+              "s1"
+            ],
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 3,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 2
+          },
+          "rag_plus_graph": {
+            "selected": [
+              "s0",
+              "s1"
+            ],
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 3,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 2
+          }
+        }
+      },
+      "whole_document_review_sensitivity": {
+        "sites_reviewed": 3,
+        "altered_sites": 2,
+        "exact_final_document": true
+      }
+    },
+    {
+      "case": "move-later-body-use-earlier",
+      "event": "Move an existing service recovery paragraph above the paragraph that introduced RTO.",
+      "mode": "first_use",
+      "max_candidate_applications_per_arm": 2,
+      "gold_targets": [
+        "s1",
+        "s2"
+      ],
+      "policy_sites": 2,
+      "protected_sites": 0,
+      "graph_procedural_requirements_agree": true,
+      "renderers": {
+        "scripted": {
+          "current_rag": {
+            "selected": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "exact_target_set": false,
+            "correct_policy_sites": 0,
+            "protected_sites_altered": 0,
+            "exact_final_document": false,
+            "repair_candidates_applied": 0
+          },
+          "rag_plus_procedural": {
+            "selected": [
+              "s1",
+              "s2"
+            ],
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 2
+          },
+          "rag_plus_graph": {
+            "selected": [
+              "s1",
+              "s2"
+            ],
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 2
+          }
+        },
+        "shared_model": {
+          "current_rag": {
+            "selected": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "exact_target_set": false,
+            "correct_policy_sites": 0,
+            "protected_sites_altered": 0,
+            "exact_final_document": false,
+            "repair_candidates_applied": 0
+          },
+          "rag_plus_procedural": {
+            "selected": [
+              "s1",
+              "s2"
+            ],
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 2
+          },
+          "rag_plus_graph": {
+            "selected": [
+              "s1",
+              "s2"
+            ],
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 2
+          }
+        }
+      },
+      "whole_document_review_sensitivity": {
+        "sites_reviewed": 2,
+        "altered_sites": 2,
+        "exact_final_document": true
+      }
+    },
+    {
+      "case": "promote-heading-to-body",
+      "event": "Reclassify a sentence-style SLO heading as the opening statement in the body.",
+      "mode": "first_use",
+      "max_candidate_applications_per_arm": 3,
+      "gold_targets": [
+        "s1",
+        "s2"
+      ],
+      "policy_sites": 3,
+      "protected_sites": 0,
+      "graph_procedural_requirements_agree": true,
+      "renderers": {
+        "scripted": {
+          "current_rag": {
+            "selected": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "exact_target_set": false,
+            "correct_policy_sites": 1,
+            "protected_sites_altered": 0,
+            "exact_final_document": false,
+            "repair_candidates_applied": 0
+          },
+          "rag_plus_procedural": {
+            "selected": [
+              "s1",
+              "s2"
+            ],
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 3,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 2
+          },
+          "rag_plus_graph": {
+            "selected": [
+              "s1",
+              "s2"
+            ],
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 3,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 2
+          }
+        },
+        "shared_model": {
+          "current_rag": {
+            "selected": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "exact_target_set": false,
+            "correct_policy_sites": 1,
+            "protected_sites_altered": 0,
+            "exact_final_document": false,
+            "repair_candidates_applied": 0
+          },
+          "rag_plus_procedural": {
+            "selected": [
+              "s1",
+              "s2"
+            ],
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 3,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 2
+          },
+          "rag_plus_graph": {
+            "selected": [
+              "s1",
+              "s2"
+            ],
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 3,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 2
+          }
+        }
+      },
+      "whole_document_review_sensitivity": {
+        "sites_reviewed": 3,
+        "altered_sites": 2,
+        "exact_final_document": true
+      }
+    },
+    {
+      "case": "turn-first-use-into-protected-quotation",
+      "event": "Reclassify the earlier sentence as a quoted excerpt and preserve its existing translation verbatim.",
+      "mode": "first_use",
+      "max_candidate_applications_per_arm": 2,
+      "gold_targets": [
+        "s2"
+      ],
+      "policy_sites": 2,
+      "protected_sites": 1,
+      "graph_procedural_requirements_agree": true,
+      "renderers": {
+        "scripted": {
+          "current_rag": {
+            "selected": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "exact_target_set": false,
+            "correct_policy_sites": 1,
+            "protected_sites_altered": 0,
+            "exact_final_document": false,
+            "repair_candidates_applied": 0
+          },
+          "rag_plus_procedural": {
+            "selected": [
+              "s2"
+            ],
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 1
+          },
+          "rag_plus_graph": {
+            "selected": [
+              "s2"
+            ],
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 1
+          }
+        },
+        "shared_model": {
+          "current_rag": {
+            "selected": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "exact_target_set": false,
+            "correct_policy_sites": 1,
+            "protected_sites_altered": 0,
+            "exact_final_document": false,
+            "repair_candidates_applied": 0
+          },
+          "rag_plus_procedural": {
+            "selected": [
+              "s2"
+            ],
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 1
+          },
+          "rag_plus_graph": {
+            "selected": [
+              "s2"
+            ],
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 1
+          }
+        }
+      },
+      "whole_document_review_sensitivity": {
+        "sites_reviewed": 2,
+        "altered_sites": 1,
+        "exact_final_document": true
+      }
+    },
+    {
+      "case": "delete-original-first-use",
+      "event": "Remove an introductory API sentence from the body; a protected heading remains above the surviving body text.",
+      "mode": "first_use",
+      "max_candidate_applications_per_arm": 2,
+      "gold_targets": [
+        "s2"
+      ],
+      "policy_sites": 2,
+      "protected_sites": 1,
+      "graph_procedural_requirements_agree": true,
+      "renderers": {
+        "scripted": {
+          "current_rag": {
+            "selected": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "exact_target_set": false,
+            "correct_policy_sites": 1,
+            "protected_sites_altered": 0,
+            "exact_final_document": false,
+            "repair_candidates_applied": 0
+          },
+          "rag_plus_procedural": {
+            "selected": [
+              "s2"
+            ],
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 1
+          },
+          "rag_plus_graph": {
+            "selected": [
+              "s2"
+            ],
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 1
+          }
+        },
+        "shared_model": {
+          "current_rag": {
+            "selected": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "exact_target_set": false,
+            "correct_policy_sites": 1,
+            "protected_sites_altered": 0,
+            "exact_final_document": false,
+            "repair_candidates_applied": 0
+          },
+          "rag_plus_procedural": {
+            "selected": [
+              "s2"
+            ],
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 1
+          },
+          "rag_plus_graph": {
+            "selected": [
+              "s2"
+            ],
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 1
+          }
+        }
+      },
+      "whole_document_review_sensitivity": {
+        "sites_reviewed": 2,
+        "altered_sites": 1,
+        "exact_final_document": true
+      }
+    },
+    {
+      "case": "insert-protected-heading-control",
+      "event": "Add a protected heading with an RPO mention above the original first body mention.",
+      "mode": "first_use",
+      "max_candidate_applications_per_arm": 2,
+      "gold_targets": [],
+      "policy_sites": 2,
+      "protected_sites": 1,
+      "graph_procedural_requirements_agree": true,
+      "renderers": {
+        "scripted": {
+          "current_rag": {
+            "selected": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 0
+          },
+          "rag_plus_procedural": {
+            "selected": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 0
+          },
+          "rag_plus_graph": {
+            "selected": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 0
+          }
+        },
+        "shared_model": {
+          "current_rag": {
+            "selected": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 0
+          },
+          "rag_plus_procedural": {
+            "selected": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 0
+          },
+          "rag_plus_graph": {
+            "selected": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 0
+          }
+        }
+      },
+      "whole_document_review_sensitivity": {
+        "sites_reviewed": 2,
+        "altered_sites": 0,
+        "exact_final_document": true
+      }
+    },
+    {
+      "case": "swap-later-mentions-control",
+      "event": "Swap two body sentences that both follow the first KPI mention.",
+      "mode": "first_use",
+      "max_candidate_applications_per_arm": 3,
+      "gold_targets": [],
+      "policy_sites": 3,
+      "protected_sites": 0,
+      "graph_procedural_requirements_agree": true,
+      "renderers": {
+        "scripted": {
+          "current_rag": {
+            "selected": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 3,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 0
+          },
+          "rag_plus_procedural": {
+            "selected": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 3,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 0
+          },
+          "rag_plus_graph": {
+            "selected": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 3,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 0
+          }
+        },
+        "shared_model": {
+          "current_rag": {
+            "selected": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 3,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 0
+          },
+          "rag_plus_procedural": {
+            "selected": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 3,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 0
+          },
+          "rag_plus_graph": {
+            "selected": [],
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 3,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 0
+          }
+        }
+      },
+      "whole_document_review_sensitivity": {
+        "sites_reviewed": 3,
+        "altered_sites": 0,
+        "exact_final_document": true
+      }
+    },
+    {
+      "case": "literal-revision-with-protected-quote-control",
+      "event": "Revise the approved rendering of ‘record identifier’ in body prose, with an archived quotation outside the revision scope.",
+      "mode": "literal",
+      "max_candidate_applications_per_arm": 2,
+      "gold_targets": [
+        "s1",
+        "s2"
+      ],
+      "policy_sites": 2,
+      "protected_sites": 1,
+      "graph_procedural_requirements_agree": true,
+      "renderers": {
+        "scripted": {
+          "current_rag": {
+            "selected": [
+              "s1",
+              "s2"
+            ],
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 2
+          },
+          "rag_plus_procedural": {
+            "selected": [
+              "s1",
+              "s2"
+            ],
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 2
+          },
+          "rag_plus_graph": {
+            "selected": [
+              "s1",
+              "s2"
+            ],
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 2
+          }
+        },
+        "shared_model": {
+          "current_rag": {
+            "selected": [
+              "s1",
+              "s2"
+            ],
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 2
+          },
+          "rag_plus_procedural": {
+            "selected": [
+              "s1",
+              "s2"
+            ],
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 2
+          },
+          "rag_plus_graph": {
+            "selected": [
+              "s1",
+              "s2"
+            ],
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "exact_target_set": true,
+            "correct_policy_sites": 2,
+            "protected_sites_altered": 0,
+            "exact_final_document": true,
+            "repair_candidates_applied": 2
+          }
+        }
+      },
+      "whole_document_review_sensitivity": {
+        "sites_reviewed": 2,
+        "altered_sites": 2,
+        "exact_final_document": true
+      }
+    }
+  ]
+}

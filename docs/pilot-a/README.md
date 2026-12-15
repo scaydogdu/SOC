@@ -25,7 +25,31 @@ For run summaries, times are UTC ISO 8601; `wall_seconds` is measured elapsed ti
 
 For retrieval trials, encode each list of decision IDs as a JSON array inside the CSV field. `required_decision_ids` is the reference set; `retrieved_decision_ids` is ranked and versioned. Record `superseded_decision_ids` if obsolete versions were returned. Each trial must reference its query and note snapshot so changes in the note corpus cannot masquerade as parameter improvements.
 
+## Importing a private worksheet checkpoint
+
+Use **Save both · ZIP** in the tab containing your judgments. The HTML page is the blank form. Entries stay in the current tab until exported. Keep the original ZIP and use a fresh destination outside the repository for each import.
+
+For the 15 December scope revision, set `PACKET` to the original `expanded-review-20261215-scope` directory, `WORKSHEET` to the exported ZIP and `DESTINATION` to a new private directory under an existing parent.
+
+```sh
+uv run --locked --offline python -m scripts.import_pilot_a "$PACKET" "$WORKSHEET" "$DESTINATION"
+```
+
+The importer verifies the packet index, context files, measurement templates and worksheet identities. It preserves partial progress and writes `receipt.json` and `summary.json`. Review counts include reviewed unknowns. Keep them separate from binary labels. The receipt records file integrity and progress only. Reviewer identity, tool predictions and performance still require separate evidence.
+
+## Offline scoring
+
+Preserve the reference checkpoint before running tool predictions. For a completed worksheet, use a new private destination and describe the actual source of the judgments in `REFERENCE_NOTE`. Disclose AI assistance and bulk adoption where applicable. Record the acceptance decision separately from the original drafts. Bulk adoption does not measure independent human agreement.
+
+```sh
+uv run --locked --offline python -m scripts.score_pilot_a "$PACKET" "$WORKSHEET" "$SCORES" --reference-note "$REFERENCE_NOTE"
+```
+
+The scorer verifies the complete original packet and both worksheets, rejects unfinished drafts, runs the production checker and checks exact marked lemma offsets. It saves separate prediction files, a summary, differences and a receipt with the reference and source hashes. Unknowns remain visible outside the binary denominators. Check the reported denominators and each discrepancy before drawing conclusions.
+
 ## Completion evidence
+
+Run `uv run --locked --offline python -m analysis.pilot_a` to summarize the four templates, or pass the directory containing the pilot evidence CSVs. Header-only files report `no_observations`. The summary shows label coverage and calculates tool metrics only where the gold label is reviewed or adjudicated and both labels are binary. Unknown and missing predictions are counted separately. Retrieval recall uses exact decision IDs. Enter `[]` to record an observed empty list. Missing measurements and undefined ratios remain visible. Use the summary as evidence when choosing settings and evaluating acceptance.
 
 Report distinct pair/occurrence counts and label coverage, per-rule precision and recall with TP/FP/FN counts, lemma accuracy with correct/total counts, retrieval comparisons, and tokens/latency/failure rates by model and effort. Report undefined ratios as undefined, not as a pass. The plan's instrument targets are checker precision ≥0.95 and recall ≥0.90 per rule on 300 pairs, and lemma accuracy ≥0.95 on about 200 occurrences. Collection templates and synthetic smoke tests do not establish those targets.
 

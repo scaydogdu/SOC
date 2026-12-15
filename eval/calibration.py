@@ -172,18 +172,50 @@ def calibrate(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("episode", type=Path)
-    parser.add_argument("runs", nargs="+", type=Path)
+    parser.add_argument("episode", nargs="?", type=Path)
+    parser.add_argument("runs", nargs="*", type=Path)
+    parser.add_argument(
+        "--episode-run",
+        nargs=2,
+        type=Path,
+        action="append",
+        default=[],
+        metavar=("EPISODE", "RUN"),
+        help="Bind an unplanted run to its episode. Repeat for additional runs.",
+    )
+    parser.add_argument(
+        "--planted-episode-run",
+        nargs=3,
+        type=Path,
+        action="append",
+        default=[],
+        metavar=("EPISODE", "RUN", "PRIVATE_PLANTS"),
+        help="Bind a planted run to its episode and private archive. Repeat as needed.",
+    )
     parser.add_argument("--panel", type=Path, required=True)
     parser.add_argument("--policy", type=Path, required=True)
     parser.add_argument("--assessments", type=Path, action="append", required=True)
     parser.add_argument("--private-plants", type=Path)
     args = parser.parse_args()
-    if args.private_plants is not None and len(args.runs) != 1:
-        parser.error("prepare each planted run with its own private records")
+    bindings: list[tuple[Path, Path, Path | None]]
+    if args.episode_run or args.planted_episode_run:
+        if args.episode is not None or args.private_plants is not None:
+            parser.error(
+                "explicit episode-run bindings cannot be mixed with positional inputs or --private-plants"
+            )
+        bindings = [(episode, run, None) for episode, run in args.episode_run]
+        bindings.extend(
+            (episode, run, plants) for episode, run, plants in args.planted_episode_run
+        )
+    else:
+        if args.episode is None or not args.runs:
+            parser.error("provide EPISODE RUN... or explicit episode-run bindings")
+        if args.private_plants is not None and len(args.runs) != 1:
+            parser.error("prepare each planted run with its own private records")
+        bindings = [(args.episode, run, args.private_plants) for run in args.runs]
     runs = [
-        prepare(args.episode, path, private_plants=args.private_plants)
-        for path in args.runs
+        prepare(episode, run, private_plants=plants)
+        for episode, run, plants in bindings
     ]
     labels = [
         Assessment.model_validate_json(line)

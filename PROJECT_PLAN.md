@@ -83,13 +83,13 @@ Build on these. Do not reopen them.
 
 ### 3.2 Model roster
 
-As listed in the providers' documentation on 27 October 2026. **No ID has been probed yet**; M1 probes every one. If an ID does not exist or behaves differently, record it in `OPEN_QUESTIONS.md` and stop using it; do not substitute another model on your own.
+The original roster used provider documentation from 27 October 2026. Can approved Gemini 4 Carbon as the Google flagship on 15 December 2026 after the Gemini 4 Argon route returned HTTP 404. Verify Carbon at both effort levels before using it. See the [live probe record](M2_STATUS.md#gemini-re-probe--15-december-2026) and [Google's migration guide](https://aistudio.google.com/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon).
 
 | Family | Flagship (judge, reference) | Mid (triad member) | Small (pilot; candidate successor) |
 |---|---|---|---|
 | Anthropic | `claude-opus-5-5` | `claude-sonnet-5-5` | `claude-haiku-5-5` |
 | OpenAI | `gpt-6-astra` | `gpt-6.1-sol` | `gpt-6-luna` |
-| Google | `gemini-4-argon` | `gemini-3.8-flash` | `gemini-3.5-flash-lite` |
+| Google | `gemini-4-carbon` | `gemini-3.8-flash` | `gemini-3.5-flash-lite` |
 
 ### 3.3 Episode format (decided 10 November)
 

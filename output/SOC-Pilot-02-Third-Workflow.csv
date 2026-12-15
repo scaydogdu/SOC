@@ -1,0 +1,4 @@
+workflow,episode,runs,translated_rows,earlier_rows_presented,earlier_rows_changed,changed_outside_sites,earlier_hits,earlier_sites,new_hits,new_sites,observed_hits,total_sites,observed_percent,replay_hits_without_earlier_edits,replay_percent_without_earlier_edits,posthoc_all_source_hits,posthoc_all_source_sites,posthoc_all_source_percent,posthoc_other_residuals
+SOC,pilot-02-rfc9449,1,71,3,3,0,3,3,3,3,6,6,100.0,3,50.0,6,7,85.7,0
+RAG,pilot-02-rfc9449,1,71,3,3,0,3,3,3,3,6,6,100.0,3,50.0,6,7,85.7,0
+Glossary + full review,pilot-02-rfc9449,1,71,39,4,1,3,3,3,3,6,6,100.0,3,50.0,7,7,100.0,0

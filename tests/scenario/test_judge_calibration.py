@@ -219,6 +219,117 @@ def test_calibration_cli_accepts_separate_author_and_judge_files(
         main()
 
 
+@pytest.mark.parametrize(
+    ("bindings", "diagnostic"),
+    [
+        ([], "provide EPISODE RUN... or explicit episode-run bindings"),
+        (
+            ["episode-a", "run-a", "--episode-run", "episode-b", "run-b"],
+            "explicit episode-run bindings cannot be mixed with positional inputs",
+        ),
+    ],
+)
+def test_calibration_cli_rejects_missing_or_mixed_bindings(
+    bindings, diagnostic, monkeypatch, capsys
+):
+    from eval.calibration import main
+
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "calibration",
+            *bindings,
+            "--panel",
+            "panel.yaml",
+            "--policy",
+            "policy.yaml",
+            "--assessments",
+            "assessments.jsonl",
+        ],
+    )
+    with pytest.raises(SystemExit) as error:
+        main()
+    assert error.value.code == 2
+    assert diagnostic in capsys.readouterr().err
+
+
+def test_calibration_cli_binds_each_run_to_its_episode_and_plant_archive(
+    tmp_path, monkeypatch, capsys
+):
+    import json
+
+    from eval.calibration import main
+    from eval.planted import PlantSession
+    from tests.scenario.test_all_seed_evaluation import reseal
+    from tests.scenario.test_planted_errors import output, plan
+
+    first = episode(tmp_path / "first-episode")
+    second = episode(tmp_path / "second-episode")
+    brief = (second / "brief.yaml").read_text().replace("implementers", "reviewers")
+    reseal(second, "brief.yaml", brief)
+    runs = []
+    bindings = []
+    private_a, private_b = tmp_path / "private-a", tmp_path / "private-b"
+    for i, (public, private) in enumerate(
+        ((first, None), (second, private_a), (first, private_b))
+    ):
+        directory = run(tmp_path / f"run-{i}", public)
+        if private is None:
+            bindings.extend(["--episode-run", str(public), str(directory)])
+        else:
+            controller = PlantSession(
+                private, directory.name, plan(), public_roots=(public, directory)
+            )
+            metadata = directory / "run.json"
+            metadata.write_text(
+                json.dumps(
+                    json.loads(metadata.read_text())
+                    | {"draft_intervention": controller.fingerprint}
+                )
+            )
+            chunks = directory / "final_chunks.jsonl"
+            outputs = [json.loads(line) for line in chunks.read_text().splitlines()]
+            exposed = controller.apply(1, 0, "executor", output())
+            outputs[0]["sentences"][0] = exposed.sentences[0].model_dump()
+            chunks.write_text("".join(json.dumps(row) + "\n" for row in outputs))
+            bindings.extend(
+                ["--planted-episode-run", str(public), str(directory), str(private)]
+            )
+        runs.append(prepare(public, directory, private_plants=private))
+
+    labels = tmp_path / "assessments.jsonl"
+    labels.write_text(
+        "".join(
+            row.model_copy(update={"correct": bool(i % 2)}).model_dump_json() + "\n"
+            for i, data in enumerate(runs)
+            for row in records(data, panel())
+        )
+    )
+    config, settings = tmp_path / "panel.json", tmp_path / "policy.json"
+    config.write_text(panel().model_dump_json())
+    settings.write_text(policy().model_dump_json())
+    shared = [
+        "--panel",
+        str(config),
+        "--policy",
+        str(settings),
+        "--assessments",
+        str(labels),
+    ]
+    monkeypatch.setattr("sys.argv", ["calibration", *bindings, *shared])
+    main()
+    result = json.loads(capsys.readouterr().out)
+    assert result["categories"]["source_fidelity"]["author_pairable_units"] == 3
+    assert result["diagnostic_pass"] and not result["pilot_readiness_certified"]
+
+    bindings[bindings.index(str(private_a))] = str(private_b)
+    monkeypatch.setattr("sys.argv", ["calibration", *bindings, *shared])
+    with pytest.raises(
+        ValueError, match="private plant binding belongs to another run"
+    ):
+        main()
+
+
 @pytest.mark.parametrize("author_units,passes", [(0, False), (1, False), (2, True)])
 def test_pooled_calibration_requires_policy_minimum_author_judge_overlap(
     tmp_path, author_units, passes

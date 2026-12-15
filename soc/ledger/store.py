@@ -540,6 +540,7 @@ class Ledger:
         *,
         approval: RulingApproval | None = None,
         ballots: Sequence[RulingBallot] = (),
+        release_removed_sites: bool = False,
     ) -> Event:
         return self._change(
             kind,
@@ -550,6 +551,7 @@ class Ledger:
             reason,
             approval=approval,
             ballots=ballots,
+            release_removed_sites=release_removed_sites,
         )
 
     def _version(
@@ -787,6 +789,7 @@ class Ledger:
         *,
         approval: RulingApproval | None = None,
         ballots: Sequence[RulingBallot] = (),
+        release_removed_sites: bool = False,
     ) -> Event:
         if base_version < 0:
             raise ValueError("base_version must be nonnegative")
@@ -826,12 +829,35 @@ class Ledger:
                 allowed = {"ratified"}
             if ruling.state not in allowed:
                 raise ValueError(f"{kind} requires state in {sorted(allowed)}")
+            released_sentence_ids = None
+            if release_removed_sites:
+                if (
+                    kind != "Revised"
+                    or identity.authority != "principal"
+                    or previous is None
+                    or previous.version.state not in BINDING_STATES
+                ):
+                    raise AuthorityError(
+                        "site release requires a binding principal revision"
+                    )
+                old_sites = set(previous.version.sentence_ids or ())
+                new_sites = set(ruling.sentence_ids or ())
+                if (
+                    not new_sites
+                    or not new_sites < old_sites
+                    or not set(ruling.scope) <= set(previous.version.scope)
+                ):
+                    raise ValueError(
+                        "site release requires a strict narrowing of known ruling sites"
+                    )
+                released_sentence_ids = sorted(old_sites - new_sites)
             seq, _ = self._tail()
             version = CommitmentVersion(
                 **ruling.model_dump(),
                 commitment_id=commitment_id,
                 version=actual + 1,
                 valid_from=seq + 1,
+                released_sentence_ids=released_sentence_ids,
             )
             self._check_sites(identity, version)
             nodes, brief_citations, commitment_citations = self._references(version)
@@ -1258,6 +1284,7 @@ class Ledger:
                 current,
                 self._live.chunks[chunk_id].use_sites,
                 self._scope_keys,
+                versions=self._live.versions,
             )
         ]
 
@@ -1559,9 +1586,58 @@ def _needs_refresh(
     current: CommitmentVersion,
     sites: Sequence[DecisionUse],
     scope_keys: Mapping[str, list[str]],
+    *,
+    versions: Mapping[tuple[str, int], CommitmentVersion] | None = None,
 ) -> bool:
     if used.version >= current.version:
         return False
+    recorded = {
+        site.sentence_id
+        for site in sites
+        if site.ref.commitment_id == used.commitment_id
+        and site.ref.version == used.version
+    }
+    if recorded and used.sentence_ids is not None:
+        successors = []
+        for number in range(used.version + 1, current.version):
+            successor = (versions or {}).get((used.commitment_id, number))
+            if successor is None:
+                return _legacy_refresh(used, current, recorded, scope_keys)
+            successors.append(successor)
+        successors.append(current)
+        released_sites = recorded.intersection(
+            site
+            for successor in successors
+            for site in successor.released_sentence_ids or ()
+        )
+        for sentence_id in released_sites:
+            released = False
+            for successor in successors:
+                if sentence_id in (successor.released_sentence_ids or ()):
+                    released = True
+                    continue
+                if (
+                    released
+                    and successor.sentence_ids is not None
+                    and sentence_id not in successor.sentence_ids
+                ):
+                    continue
+                released = False
+                if _legacy_refresh(used, successor, {sentence_id}, scope_keys):
+                    return True
+        if released_sites:
+            recorded -= released_sites
+            if not recorded:
+                return False
+    return _legacy_refresh(used, current, recorded, scope_keys)
+
+
+def _legacy_refresh(
+    used: CommitmentVersion,
+    current: CommitmentVersion,
+    recorded: set[str],
+    scope_keys: Mapping[str, list[str]],
+) -> bool:
     if (
         used.rendering != current.rendering
         or used.rule != current.rule
@@ -1569,12 +1645,6 @@ def _needs_refresh(
         or current.state == "revoked"
     ):
         return True
-    recorded = {
-        site.sentence_id
-        for site in sites
-        if site.ref.commitment_id == used.commitment_id
-        and site.ref.version == used.version
-    }
     if used.sentence_ids is not None:
         removed = set(used.sentence_ids) - set(current.sentence_ids or ())
         return bool(removed.intersection(recorded or used.sentence_ids))
@@ -1603,7 +1673,9 @@ def _revision_hints(
             and current is not None
             and (
                 (identity, version) in state.overturned
-                or _needs_refresh(used, current, sites, scope_keys)
+                or _needs_refresh(
+                    used, current, sites, scope_keys, versions=state.versions
+                )
             )
         ):
             hints.append(
@@ -1713,7 +1785,13 @@ def _lost_application(
         return None
     scope = list(dict.fromkeys(old.scope))
     sites = None if old.sentence_ids is None else sorted(set(old.sentence_ids))
-    if new.state != "revoked" and new.rendering == old.rendering:
+    if new.released_sentence_ids is not None:
+        if new.rendering == old.rendering:
+            return None
+        scope = list(dict.fromkeys(new.scope))
+        assert new.sentence_ids is not None
+        sites = sorted(set(new.sentence_ids))
+    elif new.state != "revoked" and new.rendering == old.rendering:
         if sites is None:
             scope = [key for key in scope if key not in new.scope]
         else:

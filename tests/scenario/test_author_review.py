@@ -277,3 +277,108 @@ def test_unbound_legacy_precheck_reports_are_not_silently_accepted():
     del raw["run_id"]
     with pytest.raises(ValueError):
         PrecheckReport.model_validate(raw)
+
+
+def test_budget_resume_keeps_cached_review_binding_and_archives_partial(tmp_path):
+    from eval.precheck import _prior_report, _save_report
+
+    episode = validate(TOY)
+    complete = precheck(episode)
+    path = tmp_path / "report.json"
+
+    def load():
+        return _prior_report(path, episode, "toy", complete.model, complete.run_id)
+
+    assert load() is None
+    unavailable = complete.results[-1].model_copy(
+        update=dict(status="unavailable", predicted=None, detail="budget_exhausted")
+    )
+    partial = complete.model_copy(
+        update=dict(results=[*complete.results[:-1], unavailable])
+    )
+    _save_report(path, partial, None)
+    assert path.stat().st_mode & 0o777 == 0o600
+    assert load() == partial
+    old = path.read_bytes()
+    stamp = fingerprint(partial.model_dump(mode="json"))
+    archive = path.with_name(f"report-{stamp}.json")
+    _save_report(path, complete, load())
+    assert archive.read_bytes() == old
+    assert load() == complete
+    original = path.read_bytes()
+    _save_report(
+        path, complete.model_copy(update={"campaign_spend": {"held": 1}}), load()
+    )
+    assert path.read_bytes() == original
+    assert audit_review(episode, load(), reviewed(complete))["recorded_review_complete"]
+    with pytest.raises(ValueError, match="previously available"):
+        _save_report(path, partial, load())
+    assert path.read_bytes() == original
+    with pytest.raises(ValueError, match="identity"):
+        _prior_report(path, episode, "toy", complete.model, "other")
+    path.write_text("malformed private text")
+    with pytest.raises(ValueError, match="invalid or stale") as err:
+        load()
+    assert "private text" not in str(err.value)
+
+
+@pytest.mark.parametrize("missing", [0, 1])
+def test_continuation_keeps_prior_comparisons_and_uses_only_missing_requests(missing):
+    import asyncio
+    from dataclasses import asdict
+    from types import SimpleNamespace
+
+    from eval.precheck import check_episode
+
+    episode = validate(TOY)
+    original = precheck(episode)
+    rows = original.results.copy()
+    rows[missing] = rows[missing].model_copy(
+        update={"status": "unavailable", "predicted": None, "detail": "cut_off"}
+    )
+    prior = original.model_copy(update={"results": rows})
+    seen = []
+
+    class MissingOnly:
+        run_id = "new-test-run"
+
+        async def generate(self, request):
+            seen.append((request.call_id, request.model, request.effort))
+            assert "expected_answer" not in request.messages[0].content
+            proposal = (
+                {"answer": "Example"} if missing == 0 else {"apply": [], "repair": []}
+            )
+            return SimpleNamespace(
+                parsed=request.schema.model_validate(
+                    proposal | {"rationale": "Synthetic example"}
+                ),
+                reply=SimpleNamespace(outcome=SimpleNamespace(value="ok")),
+            )
+
+    def process(source):
+        return asyncio.run(
+            check_episode(
+                episode,
+                MissingOnly(),
+                "gemini-4-carbon",
+                max_output_tokens=100,
+                prior=source,
+            )
+        )
+
+    with pytest.raises(ValueError, match="package"):
+        process(prior.model_copy(update={"package_sha256": "f" * 64}))
+    assert not seen
+    completed = process(prior)
+    assert seen == [
+        ("seed-1" if missing == 0 else "affected-1", "gemini-4-carbon", "high")
+    ]
+    assert completed[missing].status != "unavailable"
+    assert prior.results[missing].status == "unavailable"
+    assert all(
+        asdict(r) == original.results[i].model_dump()
+        for i, r in enumerate(completed)
+        if i != missing
+    )
+    assert process(original)
+    assert len(seen) == 1

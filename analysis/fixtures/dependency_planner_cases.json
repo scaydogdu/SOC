@@ -1,0 +1,203 @@
+{
+  "cases": [
+    {
+      "id": "insert-earlier-body-use",
+      "event": "Insert an earlier body sentence mentioning the SLA; its initial draft uses the abbreviated form.",
+      "mode": "first_use",
+      "concept": "SLA",
+      "forms_before": {"full": "hizmet seviyesi anlaşması (SLA)", "short": "SLA"},
+      "forms_after": {"full": "hizmet seviyesi anlaşması (SLA)", "short": "SLA"},
+      "before": [
+        {"id": "s1", "role": "body", "mentions": true, "source": "The SLA sets the response time.", "translation": "Yanıt süresini hizmet seviyesi anlaşması (SLA) belirler."},
+        {"id": "s2", "role": "body", "mentions": true, "source": "The team reviews the SLA monthly.", "translation": "Ekip her ay SLA için bir inceleme yapar."}
+      ],
+      "after": [
+        {"id": "s0", "role": "body", "mentions": true, "source": "The service operates under an SLA.", "translation": "Hizmet için bir SLA geçerlidir."},
+        {"id": "s1", "role": "body", "mentions": true, "source": "The SLA sets the response time.", "translation": "Yanıt süresini hizmet seviyesi anlaşması (SLA) belirler."},
+        {"id": "s2", "role": "body", "mentions": true, "source": "The team reviews the SLA monthly.", "translation": "Ekip her ay SLA için bir inceleme yapar."}
+      ],
+      "gold": {
+        "repair_ids": ["s0", "s1"],
+        "final_translations": {
+          "s0": "Hizmet için bir hizmet seviyesi anlaşması (SLA) geçerlidir.",
+          "s1": "Yanıt süresini SLA belirler."
+        },
+        "rationale": "The inserted sentence becomes the first body mention. The unchanged next sentence loses that status."
+      }
+    },
+    {
+      "id": "move-later-body-use-earlier",
+      "event": "Move an existing service recovery paragraph above the paragraph that introduced RTO.",
+      "mode": "first_use",
+      "concept": "RTO",
+      "forms_before": {"full": "kurtarma süresi hedefi (RTO)", "short": "RTO"},
+      "forms_after": {"full": "kurtarma süresi hedefi (RTO)", "short": "RTO"},
+      "before": [
+        {"id": "s1", "role": "body", "mentions": true, "source": "The RTO specifies the target duration.", "translation": "Hedef süreyi kurtarma süresi hedefi (RTO) belirtir."},
+        {"id": "s2", "role": "body", "mentions": true, "source": "An RTO of two hours is acceptable.", "translation": "İki saatlik bir RTO kabul edilebilir."},
+        {"id": "s3", "role": "body", "mentions": false, "source": "The team checks the plan every month.", "translation": "Ekip planı her ay denetler."}
+      ],
+      "after": [
+        {"id": "s2", "role": "body", "mentions": true, "source": "An RTO of two hours is acceptable.", "translation": "İki saatlik bir RTO kabul edilebilir."},
+        {"id": "s1", "role": "body", "mentions": true, "source": "The RTO specifies the target duration.", "translation": "Hedef süreyi kurtarma süresi hedefi (RTO) belirtir."},
+        {"id": "s3", "role": "body", "mentions": false, "source": "The team checks the plan every month.", "translation": "Ekip planı her ay denetler."}
+      ],
+      "gold": {
+        "repair_ids": ["s1", "s2"],
+        "final_translations": {
+          "s1": "Hedef süreyi RTO belirtir.",
+          "s2": "İki saatlik bir kurtarma süresi hedefi (RTO) kabul edilebilir."
+        },
+        "rationale": "The move reverses the first and second body mentions. An unrelated sentence retains its translation."
+      }
+    },
+    {
+      "id": "promote-heading-to-body",
+      "event": "Reclassify a sentence-style SLO heading as the opening statement in the body.",
+      "mode": "first_use",
+      "concept": "SLO",
+      "forms_before": {"full": "hizmet seviyesi hedefi (SLO)", "short": "SLO"},
+      "forms_after": {"full": "hizmet seviyesi hedefi (SLO)", "short": "SLO"},
+      "before": [
+        {"id": "s1", "role": "heading", "mentions": true, "source": "Every service has an SLO.", "translation": "Her hizmet için bir SLO vardır."},
+        {"id": "s2", "role": "body", "mentions": true, "source": "The dashboard shows the SLO.", "translation": "Panoda hizmet seviyesi hedefi (SLO) görünür."},
+        {"id": "s3", "role": "body", "mentions": true, "source": "The team reviews the SLO weekly.", "translation": "Ekip her hafta SLO için bir inceleme yapar."}
+      ],
+      "after": [
+        {"id": "s1", "role": "body", "mentions": true, "source": "Every service has an SLO.", "translation": "Her hizmet için bir SLO vardır."},
+        {"id": "s2", "role": "body", "mentions": true, "source": "The dashboard shows the SLO.", "translation": "Panoda hizmet seviyesi hedefi (SLO) görünür."},
+        {"id": "s3", "role": "body", "mentions": true, "source": "The team reviews the SLO weekly.", "translation": "Ekip her hafta SLO için bir inceleme yapar."}
+      ],
+      "gold": {
+        "repair_ids": ["s1", "s2"],
+        "final_translations": {
+          "s1": "Her hizmet için bir hizmet seviyesi hedefi (SLO) vardır.",
+          "s2": "Panoda SLO görünür."
+        },
+        "rationale": "The early heading becomes eligible body prose, so the formerly first body mention must now use the abbreviation."
+      }
+    },
+    {
+      "id": "turn-first-use-into-protected-quotation",
+      "event": "Reclassify the earlier sentence as a quoted excerpt and preserve its existing translation verbatim.",
+      "mode": "first_use",
+      "concept": "MTTR",
+      "forms_before": {"full": "ortalama onarım süresi (MTTR)", "short": "MTTR"},
+      "forms_after": {"full": "ortalama onarım süresi (MTTR)", "short": "MTTR"},
+      "before": [
+        {"id": "s1", "role": "body", "mentions": true, "source": "The MTTR for this service is under one hour.", "translation": "Bu hizmette ortalama onarım süresi (MTTR) bir saatin altındadır."},
+        {"id": "s2", "role": "body", "mentions": true, "source": "The chart compares the MTTR across services.", "translation": "Grafik, hizmetler arasında MTTR değerini karşılaştırır."},
+        {"id": "s3", "role": "body", "mentions": true, "source": "The team records the MTTR each month.", "translation": "Ekip her ay MTTR değerini kaydeder."}
+      ],
+      "after": [
+        {"id": "s1", "role": "quote", "mentions": true, "source": "The MTTR for this service is under one hour.", "translation": "Bu hizmette ortalama onarım süresi (MTTR) bir saatin altındadır."},
+        {"id": "s2", "role": "body", "mentions": true, "source": "The chart compares the MTTR across services.", "translation": "Grafik, hizmetler arasında MTTR değerini karşılaştırır."},
+        {"id": "s3", "role": "body", "mentions": true, "source": "The team records the MTTR each month.", "translation": "Ekip her ay MTTR değerini kaydeder."}
+      ],
+      "gold": {
+        "repair_ids": ["s2"],
+        "final_translations": {
+          "s2": "Grafik, hizmetler arasında ortalama onarım süresi (MTTR) değerini karşılaştırır."
+        },
+        "rationale": "The earlier quotation stays untouched even though it contains the long form. The next authorial body mention gains first-use status."
+      }
+    },
+    {
+      "id": "delete-original-first-use",
+      "event": "Remove an introductory API sentence from the body; a protected heading remains above the surviving body text.",
+      "mode": "first_use",
+      "concept": "API",
+      "forms_before": {"full": "uygulama programlama arayüzü (API)", "short": "API"},
+      "forms_after": {"full": "uygulama programlama arayüzü (API)", "short": "API"},
+      "before": [
+        {"id": "h1", "role": "heading", "mentions": true, "source": "API overview", "translation": "API genel görünümü"},
+        {"id": "s1", "role": "body", "mentions": true, "source": "The service provides an API.", "translation": "Hizmet bir uygulama programlama arayüzü (API) sağlar."},
+        {"id": "s2", "role": "body", "mentions": true, "source": "Clients use the API for reporting.", "translation": "İstemciler raporlama için API kullanır."},
+        {"id": "s3", "role": "body", "mentions": true, "source": "The API supports scheduled reports.", "translation": "Zamanlanmış raporları API destekler."}
+      ],
+      "after": [
+        {"id": "h1", "role": "heading", "mentions": true, "source": "API overview", "translation": "API genel görünümü"},
+        {"id": "s2", "role": "body", "mentions": true, "source": "Clients use the API for reporting.", "translation": "İstemciler raporlama için API kullanır."},
+        {"id": "s3", "role": "body", "mentions": true, "source": "The API supports scheduled reports.", "translation": "Zamanlanmış raporları API destekler."}
+      ],
+      "gold": {
+        "repair_ids": ["s2"],
+        "final_translations": {
+          "s2": "İstemciler raporlama için uygulama programlama arayüzü (API) kullanır."
+        },
+        "rationale": "Deleting the introduction promotes the next body mention. The heading and the later body use preserve their abbreviated forms."
+      }
+    },
+    {
+      "id": "insert-protected-heading-control",
+      "event": "Add a protected heading with an RPO mention above the original first body mention.",
+      "mode": "first_use",
+      "concept": "RPO",
+      "forms_before": {"full": "kurtarma noktası hedefi (RPO)", "short": "RPO"},
+      "forms_after": {"full": "kurtarma noktası hedefi (RPO)", "short": "RPO"},
+      "before": [
+        {"id": "s1", "role": "body", "mentions": true, "source": "The team sets an RPO for the archive.", "translation": "Ekip arşiv için bir kurtarma noktası hedefi (RPO) belirler."},
+        {"id": "s2", "role": "body", "mentions": true, "source": "The chart reports the RPO.", "translation": "Grafik RPO değerini gösterir."}
+      ],
+      "after": [
+        {"id": "h1", "role": "heading", "mentions": true, "source": "RPO settings", "translation": "RPO ayarları"},
+        {"id": "s1", "role": "body", "mentions": true, "source": "The team sets an RPO for the archive.", "translation": "Ekip arşiv için bir kurtarma noktası hedefi (RPO) belirler."},
+        {"id": "s2", "role": "body", "mentions": true, "source": "The chart reports the RPO.", "translation": "Grafik RPO değerini gösterir."}
+      ],
+      "gold": {
+        "repair_ids": [],
+        "final_translations": {},
+        "rationale": "The heading stays outside first-use eligibility. No body sentence changes its required form."
+      }
+    },
+    {
+      "id": "swap-later-mentions-control",
+      "event": "Swap two body sentences that both follow the first KPI mention.",
+      "mode": "first_use",
+      "concept": "KPI",
+      "forms_before": {"full": "temel performans göstergesi (KPI)", "short": "KPI"},
+      "forms_after": {"full": "temel performans göstergesi (KPI)", "short": "KPI"},
+      "before": [
+        {"id": "s1", "role": "body", "mentions": true, "source": "The team defines a KPI for quality.", "translation": "Ekip kalite için bir temel performans göstergesi (KPI) tanımlar."},
+        {"id": "s2", "role": "body", "mentions": true, "source": "The dashboard shows the KPI.", "translation": "Panoda KPI görünür."},
+        {"id": "s3", "role": "body", "mentions": true, "source": "The report describes the KPI.", "translation": "Rapor KPI hakkında bilgi verir."}
+      ],
+      "after": [
+        {"id": "s1", "role": "body", "mentions": true, "source": "The team defines a KPI for quality.", "translation": "Ekip kalite için bir temel performans göstergesi (KPI) tanımlar."},
+        {"id": "s3", "role": "body", "mentions": true, "source": "The report describes the KPI.", "translation": "Rapor KPI hakkında bilgi verir."},
+        {"id": "s2", "role": "body", "mentions": true, "source": "The dashboard shows the KPI.", "translation": "Panoda KPI görünür."}
+      ],
+      "gold": {
+        "repair_ids": [],
+        "final_translations": {},
+        "rationale": "Swapping two later uses leaves all rendering requirements unchanged."
+      }
+    },
+    {
+      "id": "literal-revision-with-protected-quote-control",
+      "event": "Revise the approved rendering of ‘record identifier’ in body prose, with an archived quotation outside the revision scope.",
+      "mode": "literal",
+      "concept": "record identifier",
+      "forms_before": {"full": "kayıt kimliği", "short": "kayıt kimliği"},
+      "forms_after": {"full": "kayıt tanımlayıcısı", "short": "kayıt tanımlayıcısı"},
+      "before": [
+        {"id": "s1", "role": "body", "mentions": true, "source": "Each entry receives a record identifier.", "translation": "Her girdiye bir kayıt kimliği atanır."},
+        {"id": "q1", "role": "quote", "mentions": true, "source": "A record identifier is assigned here.", "translation": "Burada bir kayıt kimliği atanır."},
+        {"id": "s2", "role": "body", "mentions": true, "source": "The report shows each record identifier.", "translation": "Raporda her kayıt kimliği görünür."}
+      ],
+      "after": [
+        {"id": "s1", "role": "body", "mentions": true, "source": "Each entry receives a record identifier.", "translation": "Her girdiye bir kayıt kimliği atanır."},
+        {"id": "q1", "role": "quote", "mentions": true, "source": "A record identifier is assigned here.", "translation": "Burada bir kayıt kimliği atanır."},
+        {"id": "s2", "role": "body", "mentions": true, "source": "The report shows each record identifier.", "translation": "Raporda her kayıt kimliği görünür."}
+      ],
+      "gold": {
+        "repair_ids": ["s1", "s2"],
+        "final_translations": {
+          "s1": "Her girdiye bir kayıt tanımlayıcısı atanır.",
+          "s2": "Raporda her kayıt tanımlayıcısı görünür."
+        },
+        "rationale": "Both body translations use the retired phrase. The identical phrase in the archived quotation remains protected."
+      }
+    }
+  ]
+}

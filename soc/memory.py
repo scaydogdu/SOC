@@ -67,6 +67,16 @@ class TermNote(BaseModel):
 class DecisionChange:
     previous: Decision
     current: Decision
+    release_removed_sites: bool = False
+
+    @property
+    def repair_sites(self) -> frozenset[str] | None:
+        """Return the eligible sentence IDs, or None for legacy unscoped repair."""
+        if not self.release_removed_sites:
+            return None
+        if self.previous.value == self.current.value:
+            return frozenset()
+        return self.current.sentence_ids or frozenset()
 
 
 @dataclass(frozen=True)

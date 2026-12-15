@@ -55,6 +55,22 @@ class TranslationPrompts:
         ]
         repair = ""
         if previous is not None:
+            sentence_ids = {sentence.id for sentence in chunk.sentences}
+            revision_hints: list[dict[str, object]] = []
+            for change in revisions:
+                sites = change.repair_sites
+                hint: dict[str, object] = {
+                    "decision_id": change.current.ref.decision_id,
+                    "previous": change.previous.value,
+                    "current": change.current.value,
+                    "scope_keys": sorted(change.current.scope_keys),
+                }
+                if sites is not None:
+                    retained = sites & sentence_ids
+                    if not retained:
+                        continue
+                    hint["sentence_ids"] = sorted(retained)
+                revision_hints.append(hint)
             repair = Template(self._templates["repair"]).substitute(
                 previous=previous.model_dump_json(),
                 findings=json_text(
@@ -67,17 +83,7 @@ class TranslationPrompts:
                         for finding in findings
                     ]
                 ),
-                revisions=json_text(
-                    [
-                        {
-                            "decision_id": change.current.ref.decision_id,
-                            "previous": change.previous.value,
-                            "current": change.current.value,
-                            "scope_keys": sorted(change.current.scope_keys),
-                        }
-                        for change in revisions
-                    ]
-                ),
+                revisions=json_text(revision_hints),
             )
         user = Template(self._templates["user"]).substitute(
             memory=context.text,

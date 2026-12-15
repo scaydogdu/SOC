@@ -40,6 +40,7 @@ soc:VersionShape a sh:NodeShape ;
   sh:property [ sh:path soc:version ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
   sh:property [ sh:path soc:scope ; sh:minCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
   sh:property [ sh:path soc:useSite ; sh:datatype xsd:string ; sh:pattern "[^\\s]" ] ;
+  sh:property [ sh:path soc:releasedSentenceId ; sh:datatype xsd:string ; sh:pattern "[^\\s]" ; sh:disjoint soc:useSite ] ;
   sh:property [ sh:path soc:briefCitation ; sh:class soc:BriefCitation ] ;
   sh:property [ sh:path soc:approver ; sh:nodeKind sh:IRI ] ;
   sh:property [ sh:path soc:rendering ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;

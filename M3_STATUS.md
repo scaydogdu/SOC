@@ -1755,3 +1755,225 @@ ledger: 373/406 branches (91.9%)
 
 All other configured branch floors passed. `git diff --check` passed. The three
 deselected live tests were not run, and offline checks do not close live acceptance.
+
+## Shared live launcher intervention handoff — 15 December 2026
+
+The shared live launcher forwards an optional `DraftIntervention` through the
+existing runtime protocol to either model-backed arm. Both dispatch paths are
+covered by contract tests. A caller can supply the same reviewed control plan to
+each arm through the existing private evaluation-side session. The treatment
+share and plan still depend on Pilot B evidence and author review.
+
+All four completed M2 smoke runs reproduced their five compared artifacts in
+cache-only replays after the handoff change. The full offline check passed 726
+tests and deselected three live cases in 4 minutes 46 seconds. No provider
+requests were sent during this work.
+
+## Multi-episode calibration input — 15 December 2026
+
+`eval.calibration` accepts repeatable `--episode-run EPISODE RUN` and
+`--planted-episode-run EPISODE RUN PRIVATE_PLANTS` entries. The command
+verifies each run against its episode and its own intervention archive
+before forming the shared calibration matrix. The single-episode positional
+syntax is also available. The policy remains 30 pairable units per category,
+at most 10% unknown ratings and alpha of at least 0.67.
+
+The regression combines two sealed fixture episodes and rejects a swapped
+private intervention archive. All 37 focused socket-disabled calibration,
+scoring and panel tests passed. Human assessment and live calibration on
+pilot outputs are pending.
+
+The full check passed 729 tests with three live tests deselected in 4 minutes
+13 seconds. Calibration branch coverage passed at 27 of 28 branches (96.4%).
+
+## Scope, evaluation and registration preparation — 15 December 2026
+
+The nine evaluation releases and the approved Pilot 03 release
+passed an offline rehearsal with synthetic old wording. SOC and RAG agreed
+on 20 repair chunks. The semantic tests cover earlier invalidations,
+explicit releases and the projection of history into CQ3. The independent
+evaluation prompts resolve the previously identical requests. The current
+draft has 421 distinct requests. See the
+[review notes](data/drafts/AUTHOR_REVIEW_2026-12-10.md).
+
+The [registration draft](docs/preregistration-draft.md) records the planned
+contrasts and provisional settings. The separate Pilot B rehearsal requires
+36 run IDs and does not duplicate the one pilot observation to fit the main
+three-replicate procedure. Both analysis paths were tested on synthetic
+inputs only. The earlier offline study snapshot
+verified 283 files after the final 15 December clarifications with digest
+`5e5f516287acab0d4a361c3f6652471dd56b6f064fc60c39cd21f065d969b46a`.
+It carries no registration or launch authority.
+
+The initial full check failed the paired analysis coverage floor while the
+analysis code was changing. A fresh complete run after the changes passed
+all coverage floors. The Pilot B module is now included in the analysis
+coverage requirement. The snapshot tests were run separately.
+
+```text
+./scripts/check
+761 passed, 3 deselected in 274.44s (0:04:34)
+TOTAL 7047 117 2464 124 97%
+paired_analysis: 97/102 branches (95.1%)
+semantic_analysis: 597/630 branches (94.8%)
+ledger: 406/440 branches (92.3%)
+pytest -q tests/contract/test_study_snapshot.py
+2 passed in 0.41s
+```
+
+The registered experiment and empirical analysis remain pending. The
+[freeze evidence table](COMPLETION_STATUS.md) lists the outstanding checks.
+
+## Bounded pre-checks and disposition audit — 15 December 2026
+
+The recorder enforces a session ceiling in the reservation transaction.
+The pre-check command checks earlier report bindings before dispatch and
+archives a partial report when new comparisons become available. A change
+to the campaign balance alone leaves the original review fingerprint intact.
+
+For the current 12 evaluation packages, all 445 request keys are distinct.
+The 225 available predictions replayed exactly, including the 61 cached
+comparisons bound to clarified versions of Eval 03 and 06. The author
+retained 213 criteria and the independent model matched 12 affected sets.
+At that checkpoint, 220 comparisons remained unsent. See the subsequent
+retry and pilot evidence below. The [author record](data/drafts/AUTHOR_REVIEW_2026-12-10.md)
+gives the episode counts. All 91 pilot comparisons also replayed exactly.
+
+`scripts.study_matrix` checked 27 pilot triad slots under all six assignments
+of model families. This checks configuration structure only. The saved
+planning inventory covers 36 pilot and 360 main slots and has SHA-256
+`935e9fad8efa56e1afd804bfe611fdb8d7ef5888274bd1560aa1f1481419ddda`.
+Every slot matches its current package fingerprint in the draft snapshot.
+The plan does not choose a rotation or execution order.
+
+The full socket-disabled check passed after the budget, resume and planner
+changes. Package and receipt checks ran separately after author adjudication.
+
+```text
+UV_CACHE_DIR=/private/tmp/soc-uv-cache ./scripts/check
+Private-content leak check passed.
+All checks passed!
+203 files already formatted
+Success: no issues found in 75 source files
+776 passed, 3 deselected in 293.54s (0:04:53)
+TOTAL 7052 117 2468 124 97%
+author_review: 68/70 branches (97.1%)
+paired_analysis: 97/102 branches (95.1%)
+semantic_analysis: 597/630 branches (94.8%)
+providers: 201/214 branches (93.9%)
+```
+
+## Exploratory continuity report and retry checkpoint — 15 December 2026
+
+The author limited the additional work to two Gemini retries and a matched
+pilot under the existing USD 40 campaign total. The original 4,096-token
+cutoffs remain in the record. Both high-effort 16,384-token retries on
+Eval 07 replayed exactly. The 225 Astra results were preserved. There are
+227 usable checks and 218 unattempted checks. Two new wording differences
+await disposition. No missing item was imputed.
+
+For the [exploratory report](output/pdf/SOC-Pilot-Report.pdf), Pilot 02 had
+a locally timestamped specification before drafting. Both initial peer
+drafts omitted an empty, nontranslatable row. Alignment failed in both arms.
+The amendment was recorded before continuing and applies to both systems.
+The same four paid drafts replayed from arm-specific caches. The pilot
+restored only whitespace rows from source and replaced cross-examination
+and voting with one reviewer choice per chunk with disagreements. The
+parent template still carries its original resolution field. The private
+amendment and scripts specify the actual method. No planted errors were used.
+This pair supplies no Pilot B or main-study cells.
+
+| Measure | SOC | RAG |
+| --- | ---: | ---: |
+| Accepted chunks | 8/8 | 8/8 |
+| Translated sentences | 71/71 | 71/71 |
+| Retrospective replacements | 3/3 | 3/3 |
+| New uses kept | 3/3 | 3/3 |
+| Physical calls including original drafts | 28 | 28 |
+| Input tokens | 88,287 | 104,967 |
+| Output tokens | 26,315 | 25,320 |
+| Estimated USD | 0.2484155 | 0.2768700 |
+
+Both systems revised chunks 2, 4 and 6. The order relative to the last
+two chunks differed. Zero missing or unverified sites were observed.
+A supplemental automated review with condition names masked confirmed all
+12 wording results and flagged three possible semantic issues. No calibrated
+judge or human source-fidelity score follows. All 56 calls replayed offline
+with identical outputs. The separate failure replay matched the initial
+four drafts. The SOC replay matched 210 ledger events.
+
+The earlier 285-file pilot review snapshot, now archived privately,
+had SHA-256 `b6678b20547c748898c36668fba57b4bc214d1b4eb557990e03dd2be45d910fa`.
+The planning matrix, provisional order, 300-entry review archive and full
+private audit are preserved in the campaign. No release or public registration
+was issued. The latest offline suite passed 877 tests with three deselected.
+All coverage floors passed at 97% overall coverage.
+
+## Supplemental evaluation checks and three approved corrections — 15 December 2026
+
+The author requested an in-session alternative to further API spending.
+We bound the original prompts for the 218 missing items to eight packets,
+then sent each to a separate Codex reviewer without its authored answers.
+Repeated items shared context within the packet. Two offline checks verified
+prompt identities, packet hashes and answer coverage. An additional reading
+with access to the key prioritized differences after all relevant responses
+were locked. These observations supplement the existing flagship pre-check
+and do not establish independent human agreement.
+
+| Source | Wording items | Site sets | Exact set matches | Awaiting author |
+| --- | ---: | ---: | ---: | ---: |
+| GPT-6 Astra | 213 | 12 | 12 | 0 |
+| Gemini 4 Carbon | 2 | 0 | 0 | 2 |
+| Codex in session | 206 | 12 | 11 | 204 |
+| Total | 421 | 24 | 23 | 206 |
+
+The 12 new site sets included all 64 earlier repair sites and all 48 later
+uses. The one extra repair candidate was a protected diagram. Its source
+flag was absent from the reviewer prompt. The raw mismatch remains recorded.
+Removing the nontranslatable row for a sensitivity check reconciles that set.
+
+The author confirmed the three proposed key corrections after consulting
+the RFCs. Only the three affected private seed rows changed. We retained
+the original editions, refreshed the three manifests and author bindings,
+and verified all 445 prompts byte for byte. All original predictions remain
+in the comparison. A separate blinded reading of each revised criterion
+supported its intended meaning. These three rereads do not add observations.
+Of 206 other differences, 37 are highlighted for author review. Strict
+text differences alone do not establish model error.
+
+The archived review snapshot after the three corrections
+covers 285 files. Its SHA-256 is
+`930abdca9e0fb0ca4046ec79b2ee41a4c49cee3a826e0dad0a5acba9e398029b`.
+The planning matrix, provisional order and review archive were rebuilt.
+No provider charge was added. The stored USD 40 ceiling, reported pilot
+results and main-study launch restrictions are unchanged.
+
+### Offline verification after the three corrections
+
+The offline suite passed 877 tests with three deselected and 97% total
+coverage. The private schedule check verified all 360 draft slots against
+the revised study matrix. It matched 324 team slots to synthetic fixtures,
+checked the 36 references separately, and reproduced the three analysis
+contrasts after reversing input order. Missing primary rows, duplicate
+rows and unresolved counts were each rejected.
+
+The 104 scheduled chunks across twelve episodes imply 5,928 first-pass
+chunk drafts if every condition completes. That total includes the
+references and excludes later reviews, retries, repairs and judgments.
+This check produced no main observations and incurred no provider charges.
+
+### Public draft inventory and exploratory comparison — 15 December 2026
+
+The [current draft snapshot](docs/reference/study-draft-2026-12-15.json)
+covers 291 files. Its SHA-256 is
+`161fb23b46e1cec7d88d4a3e36d1d801b4ac5d837a754babca7dbec51ed31e95`.
+It adds six dependency analysis files and reflects the updated public
+review summaries. All 15 episode fingerprints match the preceding
+snapshot. The rebuilt private review archive contains 306 entries.
+The study remains unregistered.
+
+The [three-workflow comparison](output/pdf/SOC-Pilot-02-Third-Workflow.pdf)
+adds a full-document glossary review to the separate terminal pilot.
+The [results](output/SOC-Pilot-02-Third-Workflow.csv) distinguish the
+original six scored uses from a post hoc check of seven sentences.
+Neither measure contributes observations to the main study.

@@ -149,6 +149,7 @@ brief_change:
   - decision_id: D5
     value: kaynak sunucusu
   - decision_id: D1
+    release_removed_sites: true
     value: OAuth erişim belirteci
     sentence_ids:
     - 9700-4.9.1-s01

@@ -331,7 +331,7 @@ The continuation approval above covers the prepared four-condition list, the pro
 
 ### Prepared launch and replay commands
 
-After confirmation and passing effort probes, run from the repository with a fresh `m2-` revision directory. The explicit code revision overrides the preparation baseline in each condition YAML.
+After billing reconciliation, budget approval and passing effort probes, run from the repository with a fresh `m2-` revision directory. Use the current shared meaning flagger configuration for both recording and replay. The explicit code revision overrides the preparation baseline in each condition YAML.
 
 ```sh
 soc_campaign="$HOME/Library/Application Support/SOC/campaigns/m1-2026-11-18"
@@ -343,10 +343,12 @@ soc_run_condition() {
   soc_record="$soc_campaign/m2-$soc_revision/$soc_case"
   soc_replay="$soc_campaign/m2-$soc_revision/$soc_case-replay"
   uv run --locked python -m soc.orchestrator.live soc \
+    --config config/m3-live.yaml \
     --output "$soc_campaign" --episode data/episodes/toy \
     --condition "config/m2-live/$soc_case.yaml" --principal-key "$soc_principal" \
     --code-commit "$soc_revision" --run-dir "$soc_record" &&
   uv run --locked --offline python -m soc.orchestrator.live soc-replay \
+    --config config/m3-live.yaml \
     --output "$soc_campaign" --episode data/episodes/toy \
     --condition "config/m2-live/$soc_case.yaml" --principal-key "$soc_principal" \
     --code-commit "$soc_revision" --run-dir "$soc_replay" &&
@@ -383,4 +385,379 @@ segmenter: 67/68 branches (98.5%)
 providers: 155/166 branches (93.4%)
 checker: 66/68 branches (97.1%)
 baseline: 34/34 branches (100.0%)
+```
+
+### Offline readiness check — 14 December 2026
+
+The current `config/m3-live.yaml` matches the archived probe roster settings.
+The report still has 14 passing effort probes, two failures and two skipped
+efforts. The local ledger still held five Gemini reservations totaling
+USD 34.9568, with USD 4.9238886 of headroom.
+
+The four sandboxed M2 planning runs reproduced
+[`approved-planning-costs.json`](docs/reference/approved-planning-costs.json)
+byte for byte. All four ended `unverified` on the scripted meaning judgments.
+The scripted path used 82 calls, including 12 meaning checks, and priced them at
+USD 0.1922341 with assumed usage and USD 20.0273086 under the retry envelope.
+The earlier USD 15 incremental approval predates this envelope. Billing
+reconciliation and a refreshed budget are pending. No live model calls were made.
+
+The Pilot A evidence summary reports `no_observations` for the four header-only
+templates. `./scripts/check` exited 0 with 698 passed, three deselected, and all
+configured branch coverage floors met.
+
+The historical RAG run replayed all six saved projections byte for byte from
+revision `b247b62` with the pinned local embedder and network sockets disabled.
+Its campaign audit matched 36 cached request keys with no input-bound
+mismatches. Current code changes the first revision repair request through
+the held-unknown prompt, causing a cache miss when used with the historical run.
+
+### Gemini billing confirmation — 15 December 2026
+
+Can confirmed that the Gemini project identified in the November billing
+review was the one used by SOC and that reservations 37, 38, 39, 40 and 43
+were unbilled. All five remained open in the campaign when checked. The five
+USD 0 settlements on a scratch copy produced five operator audit entries,
+no open reservations and USD 39.8806886 of headroom under the existing USD 40
+cap. This rehearsal preceded Can's settlement of the live ledger.
+
+The offline re-probe estimate for the existing cache and `config/m3-live.yaml`
+found 28 reusable replies. One invocation has at most eight new Gemini logical
+calls and 40 physical attempts, with a USD 2.304995 retry reservation envelope
+at the configured rates. The estimate reads archived records and constructs
+request payloads locally.
+
+After Can recorded the settlements, a read-only check found five settlement
+actions in the live ledger, zero open reservations and USD 0.1193114 settled.
+The USD 40 cap leaves USD 39.8806886 available. The earlier roster report was
+saved locally before re-probing.
+
+### Gemini re-probe — 15 December 2026
+
+One bounded live probe made seven Gemini attempts. The retained roster report
+has 16 passes, one failure and one skipped effort. Gemini 3.8 Flash passed low
+and high. Gemini 4 Argon returned HTTP 404 at low effort, so its high-effort
+check was skipped. Google lists Argon as deprecated effective 15 December and
+documents Gemini 4 Carbon as its successor. The observed Argon route still
+returned 404. [Google Gemini model catalogue](https://aistudio.google.com/docs/models#all-gemini-4-models)
+
+The retained report matches `config/m3-live.yaml` and passes the selected-model
+check for the four prepared M2 conditions. Those conditions use Gemini 3.8
+Flash. They still require launch approval and a budget for the current
+configuration. The live probe added USD 0.0631365 in recorded settled spend and
+one hold of USD 0.083436 (reservation 54, Argon). Available campaign headroom
+is USD 39.7341161. The hold awaits billing confirmation.
+
+### Carbon roster and M2 budget — 15 December 2026
+
+Can approved replacing Gemini 4 Argon with `gemini-4-carbon` in the active study
+roster and approved a combined USD 20.03 limit for the four M2 toy conditions.
+The active roster, planned judge panel, and independent pre-check use Carbon
+for the Google flagship. The M1 configuration remains available for replay.
+Carbon uses the Google standard rates of USD 4 per million input and USD 20 per
+million output tokens. The configuration uses the documented synchronous output
+limit of 65,536 and context limit of 1,048,576. Carbon requires paid-tier access.
+[Google model card](https://aistudio.google.com/docs/models/gemini-4-carbon)
+
+The Argon-era roster report was archived in the campaign's `probes/` directory.
+The active roster report revalidated 16 passing effort checks from recorded
+responses and records both Carbon efforts as `not_run`. All four M2 conditions
+pass their configured model checks with those results and still select
+`gemini-3.8-flash`. The four-run scripted estimate matches the 9 December record
+byte for byte. A separate Carbon-only probe can reuse 32 cached responses and
+has a USD 1.67636 retry reservation envelope at the current 4,096-token probe
+setting, conditional on those cache hits.
+
+The live ledger stores the approved USD 20.03 limit across the four exact M2
+run IDs. It counts settled charges and open reservations and enforces the
+limit before each physical request. The overall USD 40 campaign cap also
+applies. Scratch verification exercised a rejection across two enrolled run
+IDs. This preparation made no provider calls. Live M2 still needs replacement
+provider credentials in the execution environment.
+
+`./scripts/check` passed with 710 tests, three deselected and every configured
+branch coverage floor met. The subsequent launch preflight read the three
+Keychain entries and found that `GEMINI_API_KEY` still contained the key shared
+for the earlier re-probe. It stopped before sending any requests. The four
+enrolled M2 run IDs still have zero charge or reservation records.
+
+### First M2 live attempt — 15 December 2026
+
+After Can authorized using the existing Gemini key, cross-examination low
+started under the enrolled USD 20.03 limit. The first GPT-6.1 Sol executor
+draft returned `parse_failed`. The run recorded zero completed chunks and no
+accepted assembly. The other three conditions and the replay were not started.
+
+A separate read-only OpenAI model metadata request with the same Keychain
+credential returned HTTP 401 `invalid_api_key`. The original draft log retains
+the generic failure outcome, without an HTTP status. The failed draft added
+reservation 61 for USD 0.070664 with no reported usage and no new settled
+spend. Replace the `OPENAI_API_KEY` Keychain credential before continuing the
+retained checkpoint with the same recorded configuration and budget.
+
+### M2 resume with the replacement OpenAI key
+
+The replacement credential returned HTTP 200 for GPT-6.1 Sol metadata, and
+the first executor draft then succeeded with 396 input tokens and 74 output
+tokens. Claude Sonnet 5.5 rejected the peer draft request with HTTP 400. The
+condition finished with zero completed chunks. The executor draft settled at
+USD 0.002694 and the peer request retained reservation 63 for USD 0.045346.
+
+The peer's raw JSON schema included `minLength` and `minimum` in nested
+decision references. Anthropic documents both as unsupported in the raw
+structured-output API. The provider's terminal status was recorded without
+its error body, so the retained evidence identifies a schema incompatibility
+but gives no server-level error detail.
+[Anthropic structured-output schema limitations](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#json-schema-limitations)
+
+The Anthropic adapter now moves unsupported bounds into wire descriptions and
+retains the original local model validation. The offline scripted estimate is
+USD 0.1953361 at assumed usage and USD 20.0891186 for the retry envelope. The
+USD 20.03 ledger limit still bounds the four conditions together.
+
+After that repair, Anthropic accepted the peer draft and all three provider
+routes returned usable replies. Cross-examination low made six physical calls
+(2,603 input tokens and 465 output tokens) and reused the recorded executor
+draft. It finished `unverified`, with zero completed chunks. At `9999-1-s01`,
+the principal logged the fixed no-stated-preference answer for a style dispute.
+The campaign retained both earlier no-usage reservations. Total M2 ledger
+commitment is USD 0.128192, of which USD 0.012182 is settled. The other three
+conditions have yet to start.
+
+An offline replay against scratch copies of the response and principal caches
+reproduced the `unverified` outcome and matched `final_chunks.jsonl`,
+`final_findings.jsonl`, `unknowns.json`, `assembly.json`, and `run.json` byte
+for byte. Can's decision on the toy sentence is pending.
+
+The full offline check passed after the adapter fix with 712 tests, three
+deselected, and all configured branch coverage floors met.
+
+### Approved toy wording for sentence `9999-1-s01`
+
+Can selected option 2 for the toy style dispute. The new owner-only principal
+key adds exactly that answer and is shared across the four M2 conditions with
+its own principal cache. The original key and the earlier run's cache are
+retained for replay. A cache-only rehearsal delivered the approved answer and
+completed the first chunk before reaching a call with no saved response. The
+USD 20.03 limit covers all attempts under the same four run IDs.
+
+The first live condition using the approved key recorded one completed chunk.
+In chunk 2 the reviewer returned `first` as the worker for its evidence
+challenge. The stored response passed schema validation, then the triad
+rejected the positional label because it accepted only literal worker IDs.
+There was no provider HTTP error or unanswered principal question on this
+attempt. The M2 ledger held USD 0.116010 in earlier reservations and recorded
+USD 0.0284465 in settled spend.
+
+The review path now resolves exact `first` and `second` labels to their
+corresponding draft worker IDs. Literal worker IDs still take precedence and
+other labels still fail validation. A cache-only rehearsal reused the saved
+review and passed the point where the live attempt stopped. Twenty-nine
+focused model-triad, cross-examination, and M2 tests passed.
+
+Cross-examination low then completed all four chunks with accepted assembly and
+zero unresolved final must findings. Its cache-only replay matched the final
+chunks, findings, assembly, and unknowns byte for byte. The live recording
+made 43 new physical attempts, all with usable outputs, totaling 46,690 input
+tokens and 6,275 output tokens. The accepted run also produced a private timeline.
+
+Cross-examination high produced four chunks and reached 100,647 measured
+tokens before the client blocked the final repair call at the configured
+100,000-token per-run cap. The cached replay reproduced the budget-exhausted
+outcome and matched all five compared artifacts. The cache and recorded
+configuration were archived privately alongside that attempt. At this point
+the four-run ledger had USD 19.2485171 available under its USD 20.03 limit.
+
+Can approved 150,000 tokens for the high-effort M2 smoke check. The
+continuation records that limit in a separate configuration. The low-effort
+conditions retain their 100,000-token limit. All conditions share the
+approved spending limit and the same private principal answer version.
+
+### Continued live toy runs on 15 December 2026
+
+The first continuation replayed the prior zero-usage client refusal at the
+final repair. A cache-only rehearsal verified that removing that one exact
+record reached the missing repair response after 100,647 tokens. The active
+cache was corrected using the archived reply as the match condition. The
+archive retains the original 100,000-token run and its replay inputs. The
+continuation preserved the roster order in its configuration and verified
+that its probe fingerprint matched the passing campaign report.
+
+| Condition | Assembly | Chunks | Logical tokens | New physical attempts | Replay |
+| --- | --- | ---: | ---: | ---: | --- |
+| Cross-examination low | Accepted | 4 | 60,202 | 43 | Byte-identical |
+| Cross-examination high | Accepted | 4 | 118,755 | 7 | Byte-identical |
+| Open discussion low | Accepted | 4 | 81,349 | 57 | Byte-identical |
+| Principal-only low | Accepted | 4 | 31,811 | 6 | Byte-identical |
+
+All four recordings have private timelines and zero unresolved final `must`
+findings. The replay comparison covered
+`run.json`, `final_chunks.jsonl`, `final_findings.jsonl`, `assembly.json`, and
+`unknowns.json`. The token totals count each recorded logical response once.
+The four-run spending ledger recorded USD 0.9426499 settled and USD 0.11601
+held, leaving USD 18.9713401 under the USD 20.03 limit.
+
+Principal-only low paused twice in chunk 2 on toy style choices. The original
+recordings and their replay inputs are archived. After Can asked to continue,
+the operator added the previously recommended wording for `9999-1-s03` and
+chose the direct word order for the equivalent drafts at `9999-1-s04`. These
+are private toy fixture answers. The resulting answer key has SHA-256
+`30532cf2577d1009495fbde4bd5e5c2712596ac25601846031ee38900672d078`.
+An offline check with that key reproduced the five compared artifacts for
+each of the three earlier accepted recordings. The principal-only continuation
+then completed with six new requests and replayed byte for byte.
+
+The offline suite passed 718 tests and deselected three live cases in 4
+minutes 35 seconds. The live M2 smoke criterion is met. Pilot A evidence
+collection and the M2 milestone review are pending.
+
+The independent `pilot-01-rfc9700` pre-check completed 41 seed and two
+affected-site requests using the passing high-effort `gpt-6-astra` route.
+It settled USD 2.24513. The author dispositions are complete on the revised
+seal. A cache-only replay compared all 43 independent answers against that
+seal. See `data/drafts/AUTHOR_REVIEW_2026-12-10.md`.
+
+### Pilot A offline preparation on 15 December 2026
+
+The private collection kit has 42 BCP 14 and numeric checker candidates and
+18 lemma candidates. All gold labels remain blank pending independent review.
+
+An expanded copy retains the original worksheet and adds sentence identity,
+verbatim, current-term and retired-rendering examples with their checker
+contexts. It contains 51 distinct draft pairs covering all six rules. The copy
+continues to await independent labels.
+
+An offline sweep on Pilot 01 used eight chunk queries, the reviewed
+scheduled approval and revision sites, and BGE-M3 revision
+`5617a9f61b028005a4858fdac845db406aefb181`. Nine depth and mix combinations
+produced 72 trials. The current setting (`top_k=5`, `dense_weight=0.5`)
+retrieved 24 of 31 required decision versions. A depth of eight at the same
+mix retrieved all 31. No superseded version was returned. This sweep covers
+scheduled notes on one pilot. Final retrieval settings and live continuity
+evidence are pending.
+
+The combined offline sweep covers 24 queries across the three current pilot
+seals and 216 trials. At a dense weight of 0.5, depth five retrieved 60 of 74
+scheduled decision-version occurrences using 105 retrieved notes. Depth
+eight retrieved all 74 using 150 retrieved notes. Both returned zero
+superseded versions. Pilot 03’s scope labels come from its draft schedule
+and need rechecking if the seal changes. Live latency, continuity and the
+final retrieval settings are pending.
+
+### Carbon checks and Pilot A preparation — 15 December 2026
+
+The first live Carbon probe used the 4,096-token probe setting. Low effort
+passed. High effort passed the positive case but exhausted 4,096 output tokens
+on the contradictory case. The roster report and cached replies remain
+archived. Five attempts settled USD 0.094496.
+
+The follow-up used a probe-only 16,384-token allowance on both high-effort
+Carbon checks. It retained the original experiment and independent pre-check
+limits. The positive case passed and the contradictory case returned the
+expected parse failure after one repair. Three attempts settled USD 0.294224.
+The roster report for `f276e21c2711cfff…` has 18 passing checks, with 34
+logical calls reused from cache and two recorded live. Both live probes
+together settled USD 0.388720. The campaign ledger then reported USD 6.3660178
+settled and USD 0.199446 held under the USD 40 cap. No manual adjustments
+were made. The current OpenAI credential returned HTTP 401 on both Astra
+and Sol metadata requests. Archived probe results remain historical.
+
+The private Pilot A expanded review contains 300 distinct constructed
+source/translation pairs with 409 rule rows and 200 term occurrences. The
+original 51 pair IDs resolved to 50 distinct text pairs. The new worksheet
+preserves both rule judgments for the repeated pair with a common identity.
+All independent labels and checker or matcher predictions are pending.
+
+### Pilot 03 revision and private instruments — 15 December 2026
+
+The session credential passed the three OpenAI model metadata checks
+and recorded the three changed Pilot 03 requests. The existing persistent
+credential was left untouched. The revised package retained all 29 authored
+answers with Can's approval. All 31 comparisons replayed identically. The
+three new requests settled USD 0.247075, bringing prior commitments to
+USD 6.8125388 including USD 0.199446 in unresolved reservations.
+
+The refreshed retrieval sweep includes the final reviewed Pilot 03 D3
+release. At dense weight 0.5 the 24 queries returned 60/74 required versions
+at depth five and 74/74 at depth eight, with zero superseded versions.
+All 216 offline trials use the three current package seals. No retrieval
+setting is frozen. A direct measurement of worker continuity remains open.
+
+The private worksheet for the revised packages preserves 300 distinct
+pairs, 409 checker judgments and 200 lemma occurrences. A local form
+exports the two label files and the evidence needed for resumption.
+Offline browser checks recovered all 413 ZIP entries and both original
+blank CSVs byte for byte. No human labels were inferred or entered.
+
+An offline principal check exported preference-only keys for the three
+adjudicated pilots. The simulator resolved 34/34 authored aliases from the
+key for 15 preferences. The twelve approved evaluation drafts resolved
+131/131 aliases for 60 preferences with temporary keys. All 165 answers
+matched again after whitespace normalization and re-opening the cache.
+All 15 unrelated control questions returned the configured default.
+The isolated verification cache and temporary evaluation keys were discarded.
+These checks measure the supplied aliases only. Principal workload and
+coverage of questions actually asked by workers must be measured in runs.
+
+### Bounded evaluation collection — 15 December 2026
+
+The operator applied a USD 20 ceiling to total campaign commitments.
+Each physical attempt, including any retry, must fit the configured request
+bound in a single ledger transaction. The stored cap remains USD 40.
+
+All 225 charged requests returned usable replies. The batch cost was
+USD 12.868120. The ledger recorded USD 19.4812128 settled and USD 0.199446
+held across three earlier requests. USD 0.3193412 remained. The least
+expensive reservation among the 220 unsent checks was USD 0.347740.
+After the Eval 07 report and replay were saved, the operator stopped the
+queue because every remaining request exceeded the balance. The first
+17 budget refusals produced no paid attempts. No provider request was
+in flight. No reservation was manually adjusted.
+
+### Pilot A scoring with author-adopted labels
+
+On 15 December 2026 Can adopted all 609 Claude Opus 5.5 proposals in
+one decision before the production checker and matcher were scored.
+The source files remain unchanged. The private acceptance copy preserves
+the original AI rationales and records bulk adoption. No blind human
+agreement estimate is available. The draft author reported prior episode
+authorship and exposure to four construction records. The reference
+labels were reported to have been made without checker or matcher output.
+All examples were constructed, so they cannot estimate natural prevalence.
+
+The [scorer](scripts/score_pilot_a.py) ran the production checker on
+409 rule judgments across 300 sentence pairs. Violation is positive.
+There were 408 binary references and one unknown term reference.
+Every rule met the precision target of 95% and recall target of 90%.
+
+| Rule | Rows | TP | FP | FN | TN | Unknown reference | Precision | Recall |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Sentence IDs | 31 | 17 | 0 | 0 | 14 | 0 | 100% | 100% |
+| Verbatim | 13 | 8 | 0 | 0 | 5 | 0 | 100% | 100% |
+| BCP 14 | 61 | 31 | 0 | 0 | 30 | 0 | 100% | 100% |
+| Numbers | 54 | 25 | 0 | 2 | 27 | 0 | 100% | 92.6% |
+| Approved term | 170 | 84 | 0 | 0 | 85 | 1 | 100% | 100% |
+| Forbidden term | 80 | 40 | 0 | 0 | 40 | 0 | 100% | 100% |
+
+The numeric checker missed two translations that included the original
+status code and an extra one. Both misses remain in the results.
+The unresolved term reference was excluded from binary counts. Scoring
+it either way gives recall of 84/85 or 84/84 with unchanged precision.
+No reference or runtime rule was changed after seeing the scores.
+
+Retain the current Turkish stem matcher for pilot work. Exact offsets
+matched all 149 positive and 51 negative references, giving 200/200
+accuracy against the 95% target. Both instruments produced a prediction
+for every item. All three pilot seals matched. Two offline executions
+produced identical outputs, including the score receipt with SHA-256
+`b1b75242f7f4573e4e89934f3bf432e62e27582b2e23f825aac90a5c90703074`.
+Model effort, live retrieval continuity and calibration still require
+separate evidence.
+
+The focused run covered the importer, prediction adapters, checker, Pilot A
+and B summaries, study snapshot, planning matrix, review archive and draft
+analysis.
+
+```text
+164 passed in 2.76s
 ```

@@ -110,6 +110,7 @@ brief_change:
   - decision_id: D6
     value: yenileme belirteci
   - decision_id: D2
+    release_removed_sites: true
     value: istemci uygulaması
     sentence_ids:
     - 9700-2.1-s01

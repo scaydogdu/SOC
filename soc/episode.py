@@ -109,6 +109,7 @@ class Revision(Record):
     value: NonBlank
     scope_keys: Annotated[list[NonBlank], Field(min_length=1)] | None = None
     sentence_ids: Annotated[list[NonBlank], Field(min_length=1)] | None = None
+    release_removed_sites: bool = False
 
     @model_validator(mode="after")
     def unique_scope(self) -> Self:
@@ -120,6 +121,8 @@ class Revision(Record):
     @model_serializer(mode="wrap")
     def legacy_shape(self, handler: SerializerFunctionWrapHandler) -> dict[str, object]:
         data: dict[str, object] = handler(self)
+        if not self.release_removed_sites:
+            data.pop("release_removed_sites", None)
         return {
             key: value
             for key, value in data.items()
@@ -202,7 +205,11 @@ def validate_runtime(
         )
     approvals = {row.decision_id: row for row in events.approvals}
     for revision in events.brief_change.revisions:
-        if revision.scope_keys is None and revision.sentence_ids is None:
+        if (
+            revision.scope_keys is None
+            and revision.sentence_ids is None
+            and not revision.release_removed_sites
+        ):
             continue
         approval = approvals.get(revision.decision_id)
         if approval is None:
@@ -321,6 +328,20 @@ def revision_scope(
             raise EpisodeError("revision site is outside narrowed scope")
         if sites is not None:
             sites = frozenset(sites & allowed)
+        if revision.release_removed_sites and old_sites is not None:
+            old_sites = frozenset(
+                row.id
+                for row in episode.source
+                if row.id in old_sites
+                and old_keys.intersection(row.scope_keys)
+                and row.translatable
+            )
     if sites is not None and not sites:
         raise EpisodeError("narrowed revision must retain an applicable site")
+    if revision.release_removed_sites and (
+        old_sites is None or sites is None or not sites < old_sites
+    ):
+        raise EpisodeError(
+            "releasing removed sites requires strictly narrowing sentence sites"
+        )
     return keys, sites
